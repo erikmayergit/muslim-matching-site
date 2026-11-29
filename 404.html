@@ -159,5 +159,38 @@
     </div>
   </div>
 </footer>
+<script>
+/* Invite links (game vetting, 29 Nov 2026): https://muslim-matching.com/v/CODE.
+   With the app on the iPhone, iOS opens the app straight away and this page never shows.
+   Without the app, this page shows the code and the way to get the app. */
+(function () {
+  var m = location.pathname.match(/^\/v\/([0-9A-Za-z]{7})\/?$/);
+  if (!m) return;
+  var code = m[1].toUpperCase();
+  document.title = 'You are invited to a vetting · Muslim Matching';
+  var main = document.querySelector('main');
+  if (!main) return;
+  main.innerHTML =
+    '<section class="max-w-xl mx-auto text-center pt-16 sm:pt-24 pb-8 fade-up">' +
+      '<div class="mono text-[11px]" style="color:#E84A78;letter-spacing:0.12em;text-transform:uppercase">Invite</div>' +
+      '<h1 class="display text-[clamp(2.1rem,6vw,3.3rem)] leading-[1.05] mt-4" style="color:#1A1A2E;text-wrap:balance">You are invited to a vetting</h1>' +
+      '<p class="mt-5 text-[1.075rem] leading-[1.7]" style="color:#5A5A6E;text-wrap:pretty">Someone you know wants to get to know you the halal way. You play 5 rounds together in the Muslim Matching app. In each round one of you picks 3 questions, and you both answer in your own words.</p>' +
+      '<ol class="mt-8 text-left mx-auto max-w-sm space-y-3 text-[15px]" style="color:#1A1A2E">' +
+        '<li><span class="mono" style="color:#1E3FF5">1</span>&nbsp;&nbsp;Get the Muslim Matching app.</li>' +
+        '<li><span class="mono" style="color:#1E3FF5">2</span>&nbsp;&nbsp;Create your account.</li>' +
+        '<li><span class="mono" style="color:#1E3FF5">3</span>&nbsp;&nbsp;Open this link again, or type the code on the Matches tab.</li>' +
+      '</ol>' +
+      '<div class="mt-8 inline-block rounded-2xl px-6 py-4" style="background:#F5F5F7">' +
+        '<div class="mono text-[11px]" style="color:#5A5A6E;letter-spacing:0.12em;text-transform:uppercase">Your code</div>' +
+        '<div class="mono text-[28px] mt-1" style="color:#1A1A2E;letter-spacing:0.25em">' + code + '</div>' +
+      '</div>' +
+      '<div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">' +
+        '<a href="https://apps.apple.com/app/id6829341263" class="text-white text-sm font-medium px-6 py-3 rounded-xl hover:opacity-90 transition-opacity" style="background:#1A1A2E">Get the app</a>' +
+        '<a href="muslimmatchingapp://v/' + code + '" class="text-sm font-medium px-6 py-3 rounded-xl hover:opacity-70 transition-opacity" style="color:#1A1A2E;background:#F5F5F7">I have the app, open it</a>' +
+      '</div>' +
+      '<p class="mt-8 text-[14px]" style="color:#5A5A6E">Links work for 7 days. Only a brother and a sister can do a vetting together.</p>' +
+    '</section>';
+})();
+</script>
 </body>
 </html>

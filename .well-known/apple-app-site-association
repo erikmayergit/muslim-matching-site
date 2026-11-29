@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["HF7568AHX3.com.muslimmatching.app"],
+        "components": [
+          { "/": "/v/*", "comment": "Invite links for a vetting (game vetting, 29 Nov 2026)" }
+        ]
+      }
+    ]
+  }
+}
