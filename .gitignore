@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+# private notes: this repo is the public website
+docs/
+STATUS.md

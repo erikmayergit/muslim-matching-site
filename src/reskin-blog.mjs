@@ -1,0 +1,129 @@
+// Gives the blog pages (written by Cadence's seo-publish) the new site menu, footer,
+// end-of-article box and download buttons. Safe to run again: each block is wrapped in
+// <!-- mm:x --> markers after the first run and replaced in place next time.
+// Only the shell changes. Article text is never touched.
+
+import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { header, footer, CTA_SCRIPT, storeButtons, APP_STORE_ID } from "./layout.mjs";
+import { fixArticleLinks } from "./link-map.mjs";
+import { BLOG_FONTS, BLOG_STYLE, BLOG_INDEX, groupedPostList, relatedBlock, postJsonLd } from "./blog-shared.mjs";
+
+const HEADER = `<!-- mm:header -->\n${header("/blog/")}\n<!-- /mm:header -->`;
+const FOOTER = `<!-- mm:footer -->\n${footer()}\n<!-- /mm:footer -->`;
+const SCRIPT = `<!-- mm:script -->\n${CTA_SCRIPT}\n<!-- /mm:script -->`;
+const HEAD = (cssv) =>
+  `<!-- mm:head -->${BLOG_FONTS}<link rel="stylesheet" href="/assets/site.css?v=${cssv}" /><meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}" /><!-- /mm:head -->`;
+
+const POST_CTA = `<!-- mm:cta -->
+<aside class="mt-12 mx-auto" style="max-width:68ch">
+  <div class="panel p-8 sm:p-10 text-center">
+    <div class="eyebrow">Muslim Matching</div>
+    <h3 class="display text-2xl sm:text-3xl leading-tight mt-2">Ready to start looking for a spouse?</h3>
+    <p class="text-[15px] sm:text-base leading-relaxed mt-3 mx-auto text-muted" style="max-width:52ch">Muslim Matching has no photos, no chat and no calls. You ask each other real questions in writing over five stages, then the brother speaks to her walī. It is free on iPhone, Android and in your browser.</p>
+    <div class="mt-6">${storeButtons("blog_post_end", { center: true })}</div>
+  </div>
+</aside>
+<!-- /mm:cta -->`;
+
+const INDEX_BUTTONS = `<!-- mm:index-cta --><div class="mt-7">${storeButtons("blog_index", { center: true })}</div><!-- /mm:index-cta -->`;
+
+function swap(html, name, firstRunRe, block) {
+  const marked = new RegExp(`<!-- mm:${name} -->[\\s\\S]*?<!-- /mm:${name} -->`);
+  if (marked.test(html)) return html.replace(marked, block);
+  return firstRunRe.test(html) ? html.replace(firstRunRe, block) : html;
+}
+
+const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// The old head pulled Tailwind from a CDN plus four font families. The site's own CSS
+// (built with the blog in Tailwind's content list) and one font link replace them.
+function slimHead(h) {
+  h = h.replace(/<link rel="preconnect" href="https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|api\.fontshare\.com)"[^>]*>\n?/g, "");
+  h = h.replace(/<link href="https:\/\/api\.fontshare\.com[^>]*>\n?/g, "");
+  h = h.replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2\?family=Mona\+Sans[^>]*>\n?/g, "");
+  h = h.replace(/<script src="https:\/\/cdn\.tailwindcss\.com"><\/script>\n?/g, "");
+  h = h.replace(/<style>\s*#post-list > \.post-card \+ \.post-card\{[^}]*\}\s*<\/style>\n?/g, "");
+  const style = `<!-- mm:style -->${BLOG_STYLE}<!-- /mm:style -->`;
+  if (/<!-- mm:style -->/.test(h)) return h.replace(/<!-- mm:style -->[\s\S]*?<!-- \/mm:style -->/, style);
+  return h.replace(/<style>\s*:root\{ --ink:[\s\S]*?<\/style>/, style);
+}
+
+// Posts listed on the blog index: [{ slug, date, title, html }] newest first.
+function readIndexCards(indexHtml) {
+  const out = [];
+  for (const m of indexHtml.matchAll(/<a class="post-card[\s\S]*?<\/a>/g)) {
+    const html = m[0];
+    const slug = (html.match(/data-slug="([^"]*)"/) || [])[1];
+    const date = (html.match(/data-date="([^"]*)"/) || [])[1] || "";
+    const title = ((html.match(/<h3[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || "").trim();
+    if (slug) out.push({ slug, date, title, html });
+  }
+  return out.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+function upgradeIndex(h, cards) {
+  const { title, desc, eyebrow, h1 } = BLOG_INDEX;
+  h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
+  h = h.replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g, `$1${esc(desc)}"`);
+  h = h.replace(/(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*"/g, `$1${esc(title)}"`);
+  h = h.replace(/<div class="mono text-\[11px\] mb-3"[^>]*>[^<]*<\/div>\s*<h1[^>]*>[^<]*<\/h1>\s*<p[^>]*>[^<]*<\/p>/,
+    `<div class="eyebrow">${eyebrow}</div>\n    <h1 class="display text-4xl sm:text-5xl leading-tight mt-2">${h1}</h1>\n    <p class="lead mt-4 mx-auto" style="max-width:52ch">${esc(desc)}</p>`);
+  const list = `<!-- mm:list -->\n    ${groupedPostList(cards)}\n    <!-- /mm:list -->`;
+  if (/<!-- mm:list -->/.test(h)) return h.replace(/<!-- mm:list -->[\s\S]*?<!-- \/mm:list -->/, list);
+  return h.replace(/<div id="post-list"[^>]*>[\s\S]*<\/a>\s*<\/div>/, list);
+}
+
+function upgradePost(h, slug, cards) {
+  // Google labels: one BlogPosting tied to the site's company, plus a breadcrumb.
+  h = h.replace(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/, (whole, json) => {
+    let o; try { o = JSON.parse(json); } catch { return whole; }
+    if (o["@graph"]) return whole;
+    return `<script type="application/ld+json">\n${JSON.stringify(postJsonLd({ slug, title: o.headline, description: o.description, published: o.datePublished, modified: o.dateModified })).replace(/</g, "\\u003c")}\n</script>`;
+  });
+  // A one-word headline ("Nikah") becomes the page title, so the H1 says what the page is about.
+  const t = (h.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+  h = h.replace(/(<h1 class="post-title[^"]*"[^>]*>)([^<]*)(<\/h1>)/, (w, a, txt, b) =>
+    txt.trim().split(/\s+/).length <= 2 && t ? a + t.split(/ [|—] /)[0].trim() + b : w);
+  const me = cards.find((c) => c.slug === slug);
+  const block = relatedBlock(slug, me ? me.title : slug, cards);
+  if (/<!-- mm:related -->/.test(h)) return h.replace(/<!-- mm:related -->[\s\S]*?<!-- \/mm:related -->/, block);
+  return h.replace("<!-- mm:cta -->", `${block}\n<!-- mm:cta -->`);
+}
+
+export function reskinBlog(root, cssv) {
+  const dir = join(root, "blog");
+  if (!existsSync(dir)) return 0;
+  const files = [join(dir, "index.html")];
+  const slugs = new Set();
+  for (const slug of readdirSync(dir)) {
+    const f = join(dir, slug, "index.html");
+    if (existsSync(f)) { files.push(f); slugs.add(slug); }
+  }
+  const cards = readIndexCards(readFileSync(files[0], "utf8"));
+  let n = 0;
+  for (const f of files) {
+    let h = readFileSync(f, "utf8");
+    const before = h;
+    const slug = f === files[0] ? null : f.split("/").slice(-2)[0];
+    h = slimHead(h);
+    h = fixArticleLinks(h, slugs);
+    // Site menu: the first <header> with the old floating-nav classes (the article's own <header> stays).
+    h = swap(h, "header", /<header class="px-3 sm:px-4 md:px-6 pt-3[^"]*">[\s\S]*?<\/header>/, HEADER);
+    h = swap(h, "footer", /<footer class="px-3 sm:px-4 md:px-6 pb-10[^"]*">[\s\S]*?<\/footer>/, FOOTER);
+    h = swap(h, "cta", /<aside class="mt-12 mx-auto" style="max-width:68ch">[\s\S]*?<\/aside>/, POST_CTA);
+    h = swap(h, "index-cta", /<a href="\/" class="inline-block mt-6[^"]*"[^>]*>Subscribe — join the waitlist<\/a>/, INDEX_BUTTONS);
+    h = /<!-- mm:head -->/.test(h)
+      ? h.replace(/<!-- mm:head -->[\s\S]*?<!-- \/mm:head -->/, HEAD(cssv))
+      : h.replace("</head>", `${HEAD(cssv)}\n</head>`);
+    h = /<!-- mm:script -->/.test(h)
+      ? h.replace(/<!-- mm:script -->[\s\S]*?<!-- \/mm:script -->/, SCRIPT)
+      : h.replace("</body>", `${SCRIPT}\n</body>`);
+    h = slug ? upgradePost(h, slug, cards) : upgradeIndex(h, cards);
+    if (h !== before) {
+      writeFileSync(f, h);
+      n++;
+    }
+  }
+  return n;
+}
