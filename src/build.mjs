@@ -13,6 +13,7 @@ import QRCode from "qrcode";
 import { page, SITE } from "./layout.mjs";
 import { buildPages } from "./pages.mjs";
 import { reskinBlog } from "./reskin-blog.mjs";
+import { REDIRECTS, redirectPage } from "./redirects.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -55,6 +56,13 @@ for (const p of pages) {
   writeFileSync(out, html);
 }
 
+// Merged posts: a forwarding page at each old address.
+for (const [from, to] of Object.entries(REDIRECTS)) {
+  if (!existsSync(join(ROOT, "blog", to, "index.html"))) throw new Error(`redirects.mjs: /blog/${to}/ does not exist`);
+  mkdirSync(join(ROOT, "blog", from), { recursive: true });
+  writeFileSync(join(ROOT, "blog", from, "index.html"), redirectPage(to));
+}
+
 const reskinned = reskinBlog(ROOT, cssv);
 
 // ── sitemap.xml: marketing pages + legal pages + every blog post folder ────
@@ -67,7 +75,7 @@ if (existsSync(blogDir)) {
   urls.push({ loc: `${SITE}/blog/`, lastmod: ([...readFileSync(join(blogDir, "index.html"), "utf8").matchAll(/data-date="(\d{4}-\d\d-\d\d)/g)].map((m) => m[1]).sort().pop() || today), pri: "0.7" });
   for (const slug of readdirSync(blogDir).sort()) {
     const f = join(blogDir, slug, "index.html");
-    if (!existsSync(f)) continue;
+    if (!existsSync(f) || Object.hasOwn(REDIRECTS, slug)) continue;
     const html = readFileSync(f, "utf8");
     const mod = (html.match(/"dateModified":"([^"]+)"/) || html.match(/article:published_time" content="([^"]+)"/) || [])[1];
     urls.push({ loc: `${SITE}/blog/${slug}/`, lastmod: mod ? mod.slice(0, 10) : statSync(f).mtime.toISOString().slice(0, 10), pri: "0.6" });

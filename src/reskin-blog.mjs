@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { header, footer, CTA_SCRIPT, storeButtons, APP_STORE_ID } from "./layout.mjs";
 import { fixArticleLinks } from "./link-map.mjs";
+import { REDIRECTS, fixMergedLinks } from "./redirects.mjs";
 import { BLOG_FONTS, BLOG_STYLE, BLOG_INDEX, groupedPostList, relatedBlock, postJsonLd } from "./blog-shared.mjs";
 
 const HEADER = `<!-- mm:header -->\n${header("/blog/")}\n<!-- /mm:header -->`;
@@ -71,7 +72,7 @@ function upgradeIndex(h, cards) {
     `<div class="eyebrow">${eyebrow}</div>\n    <h1 class="display text-4xl sm:text-5xl leading-tight mt-2">${h1}</h1>\n    <p class="lead mt-4 mx-auto" style="max-width:52ch">${esc(desc)}</p>`);
   const list = `<!-- mm:list -->\n    ${groupedPostList(cards)}\n    <!-- /mm:list -->`;
   if (/<!-- mm:list -->/.test(h)) return h.replace(/<!-- mm:list -->[\s\S]*?<!-- \/mm:list -->/, list);
-  return h.replace(/<div id="post-list"[^>]*>[\s\S]*<\/a>\s*<\/div>/, list);
+  return h.replace(/<div id="post-list"[^>]*>[\s\S]*?<\/a>\s*<\/div>(?=\s*<\/section>\s*<\/main>)/, list);
 }
 
 function upgradePost(h, slug, cards) {
@@ -98,9 +99,10 @@ export function reskinBlog(root, cssv) {
   const slugs = new Set();
   for (const slug of readdirSync(dir)) {
     const f = join(dir, slug, "index.html");
+    if (Object.hasOwn(REDIRECTS, slug)) continue;
     if (existsSync(f)) { files.push(f); slugs.add(slug); }
   }
-  const cards = readIndexCards(readFileSync(files[0], "utf8"));
+  const cards = readIndexCards(readFileSync(files[0], "utf8")).filter((c) => !Object.hasOwn(REDIRECTS, c.slug));
   let n = 0;
   for (const f of files) {
     let h = readFileSync(f, "utf8");
@@ -108,6 +110,7 @@ export function reskinBlog(root, cssv) {
     const slug = f === files[0] ? null : f.split("/").slice(-2)[0];
     h = slimHead(h);
     h = fixArticleLinks(h, slugs);
+    if (slug) h = fixMergedLinks(h);
     // Site menu: the first <header> with the old floating-nav classes (the article's own <header> stays).
     h = swap(h, "header", /<header class="px-3 sm:px-4 md:px-6 pt-3[^"]*">[\s\S]*?<\/header>/, HEADER);
     h = swap(h, "footer", /<footer class="px-3 sm:px-4 md:px-6 pb-10[^"]*">[\s\S]*?<\/footer>/, FOOTER);

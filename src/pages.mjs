@@ -425,6 +425,7 @@ ${ctaBand("how_footer", "Get the app and start your first round", "It's free on 
     </ul>
     <h2>What it does</h2>
     <p>Two people who both said yes go through five stages of questions. Each of you picks questions for the other to answer, in writing. The topics are the ones you would ask: polygyny, hijra, living with the in-laws, which scholars they follow, how many children and when, money, schooling, the mahr, the wedding, the timing.</p>
+    <p>Want to see them? Read our <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a>. Several are for you.</p>
     <p>Nobody sees an answer until both have answered, so nobody can just say what the other wants to hear.</p>
     <h2>Where you come in</h2>
     <p>When both are sure, the brother gets your number. You speak to someone whose answers to the hard questions are already written down. So you don't need the whole evening to find things out. You can ask him about any of his answers, and spend your time on the things only a family can judge.</p>
@@ -589,7 +590,7 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
 </ul>
 <h2>Who it's for</h2>
 <p>It's for Muslims aged 18 or older who want to get married, born Muslim or revert. It works in 8 languages, on iPhone, Android and the web. If you only want to browse and chat to see where it goes, this app isn't the right fit.</p>
-<p>Read first: <a href="/blog/how-to-get-married-in-islam/">how to get married in Islam</a> and <a href="/blog/nikah-requirements-in-quran/">what a nikah needs</a>.</p>`,
+<p>Read first: <a href="/blog/how-to-get-married-in-islam/">how to get married in Islam</a> and <a href="/blog/nikah-rules-in-islam/">what a nikah needs</a>.</p>`,
     faqHeading: "About Muslim marriage apps",
     faq: [
       ["Are Muslim marriage apps halal?", "It depends on how the app works, and not on what it calls itself. Photos, private chat and no walī are the problem. An app with no photos, no chat and the walī built in is a different thing."],
@@ -619,7 +620,7 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
   <li><strong>Next steps:</strong> how the walī gets involved, nikah conditions, the wedding, the timing.</li>
 </ul>
 <p>We put the deal breakers first. If you disagree on polygyny, it's better to know that before anything else.</p>
-<p>More on the nikah itself: <a href="/blog/what-is-nikah/">what a nikah is</a>, <a href="/blog/nikah-ceremony-step-by-step/">the ceremony step by step</a> and <a href="/blog/mahr-islam/">mahr in Islam</a>.</p>`,
+<p>More on the nikah itself: <a href="/blog/what-is-nikah/">what a nikah is</a>, <a href="/blog/nikah-ceremony/">the ceremony step by step</a> and <a href="/blog/mahr-islam/">mahr in Islam</a>.</p>`,
     faqHeading: "About the nikah app",
     faq: [
       ["Does the app do the nikah?", "No. The app helps two people get to a clear yes or no, and then brings in the walī. The nikah happens with the walī, the witnesses and the families, as it always has."],
@@ -649,7 +650,7 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
   <li>Ask the questions that decide a marriage, in writing, in turns. Nobody sees an answer until both are in.</li>
   <li>When you're both sure, bring in her walī. Then it's the family.</li>
 </ul>
-<p>Read more: <a href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a> and <a href="/blog/muslim-marriage-rules/">Muslim marriage rules</a>.</p>`,
+<p>Read more: <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>, <a href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a> and <a href="/blog/muslim-marriage-rules/">Muslim marriage rules</a>.</p>`,
     faqHeading: "About halal dating",
     faq: [
       ["Is dating allowed in Islam?", `Dating the way most apps mean it, private meetings and closeness before marriage, isn't. Getting to know a possible spouse for marriage, modestly and with the family involved, is. Read <a class="text-ultra underline" href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a>`],
@@ -676,7 +677,7 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
 <p>Living with the in-laws, polygyny, hijra, how many children and when, money, schooling and the mahr. You go through them in five stages, in writing. So when the families meet, the answers are already there.</p>
 <h2>In the language you're at home in</h2>
 <p>English, Arabic, Urdu, Turkish, Indonesian, French, Spanish and German.</p>
-<p>Read more: <a href="/blog/muslim-marriage-contract-nikah-nama/">the nikah nama</a> and <a href="/blog/matchmaking-muslim/">Muslim matchmaking</a>.</p>`,
+<p>Read more: <a href="/blog/nikah-nama/">the nikah nama</a> and <a href="/blog/matchmaking-muslim/">Muslim matchmaking</a>.</p>`,
     faqHeading: "About Muslim matrimony",
     faq: [
       ["Can parents make the profile for their son or daughter?", "The profile belongs to the person getting married, who must be 18 or older. The family comes in at the walī step."],
