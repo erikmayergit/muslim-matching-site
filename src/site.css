@@ -63,7 +63,23 @@
   .prose-page h2 { @apply display text-2xl sm:text-3xl mt-12 text-ink; line-height: 1.15; }
   .prose-page h3 { @apply font-semibold text-lg mt-8 text-ink; }
   .prose-page ul { @apply mt-4 space-y-2 pl-5 list-disc text-[17px] leading-[1.7] text-ink/65; }
+  .prose-page ol { @apply mt-4 space-y-2 pl-6 list-decimal text-[17px] leading-[1.7] text-ink/65; }
   .prose-page li::marker { color: #1E3FF5; }
+  /* Comparison tables: scroll sideways on phones, first column stays in view */
+  .cmp-wrap { @apply mt-6 overflow-x-auto rounded-2xl border border-line bg-white; -webkit-overflow-scrolling: touch; }
+  .cmp-wrap:focus-visible { outline: 2px solid #1E3FF5; outline-offset: 2px; }
+  .cmp { @apply w-full text-left text-[15px] leading-[1.55] text-ink/70; border-collapse: separate; border-spacing: 0; }
+  .cmp:has(th:nth-child(5)) { min-width: 980px; }
+  .cmp th, .cmp td { @apply px-4 py-4 align-top border-b border-line; }
+  .cmp tbody tr:last-child > * { border-bottom: 0; }
+  @media (max-width: 640px) { .cmp:not(:has(th:nth-child(5))) :is(th, td) { @apply px-3 py-3 text-sm; min-width: 0; } }
+  .cmp thead th { @apply text-sm font-semibold text-ink; background: #FAF8F3; }
+  .cmp tbody th { @apply font-semibold text-ink; position: sticky; left: 0; background: #fff; width: 150px; }
+  .cmp:has(th:nth-child(5)) tbody th { min-width: 124px; }
+  .cmp thead th:first-child { position: sticky; left: 0; }
+  .cmp small { @apply block text-[13px] font-normal text-ink/60; }
+  .cmp td a { @apply block mt-1 text-[13px]; }
+  .cmp tr.us > * { background: #EEF1FF; }
   .prose-page a { @apply text-ultra underline underline-offset-2; }
   .prose-page strong { @apply text-ink font-semibold; }
 

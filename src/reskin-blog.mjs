@@ -5,7 +5,7 @@
 
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { header, footer, CTA_SCRIPT, storeButtons, APP_STORE_ID } from "./layout.mjs";
+import { header, footer, CTA_SCRIPT, storeButtons, APP_STORE_ID, IOS_LIVE } from "./layout.mjs";
 import { fixArticleLinks } from "./link-map.mjs";
 import { REDIRECTS, fixMergedLinks } from "./redirects.mjs";
 import { BLOG_FONTS, BLOG_STYLE, BLOG_INDEX, groupedPostList, relatedBlock, postJsonLd } from "./blog-shared.mjs";
@@ -14,7 +14,7 @@ const HEADER = `<!-- mm:header -->\n${header("/blog/")}\n<!-- /mm:header -->`;
 const FOOTER = `<!-- mm:footer -->\n${footer()}\n<!-- /mm:footer -->`;
 const SCRIPT = `<!-- mm:script -->\n${CTA_SCRIPT}\n<!-- /mm:script -->`;
 const HEAD = (cssv) =>
-  `<!-- mm:head -->${BLOG_FONTS}<link rel="stylesheet" href="/assets/site.css?v=${cssv}" /><meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}" /><!-- /mm:head -->`;
+  `<!-- mm:head -->${BLOG_FONTS}<link rel="stylesheet" href="/assets/site.css?v=${cssv}" />${IOS_LIVE ? `<meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}" />` : ""}<!-- /mm:head -->`;
 
 const POST_CTA = `<!-- mm:cta -->
 <aside class="mt-12 mx-auto" style="max-width:68ch">

@@ -19,7 +19,7 @@
 // HADITH: only the two cleared in References/2026-06-01-scholarly-verification-hadith.md, with source.
 
 import {
-  SITE, BRAND, WEB_APP, APP_STORE_ID, esc, storeButtons, faqBlock, faqSchema, ctaBand, pageHero,
+  SITE, BRAND, WEB_APP, APP_STORE_ID, IOS_LIVE, esc, storeButtons, faqBlock, faqSchema, ctaBand, pageHero,
   breadcrumbSchema, arrowIcon, appStoreUrl, playUrl, webAppUrl, sparkles, heroGlow,
 } from "./layout.mjs";
 
@@ -40,7 +40,7 @@ const APP_SCHEMA = {
   applicationCategory: "LifestyleApplication",
   url: SITE + "/",
   publisher: { "@id": ORG_ID },
-  downloadUrl: [`https://apps.apple.com/app/id${APP_STORE_ID}`, "https://play.google.com/store/apps/details?id=com.muslimmatching.app", WEB_APP],
+  downloadUrl: [...(IOS_LIVE ? [`https://apps.apple.com/app/id${APP_STORE_ID}`] : []), "https://play.google.com/store/apps/details?id=com.muslimmatching.app", WEB_APP],
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description: "A Muslim marriage app with no photos, no chat and no calls. Five stages of real questions in writing, then the walī steps in.",
   inLanguage: ["en", "ar", "ur", "tr", "id", "fr", "es", "de"],
@@ -521,7 +521,7 @@ ${ctaBand("faq_footer", "Get the app and start your first round", "It's free on 
   pages.push({
     path: "/download/",
     title: "Get the Muslim Matching App: iPhone, Android or Web",
-    description: "Download Muslim Matching on the App Store or Google Play, or use it straight away in your browser.",
+    description: IOS_LIVE ? "Download Muslim Matching on the App Store or Google Play, or use it straight away in your browser." : "Get Muslim Matching on Google Play, or use it straight away in the browser on your iPhone or laptop.",
     noindex: true,
     body: `<section class="relative overflow-hidden pt-16 sm:pt-24 pb-24">
   ${heroGlow}
@@ -542,11 +542,163 @@ ${ctaBand("faq_footer", "Get the app and start your first round", "It's free on 
   var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
   var android=/Android/.test(ua);
   var spot=q.get("utm_source")==="qr"?"qr":"download_redirect";
-  if(window.gtag&&(ios||android)) gtag("event","cta_click",{cta:ios?"appstore":"play",spot:spot,visitor_os:ios?"ios":"android"});
+  if(window.gtag&&(ios||android)) gtag("event","cta_click",{cta:ios?"${IOS_LIVE ? "appstore" : "webapp_ios"}":"play",spot:spot,visitor_os:ios?"ios":"android"});
   if(ios) location.replace(${JSON.stringify(appStoreUrl("download_redirect"))}.replace("download_redirect",spot));
   else if(android) location.replace(${JSON.stringify(playUrl("download_redirect"))}.replace("download_redirect",spot));
 })();
 </script>`,
+  });
+
+  // PAGES FOR AI ANSWERS AND SEARCH (15 Dec 2026)
+  // The comparison page is the ONE page that may name other apps (Erik, 15 Dec 2026: "a is fine").
+  // Facts only, each with a link to that app's own page. Recheck every few months and change CHECKED.
+  const CHECKED = "15 December 2026";
+  const src = (href, label) => `<a href="${href}" target="_blank" rel="noopener nofollow">${label}</a>`;
+  const table = (head, rows, caption) => `<div class="cmp-wrap" tabindex="0" role="region" aria-label="${esc(caption)}"><table class="cmp"><caption class="sr-only">${caption}</caption><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows
+    .map((r) => `<tr${r.us ? ' class="us"' : ""}><th scope="row">${r.name}</th>${r.cells.map((c) => `<td>${c}</td>`).join("")}</tr>`)
+    .join("")}</tbody></table></div>`;
+  const articleSchema = (headline, path) => ({
+    "@type": "Article", headline, mainEntityOfPage: SITE + path, datePublished: "2026-12-15", dateModified: "2026-12-15",
+    author: { "@id": ORG_ID }, publisher: { "@id": ORG_ID },
+  });
+  const byline = `<p class="!mt-0 !text-sm">By the Muslim Matching team. Checked on ${CHECKED}.</p>`;
+
+  const FAQ_NOPHOTO = [
+    ["Is there a Muslim marriage app without photos?", "Yes. Muslim Matching has no profile photos at all. Everyone has an avatar, and you read about the person's deen, family and background."],
+    ["Is there a Muslim marriage app without chat?", "Yes. Muslim Matching has no chat and no calls. Two people who match answer five stages of questions in writing, and every answer is checked before it's sent."],
+    ["How do you know if you find each other attractive?", "The app leaves that to the meeting. Once you're both sure about the big things, the brother calls her walī, and the families arrange for you to see each other in a halal way."],
+    ["Can I hide my photo on other apps instead?", `Some apps let you blur it, and some blur it for you. Our <a class="text-ultra underline" href="/compare-muslim-marriage-apps/">comparison of Muslim marriage apps</a> shows which ones.`],
+    ["Is it free?", "Browsing, 5 requests a day, all five stages and the walī step are free. Premium is optional."],
+  ];
+  pages.push({
+    path: "/muslim-marriage-app-no-photos/",
+    title: "Muslim Marriage App Without Photos or Chat | Muslim Matching",
+    description: "Yes, there is a Muslim marriage app without photos or chat. On Muslim Matching you use an avatar, answer questions in writing, then he calls her walī.",
+    schema: [APP_SCHEMA, articleSchema("A Muslim marriage app without photos or chat", "/muslim-marriage-app-no-photos/"), faqSchema(FAQ_NOPHOTO), breadcrumbSchema("App without photos or chat", "/muslim-marriage-app-no-photos/")],
+    body: `${pageHero({ eyebrow: "No photos, no chat", h1: "A Muslim marriage app without photos or chat", lead: "Yes, it exists. On Muslim Matching nobody has a photo, and there's no chat and no calls. You ask each other questions in writing, over five stages. When you're both sure, the brother gets her walī's number.", spot: "kw_nophoto_hero" })}
+<section class="wrap mt-16 grid lg:grid-cols-[1.4fr_1fr] gap-12 items-start">
+  <div class="prose-page max-w-2xl min-w-0" data-reveal>${byline}
+<h2>How it works without photos</h2>
+<p>Every profile has an avatar, which is a drawn figure. Next to it you read what matters for a marriage: how they practise, their family and background, where they live and what they're looking for. You choose who to ask based on that.</p>
+<h2>How it works without chat</h2>
+<p>You can't send a message. When you both say yes to each other's profile, you start five stages of questions:</p>
+<ol>
+  <li><strong>Deal breakers.</strong> Polygyny, hijra, children, the in-laws, the mahr.</li>
+  <li><strong>Worldview.</strong> Which scholars you follow and how you practise.</li>
+  <li><strong>Marriage views.</strong> Who does what at home, raising children, divorce.</li>
+  <li><strong>Lifestyle.</strong> Money, schooling, family visits, travel.</li>
+  <li><strong>Next steps.</strong> The walī, the wedding and the timing.</li>
+</ol>
+<p>You write your own answer before you can see theirs. Each answer is checked before it's sent, and phone numbers, links, flirting and plans to meet get blocked. No check catches everything, so you can also report or block someone at any time.</p>
+<h2>Photos and chat on most apps, and here</h2>
+${table(["", "Most marriage apps", "Muslim Matching"], [
+  { name: "What you see first", cells: ["A photo", "An avatar, their deen and their family"] },
+  { name: "How you talk", cells: ["Private chat after a match", "Set questions, answered in writing"] },
+  { name: "Who sees your face", cells: ["Depends on your settings", "Nobody on the app"] },
+  { name: "When the walī comes in", cells: ["Optional, if you add him", "At the end of every match that goes ahead"] },
+], "Photos and chat on most marriage apps and on Muslim Matching")}
+<p>The names and the sources are in our <a href="/compare-muslim-marriage-apps/">comparison of Muslim marriage apps</a>.</p>
+<h2>Who it doesn't suit</h2>
+<p>If you want to see a face before you read a profile, or you'd like to message people freely, you won't enjoy this app. We're also newer and smaller than the big apps, so in some cities you'll find fewer people.</p>
+<p>Read next: <a href="/blog/what-is-a-wali/">what a walī is and what he does</a>, and <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a>.</p></div>
+  <div class="mx-auto w-full max-w-[290px] lg:sticky lg:top-24" data-reveal="2"><div class="phone">${IMG("01-browse", "A profile on Muslim Matching with an avatar, roots, languages and what she follows")}</div></div>
+</section>
+<div class="mt-20"></div>
+${faqBlock(FAQ_NOPHOTO, { heading: "About marriage apps without photos" })}
+${ctaBand("kw_nophoto_footer", "Start with who they are", "It's free on iPhone, Android and in your browser.")}`,
+  });
+
+  const IK = "https://islamicknot.com", HN = "https://healthynikah.com", WM = "https://walimarriage.com", MZ = "https://muzz.com/us/en/help";
+  const APPS = [
+    { us: true, name: "Muslim Matching <small>(ours)</small>", cells: [
+      `None. Everyone has an avatar.`,
+      `No chat, no calls. Five stages of written questions.`,
+      `The brother gets his number when both are sure.`,
+      `Free to browse, send 5 requests a day and do all five stages. Premium adds more, like seeing who sent you a request. ${src("https://play.google.com/store/apps/details?id=com.muslimmatching.app", "Google Play")}`] },
+    { name: "Muzz", cells: [
+      `Yes. Women can blur theirs, men can't. ${src(MZ + "/safety-and-privacy/why-cant-i-blur-my-photos-on-my-muzz-profile/", "Muzz help")}`,
+      `Yes, after a match. Video calls too. ${src("https://muzz.com/us/en/", "Muzz")}`,
+      `Optional. He gets weekly transcripts of the chats by email. ${src(MZ + "/muzz-101/how-do-i-include-a-chaperone-on-muzz/", "Muzz help")}`,
+      `Free to match and chat. Gold is optional. ${src("https://apps.apple.com/us/app/muzz-where-muslims-marry/id969997496", "App Store")}`] },
+    { name: "Salams", cells: [
+      `Yes. ${src("https://apps.apple.com/us/app/salams-halal-muslim-marriage/id965359176", "App Store")}`,
+      `Yes, after both swipe right. ${src("https://salams-app.zendesk.com/hc/en-us/articles/33997494786459-How-to-Send-a-Message", "Salams help")}`,
+      `You can say you require a walī. We found no way for him to follow a chat. ${src("https://apps.apple.com/us/app/salams-halal-muslim-marriage/id965359176", "App Store")}`,
+      `Free for the main features. Paid plans are optional. ${src("https://apps.apple.com/us/app/salams-halal-muslim-marriage/id965359176", "App Store")}`] },
+    { name: "Pure Matrimony", cells: [
+      `Yes. Women's are always blurred until she accepts an exchange. Men's start blurred. ${src("https://purematrimony.zendesk.com/hc/en-gb/articles/38478246775057", "Pure Matrimony help")}`,
+      `Yes. ${src("https://purematrimony.com/muslim-marriage-app", "Pure Matrimony")}`,
+      `Optional. He can join the conversation from the first message. ${src("https://purematrimony.com/muslim-marriage-app", "Pure Matrimony")}`,
+      `Free to download. We found no price list on its site. ${src("https://apps.apple.com/us/app/pure-matrimony/id1132189906", "App Store")}`] },
+    { name: "SingleMuslim", cells: [
+      `Yes, with a photo gallery. ${src("https://apps.apple.com/us/app/singlemuslim/id1116597910", "App Store")}`,
+      `Yes, messages. ${src("https://apps.apple.com/us/app/singlemuslim/id1116597910", "App Store")}`,
+      `Nothing about a walī on its App Store page. ${src("https://apps.apple.com/us/app/singlemuslim/id1116597910", "App Store")}`,
+      `Free to download and make a profile. ${src("https://apps.apple.com/us/app/singlemuslim/id1116597910", "App Store")}`] },
+    { name: "Sunnah Match", cells: [
+      `Not now. Photo sharing is marked "coming soon". ${src("https://www.sunnahmatch.com/how-it-works", "Sunnah Match")}`,
+      `Yes, with a time limit. ${src("https://apps.apple.com/us/app/sunnah-match-muslim-marriage/id1547984105", "App Store")}`,
+      `Women add his details before they accept a request. He can be invited to read along. ${src("https://www.sunnahmatch.com/how-it-works", "Sunnah Match")}`,
+      `Free profile. A paid membership to send introductions. ${src("https://www.sunnahmatch.com/how-it-works", "Sunnah Match")}`] },
+    { name: "IslamicKnot", cells: [
+      `Softly blurred, or none. ${src(IK + "/for-sisters", "IslamicKnot")}`,
+      `No private chat. ${src(IK + "/how-it-works", "IslamicKnot")}`,
+      `First contact. The man pays for his number and calls him. ${src(IK + "/how-it-works", "IslamicKnot")}`,
+      `Free for women. Men pay US$5 per family contact, less in packs. ${src(IK + "/how-it-works", "IslamicKnot")}`] },
+    { name: "Healthy Nikah <small>(UK)</small>", cells: [
+      `Hidden until a match, then shown once for a few seconds. ${src(HN + "/faq/", "Healthy Nikah")}`,
+      `No chat. A match gets phone numbers and email. ${src(HN + "/faq/", "Healthy Nikah")}`,
+      `A woman adds a walī or family contact before she can send a request. ${src(HN + "/", "Healthy Nikah")}`,
+      `Free to browse. Memberships from £11.99 to £24.99 a month. ${src(HN + "/pricing/", "Healthy Nikah")}`] },
+    { name: "Wali Marriage <small>(opens 15 March 2027)</small>", cells: [
+      `Yes. A woman's stay hidden until she chooses. ${src(WM + "/", "Wali Marriage")}`,
+      `Yes, once her walī approves. ${src(WM + "/how-it-works", "Wali Marriage")}`,
+      `He approves the man first and can read the conversation. ${src(WM + "/how-it-works", "Wali Marriage")}`,
+      `Joining is free. Paid plans add more. ${src(WM + "/", "Wali Marriage")}`] },
+  ];
+  const FAQ_CMP = [
+    ["Which Muslim marriage apps have no photos?", "Muslim Matching has no profile photos, only avatars. Sunnah Match shows none now and marks photo sharing as coming soon. IslamicKnot blurs photos, and Healthy Nikah hides them until a match."],
+    ["Which Muslim marriage apps have no chat?", "Muslim Matching, IslamicKnot and Healthy Nikah. Muslim Matching uses written questions, IslamicKnot sends the man to her walī, and Healthy Nikah shares contact details after a match."],
+    ["Which Muslim marriage apps involve the walī?", "On Muslim Matching the brother gets the walī's number when both are sure. On IslamicKnot he is the first contact. Healthy Nikah and Sunnah Match ask women for his details. On Muzz and Pure Matrimony adding him is optional. Wali Marriage, which opens in March 2027, has him approve first."],
+    ["Which Muslim marriage app is the biggest?", "Muzz. It says it has over 20 million members. If you want the most profiles to look through, start there."],
+    ["Are Muslim marriage apps halal?", "It depends on how you use one. Ask if it keeps you away from private talk, protects your modesty and brings in the walī. Ask a scholar you trust if you're unsure."],
+  ];
+  pages.push({
+    path: "/compare-muslim-marriage-apps/",
+    title: "Muslim Marriage Apps Compared: Photos, Chat, Wali, Cost",
+    description: "9 Muslim marriage apps compared on photos, chat, the wali and cost, with a link to the source for each fact. Checked on 15 December 2026.",
+    schema: [articleSchema("Muslim marriage apps compared", "/compare-muslim-marriage-apps/"), { "@type": "ItemList", name: "Muslim marriage apps compared", itemListElement: APPS.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a.name.replace(/\s*<small>.*<\/small>/, "") })) }, faqSchema(FAQ_CMP), breadcrumbSchema("Compare Muslim marriage apps", "/compare-muslim-marriage-apps/")],
+    body: `${pageHero({ eyebrow: "Comparison", h1: "Muslim marriage apps compared", lead: "Nine apps, four questions: do they show photos, is there private chat, when does the walī come in, and what does it cost? We make Muslim Matching, so we link a source for every other app. Check them yourself.", spot: "" })}
+<section class="wrap mt-6" data-reveal>
+  <div class="prose-page max-w-3xl">${byline}
+<h2>The short answer</h2>
+<ul>
+  <li><strong>No photos and no chat:</strong> Muslim Matching. You answer questions in writing, then the brother calls her walī.</li>
+  <li><strong>Straight to the walī:</strong> IslamicKnot. The man pays for the walī's number and calls him.</li>
+  <li><strong>The most people:</strong> Muzz, with private chat and an optional chaperone.</li>
+  <li><strong>Chat with blurred photos:</strong> Pure Matrimony.</li>
+  <li><strong>Working professionals in the UK:</strong> Healthy Nikah.</li>
+</ul>
+<h2>All nine side by side</h2>
+<p class="sm:hidden !text-sm">Swipe the table to the left to see more.</p></div>
+  <div class="prose-page mt-2">${table(["App", "Photos", "Private chat", "The walī", "Cost"], APPS, "Nine Muslim marriage apps compared on photos, chat, the walī and cost")}</div>
+  <div class="prose-page max-w-3xl">
+<h2>How to choose</h2>
+<h3>Start with the photos</h3>
+<p>Ask who can see your face, and from when. "Private photos" can mean blurred for everyone, hidden until a match, or never uploaded at all.</p>
+<h3>Then the chat</h3>
+<p>Private chat is where months go by. If an app has it, decide before you start how long you'll talk and who else can read it. If you'd like no chat at all, see <a href="/muslim-marriage-app-no-photos/">how an app without photos or chat works</a>.</p>
+<h3>Then the walī</h3>
+<p>Look at when he comes in: before the first word, during the talk or at the end. Not sure what his role is? Read <a href="/blog/what-is-a-wali/">what a walī is in Islam</a>.</p>
+<h3>Then the size</h3>
+<p>A big app gives you more profiles. A small one, like ours, asks more of each person but has fewer people near you. You can use a big one and a small one at the same time.</p>
+<h2>How we checked</h2>
+<p>We read each app's own website, help pages or store page on ${CHECKED}. Where we found nothing, we say so. We didn't test the other apps as members. Apps change, so check the source before you pay.</p>
+<p>Do you work on one of these apps and see a mistake? Write to <a href="mailto:support@muslim-matching.com">support@muslim-matching.com</a> and we'll correct it.</p></div>
+</section>
+<div class="mt-20"></div>
+${faqBlock(FAQ_CMP, { heading: "Questions about Muslim marriage apps" })}
+${ctaBand("compare_footer", "Want to try the one without photos?", "It's free on iPhone, Android and in your browser.")}`,
   });
 
   // KEYWORD PAGES

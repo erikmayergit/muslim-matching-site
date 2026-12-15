@@ -5,6 +5,9 @@ export const SITE = "https://muslim-matching.com";
 export const BRAND = "Muslim Matching";
 export const APP_STORE_ID = "6829341263";
 export const PLAY_ID = "com.muslimmatching.app";
+// false = Apple has not approved the app yet, so its App Store page is a 404. Then every iPhone
+// button opens the web app. Set to true on approval day, run the build twice, push.
+export const IOS_LIVE = false;
 export const WEB_APP = "https://app.muslim-matching.com";
 export const GA_ID = "G-P8EQRTMVTN";
 
@@ -13,7 +16,7 @@ export const esc = (s) =>
 
 // ── Links with tracking per button spot ────────────────────────────────────
 export const appStoreUrl = (spot) =>
-  `https://apps.apple.com/app/id${APP_STORE_ID}?ct=web_${spot}`;
+  IOS_LIVE ? `https://apps.apple.com/app/id${APP_STORE_ID}?ct=web_${spot}` : webAppUrl(spot);
 export const playUrl = (spot) =>
   `https://play.google.com/store/apps/details?id=${PLAY_ID}&referrer=${encodeURIComponent(
     `utm_source=website&utm_medium=cta&utm_content=${spot}`,
@@ -23,13 +26,16 @@ export const webAppUrl = (spot) =>
 
 const appleIcon = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.07 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.03.08 2.07-.52 2.71-1.28z"/></svg>`;
 const playIcon = `<svg aria-hidden="true" width="20" height="22" viewBox="0 0 24 26"><path fill="#00D7FE" d="M1.1.6C.8.9.6 1.4.6 2v22c0 .6.2 1.1.5 1.4l.1.1L13.5 13.2v-.3L1.2.5z"/><path fill="#FFCE00" d="M17.6 17.3l-4.1-4.1v-.3l4.1-4.1.1.1 4.9 2.8c1.4.8 1.4 2.1 0 2.9l-4.9 2.8z"/><path fill="#FF3A44" d="M17.7 17.2l-4.2-4.2L1.1 25.4c.5.5 1.2.5 2.1.1l14.5-8.3"/><path fill="#00F076" d="M17.7 8.8L3.2.5C2.3 0 1.6.1 1.1.6l12.4 12.4z"/></svg>`;
+const phoneIcon = `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M11 18.5h2"/></svg>`;
 const arrow = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 
 // Three buttons: App Store, Google Play, web app. data-os lets the small script put the
 // visitor's own store first on phones. The first store button is drawn as the main (filled) one.
 export function storeButtons(spot, { center = false } = {}) {
   return `<div class="cta-row flex flex-wrap items-center gap-3 ${center ? "justify-center" : ""}">
-  <a data-os="ios" data-cta="appstore" data-spot="${spot}" class="btn-store" href="${esc(appStoreUrl(spot))}" rel="noopener" aria-label="Download on the App Store">${appleIcon}App Store</a>
+  ${IOS_LIVE
+    ? `<a data-os="ios" data-cta="appstore" data-spot="${spot}" class="btn-store" href="${esc(appStoreUrl(spot))}" rel="noopener" aria-label="Download on the App Store">${appleIcon}App Store</a>`
+    : `<a data-os="ios" data-cta="webapp_ios" data-spot="${spot}" class="btn-store" href="${esc(appStoreUrl(spot))}" aria-label="Use Muslim Matching on iPhone, in your browser">${phoneIcon}Use on iPhone</a>`}
   <a data-os="android" data-cta="play" data-spot="${spot}" class="btn-store" href="${esc(playUrl(spot))}" rel="noopener" aria-label="Get it on Google Play">${playIcon}Google Play</a>
   <a data-os="web" data-cta="webapp" data-spot="${spot}" class="btn-web" href="${esc(webAppUrl(spot))}">Or use it in your browser ${arrow}</a>
 </div>`;
@@ -103,6 +109,9 @@ export function footer() {
       ["Nikah app", "/nikah-app/"],
       ["Halal dating", "/halal-dating/"],
       ["Muslim matrimony", "/muslim-matrimony/"],
+      ["App without photos or chat", "/muslim-marriage-app-no-photos/"],
+      ["Compare marriage apps", "/compare-muslim-marriage-apps/"],
+      ["What is a walī?", "/blog/what-is-a-wali/"],
       ["All articles", "/blog/"],
     ])}
     ${col("Legal", [
@@ -187,7 +196,7 @@ export function page({ path, title, description, body, schema = [], noindex = fa
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
 <link rel="canonical" href="${url}" />
-${noindex ? '<meta name="robots" content="noindex, follow" />\n' : ""}<meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}" />
+${noindex ? '<meta name="robots" content="noindex, follow" />\n' : ""}${IOS_LIVE ? `<meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}" />` : ""}
 <meta name="theme-color" content="#FAF8F3" />
 <link rel="icon" type="image/png" href="/assets/logo.png" />
 <link rel="apple-touch-icon" href="/assets/logo.png" />
