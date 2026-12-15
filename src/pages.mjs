@@ -115,7 +115,7 @@ const hero = () => `<section id="top" class="relative overflow-hidden pt-8 sm:pt
     <h1 class="mt-5 sm:mt-6 font-display font-bold text-[2.2rem] leading-[1.05] sm:text-7xl" style="letter-spacing:-0.04em;text-wrap:balance">Done with the talking stage? <span class="text-ultra">Find out if you fit before the walī gets the call.</span></h1>
     <p class="mx-auto mt-5 sm:mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-ink/60" style="text-wrap:pretty">Muslim Matching has no photos, no chat and no calls. You and your match answer each other's questions in writing, starting with your deal breakers. When you both say yes, the brother gets her walī's number.</p>
     <div class="mt-6 sm:mt-8">${storeButtons("hero", { center: true })}</div>
-    <p class="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-ink/45">${osIcon(appleSm)}${osIcon(androidSm)}${osIcon(globeSm)} It's free on iPhone, Android and in your browser.</p>
+    <p class="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-ink/45">${osIcon(appleSm)}${osIcon(androidSm)}${osIcon(globeSm)} Free on iPhone, Android and in your browser. For Muslims who are serious about nikah. 18+.</p>
   </div>
   <div class="fan relative mx-auto mt-14 flex max-w-5xl items-start justify-center px-2" data-fan>
     ${FAN.map(([img, r, y, alt], i) => `<div class="relative -mx-2 w-[30%] shrink-0 sm:-mx-1.5 sm:w-[19%] ${i === 0 || i === 4 ? "hidden sm:block" : ""} ${i === 2 ? "z-10" : ""}" style="--r:${r};--y:${y};transition-delay:${0.25 + Math.abs(i - 2) * 0.07}s"><div class="fan-card">${IMG(img, alt, "!pt-0", i === 2)}</div></div>`).join("\n    ")}
@@ -124,10 +124,10 @@ const hero = () => `<section id="top" class="relative overflow-hidden pt-8 sm:pt
 </section>`;
 
 const FACTS = [
-  ["0", "photos", "Everyone uses an avatar, so you read about the person first."],
-  ["0", "chats", "There's no open chat. You only answer each other's questions."],
-  ["5", "stages", "Questions in writing, starting with the deal breakers."],
-  ["1", "walī call", "At the end, the brother calls her walī and the families take over."],
+  ["0", "photos", "Everyone has a drawn figure instead of a photo, made from real details: covering or beard, skin, hair, height and weight."],
+  ["0", "private chat", "You only talk through written answers to questions. Phone numbers and links can't be sent."],
+  ["1st", "deal breakers", "The first stage is the things that can't bend: polygyny, kids, where you live, work and home, the mahr."],
+  ["1", "number shared", "Her walī's number is the only number that's ever shared, and only after you both say yes."],
 ];
 const facts = `<div class="mx-auto mt-2 mb-20 grid max-w-5xl grid-cols-2 gap-3 px-6 lg:grid-cols-4" data-reveal>
   ${FACTS.map(([n, l, d]) => `<div class="card flex flex-col sm:flex-row items-start gap-2 sm:gap-3 p-4"><span class="font-display text-2xl font-bold leading-none text-ultra">${n}</span><div><p class="text-sm font-semibold">${l}</p><p class="mt-0.5 text-xs leading-relaxed text-ink/50">${d}</p></div></div>`).join("\n  ")}
@@ -138,9 +138,9 @@ const broke = `<section class="bg-ink text-white">
     <div class="grid lg:grid-cols-[1.2fr_1fr] gap-14 items-end">
       <div data-strike>
         <p class="text-sm font-semibold" style="color:#8FA2FF">The problem</p>
-        <h2 class="h-sec mt-3 text-white">Most Muslim marriage apps still work like dating apps.</h2>
-        <p class="font-display font-bold text-[1.6rem] sm:text-4xl leading-[1.2] mt-10 tracking-tight"><span class="strike">Swiping on photos</span><br/><span class="strike">Chatting for months</span><br/><span class="strike">Finding the deal breakers too late</span></p>
-        <p class="font-display font-bold text-[1.6rem] sm:text-4xl leading-[1.2] mt-4 tracking-tight" style="color:#8FA2FF">Here you ask the important questions first.</p>
+        <h2 class="h-sec mt-3 text-white">If you've tried marriage apps, it probably feels like the same cycle on repeat.</h2>
+        <p class="font-display font-bold text-[1.6rem] sm:text-4xl lg:text-[1.85rem] xl:text-[2.05rem] leading-[1.25] mt-10 tracking-tight"><span class="strike">Swiping through photos</span><br/><span class="strike">Months in the talking stage</span><br/><span class="strike">Ghosted when you mention your walī</span></p>
+        <p class="mt-8 text-lg leading-relaxed text-white/75 max-w-xl">You chat for weeks, sometimes months. You get attached. Then one question about kids, money or where to live ends it, or the walī comes up and the other person goes quiet. We built ${BRAND} so those questions come first, in writing, before anyone gets attached.</p>
       </div>
       <div class="space-y-3" data-reveal>
         <div class="rounded-2xl p-6 border border-white/10" style="background:rgba(255,255,255,.04)">
@@ -159,9 +159,9 @@ const broke = `<section class="bg-ink text-white">
 </section>`;
 
 const STORY = [
-  ["01-browse", "Browse", "Read profiles without photos", "Profiles show someone's deen, family, background, languages and who they follow. Everyone uses an avatar instead of a photo, so you look at who the person is first.", "following", "What she follows", "-3deg"],
-  ["03-full-profile", "Match", "Send a request. If they say yes too, it's a match.", "You can send 5 requests a day for free. When you both say yes, you can see each other's full profile.", "values-build", "What she wants to build: worship Allah together, raise children on the Qur'an and Sunnah", "3deg"],
-  ["game-map", "Five stages", "Ask each other the questions that decide a marriage", "You go through five stages in order: deal breakers, worldview, marriage views, lifestyle and next steps. You pick 3 questions to ask from our list or write your own, and the other person answers in writing. Then you mark each answer good, neutral or bad. Only you see your marks.", null, null, "-3deg"],
+  ["01-browse", "Browse", "Look through profiles, not photos", "You see what matters for a marriage: how they practise, their family and background, where they live, and a drawn figure instead of a picture. Send a request to anyone who fits. You get 5 a day for free.", "following", "What she follows", "-3deg"],
+  ["03-full-profile", "Match", "When you both say yes, it's a match", "Nobody can message you out of nowhere. A match only starts when you both said yes to each other's profile. Then you can see each other's full profile.", "values-build", "What she wants to build: worship Allah together, raise children on the Qur'an and Sunnah", "3deg"],
+  ["game-map", "Five stages", "Ask each other the questions that decide a marriage", "You go through five stages in order: deal breakers, worldview, marriage views, lifestyle and next steps. You ask, the other person answers in writing, and the other way round. You mark each answer for yourself as good, neutral or bad. Only you see your marks. When it's your move, you have 24 hours. If you miss it, the match closes.", null, null, "-3deg"],
   ["game-wali", "The walī", "Then her walī gets involved", "After the last stage you both decide. If you both say yes, the brother gets her walī's name and number. From there it carries on with the families, outside the app.", null, null, "3deg"],
 ];
 const waliCard = `<div class="flex items-center gap-3"><span class="inline-flex w-10 h-10 rounded-full items-center justify-center text-white text-lg shrink-0" style="background:#1E3FF5">&#10003;</span><div><div class="font-semibold text-[15px]">Stage 5 done, you're both sure</div><div class="text-[13px] text-ink/50">Over to her walī</div></div></div>`;
@@ -185,7 +185,7 @@ ${STORY.map(([img, badge, t, d, piece, alt, r], i) =>
     visual: phoneStage(img, t, piece, alt, { tilt: i % 2 ? "-2deg" : "2deg", cardTilt: r, card: i % 2 ? "right-4 bottom-8 w-[64%]" : "left-4 bottom-8 w-[64%]" }),
   }),
 ).join("\n")}
-${ctaRow(spot, "Ready for stage 1? It's free.")}`;
+${ctaRow(spot, "Ready to start? It's free.")}`;
 
 // The round board: what actually gets asked.
 const rounds = `<section class="py-24 sm:py-28">
@@ -208,14 +208,32 @@ const rounds = `<section class="py-24 sm:py-28">
 </section>
 ${ctaRow("after_rounds", "Pick your first 3 questions in the app.")}`;
 
+const sides = `<section class="bg-alt py-24 sm:py-28">
+  <div class="wrap">
+    ${sectionHead("For sisters and brothers", "What it's like on each side")}
+    <div class="mt-12 grid gap-5 lg:grid-cols-2">
+      <div class="card p-7 sm:p-8" data-reveal>
+        <p class="text-sm font-semibold text-ultra">For sisters</p>
+        <h3 class="mt-2 font-display text-2xl font-bold tracking-tight">Nobody gets your photo or your number</h3>
+        ${checks(["No one sees your face. Your profile shows a drawn figure with your covering.", "No one can message you. Every word anyone sends you is checked first, and numbers, links and flirting are blocked.", "Only your walī's number is ever shared, only with a brother you said yes to, and only at the very end.", "You bring a man to your walī who already answered your deal breakers."], "text-[15px] text-ink/70")}
+      </div>
+      <div class="card p-7 sm:p-8" data-reveal>
+        <p class="text-sm font-semibold text-ultra">For brothers</p>
+        <h3 class="mt-2 font-display text-2xl font-bold tracking-tight">Be judged on your answers, not your photo</h3>
+        ${checks(["There's no photo to judge you on. She reads how you answer the questions that matter.", "You find out where she stands on polygyny, kids, work and where to live in the first stage, not after months.", "If she says yes at the end, you get her walī's number. You don't have to chase it.", "5 free requests a day. Premium gives you 25."], "text-[15px] text-ink/70")}
+      </div>
+    </div>
+    <div class="mt-8 text-center"><a href="/for-sisters/" class="btn-ghost">More for sisters ${arrowIcon}</a></div>
+  </div>
+</section>`;
+
 const chatTrap = row({
   eyebrow: "Why no chat",
   title: "Why there's no chat in the app",
   h: "h2",
   alt: true,
-  body: `<p class="lead mt-5 max-w-lg">When you chat every day, you get attached fast. But you still don't know if the marriage would work. Some people spend months with the wrong person because of that.</p>
-      <p class="lead mt-4 max-w-lg">Being alone with a non-mahram isn't allowed, and a private chat is very close to that. So we left it out and put the questions in its place.</p>
-      <p class="mt-5 text-xs text-ink/45 max-w-lg">The hadith on being alone with a non-mahram is in Jami at-Tirmidhi 2165 (graded sahih). Seeing a private chat the same way is our own view, not a fatwa.</p>`,
+  body: `<p class="lead mt-5 max-w-lg">Chatting feels like progress, but mostly it makes you attached before you know the answers that matter. It's also where people get pushed to move to WhatsApp, or asked for money.</p>
+      <p class="lead mt-4 max-w-lg">So there is no chat in ${BRAND}. You can only answer the questions you're asked, and every answer is checked before it's sent.</p>`,
   visual: phoneStage("game-answer", "Answering her question in writing instead of a chat", "game-ask", "Questions to ask, sorted by topic", { tilt: "-2deg", card: "right-4 bottom-8 w-[66%]", cardTilt: "3deg" }),
 });
 
@@ -240,18 +258,18 @@ const safety = row({
   title: "How we keep it safe",
   h: "h2",
   alt: true,
-  body: `<p class="lead mt-5 max-w-lg">We left out photos and private chat, because that's where people on marriage apps get pressured. On top of that, we check everything that gets sent.</p>`,
+  body: `<p class="lead mt-5 max-w-lg">We left out photos and private chat, because that's where people on marriage apps get pressured. On top of that, everything people write is checked before it's sent.</p>`,
   points: ["Every answer is checked before it's sent. Phone numbers, links, flirting and plans to meet get blocked.", "You can report or block anyone at any time. When you report someone, they're blocked too.", "Only people 18 or older can join.", "There are no ads, and we don't track you in the app."],
   visual: phoneStage("05-safety", "The report and block menu on a profile", "safety-menu", "Something not right? Report or block", { tilt: "2deg", card: "left-4 bottom-8 w-[70%]", cardTilt: "-2deg" }),
 }).replace("</div>\n    <div class=\"min-w-0", `<a href="/safety/" class="btn-ghost mt-7">How we keep it safe ${arrowIcon}</a></div>\n    <div class="min-w-0`);
 
 const wali = `<section class="py-24 sm:py-28">
   <div class="wrap">
-    ${sectionHead("For walīs and families", "When the walī gets the call, the big questions are already answered")}
+    ${sectionHead("For walīs and families", "When her walī gets the call, the big questions are already answered")}
     <div class="mt-14 grid gap-5 lg:grid-cols-[1.1fr_1fr]">
       <div class="card relative overflow-hidden p-7 sm:p-8 flex flex-col" data-reveal>
         <div class="absolute -right-4 -bottom-14 text-[14rem] leading-none text-ultra/[.06] font-serif select-none pointer-events-none" aria-hidden="true" lang="ar">وليّ</div>
-        <p class="relative text-lg leading-relaxed text-ink/80">Normally a walī meets a stranger and has one evening to find out everything. Here, the deal breakers, the deen, the marriage plans and the mahr are already answered in writing. So he can focus on what only a family can judge.</p>
+        <p class="relative text-lg leading-relaxed text-ink/80">By the last stage, the two of them have answered each other on deal breakers, worldview, marriage, lifestyle and next steps. The walī doesn't get these answers from the app, but he can ask the brother about any of them. His time goes to the things only a family can judge.</p>
         <div class="relative mt-auto pt-8"><a href="/for-walis/" class="btn-ghost">Send this to your walī ${arrowIcon}</a></div>
       </div>
       <div class="space-y-3">
@@ -282,7 +300,7 @@ const langs = `<section class="py-24 sm:py-28" aria-label="Languages">
 
 const free = `<section class="bg-alt py-24 sm:py-28">
   <div class="wrap">
-    ${sectionHead("Price", "Everything you need to get to the walī is free", "We make money from Premium. But you can browse, match, do all five stages and reach the walī without paying anything.")}
+    ${sectionHead("Price", "Everything you need to get to her walī is free", "We make money from Premium. But you can browse, match, do all five stages and reach the walī without paying anything.")}
     <div class="mx-auto mt-12 max-w-3xl rounded-2xl border bg-white p-6 sm:p-8 grid gap-8 sm:grid-cols-2" style="border-color:rgba(30,63,245,.35);box-shadow:0 12px 32px -12px rgba(30,63,245,.3)" data-reveal>
       <div class="sm:border-r sm:border-line sm:pr-8">
         <p class="text-sm font-semibold">${BRAND}</p>
@@ -297,7 +315,7 @@ const free = `<section class="bg-alt py-24 sm:py-28">
     </div>
     <div class="mx-auto mt-4 max-w-3xl card p-6" data-reveal="2">
       <p class="text-sm font-semibold">Premium, if you want to go faster</p>
-      <div class="mt-3 grid gap-2 sm:grid-cols-2">${["See who sent you a request, and accept it", "25 requests a day", "A Premium badge on your profile", "A second try after a vetting closes"].map((t) => `<div class="flex items-start gap-2.5 text-sm text-ink/65">${checkLi}<span>${t}</span></div>`).join("")}</div>
+      <div class="mt-3 grid gap-2 sm:grid-cols-2">${["See who sent you a request, and accept it", "25 requests a day", "More filters", "A Premium badge on your profile", "A second try after a match closes"].map((t) => `<div class="flex items-start gap-2.5 text-sm text-ink/65">${checkLi}<span>${t}</span></div>`).join("")}</div>
     </div>
   </div>
 </section>`;
@@ -326,7 +344,9 @@ const FAQ_HOME = [
   ["Why no photos?", "Because a photo makes you judge the wrong thing first. You're choosing who you share your dunya and akhirah with, so read about their deen and their family first. You'll see each other when you meet, with the walī there."],
   ["Why no chat?", "Daily chat makes people attached before they know if the marriage would work. Instead, you answer real questions in writing, and every answer is checked before it's sent."],
   ["How do the stages work?", "There are five stages: deal breakers, worldview, marriage views, lifestyle and next steps. You pick 3 questions at a time, from our list or your own, and the other person answers them in writing. They do the same for you. You mark each answer good, neutral or bad, and only you see your marks. When you're both done with a stage, you move on to the next one."],
-  ["Who sees my answers?", "Only you and your match can read the answers in your stages. Your good, neutral and bad marks are only for you. Your walī doesn't get your answers from the app, but he can ask the brother anything when they speak."],
+  ["Who sees my answers?", "Only you and your match. Your good, neutral and bad marks are only for you. The walī doesn't get your answers from the app."],
+  ["Can I end a match?", "Yes. You write a short reason, and the other person reads it."],
+  ["Is it halal?", "We don't give fatwas. What we can tell you is how it works: no photos, no private chat, everything checked, and her walī before any direct contact. Ask your own scholar if you're unsure."],
   ["When does the walī come in?", "After stage 5, when you're both sure. The brother gets her walī's number. From there it's the family, off the app."],
   ["I already know someone. Can we use it?", "Yes. Send them a vetting link. They join and you go through the same five stages."],
   ["Do I need to download anything?", `No. <a class="text-ultra underline" href="${WEB_APP}">app.muslim-matching.com</a> is the same app in your browser.`],
@@ -340,13 +360,14 @@ export function buildPages({ blogCards, qrSvg }) {
   pages.push({
     path: "/",
     title: "Muslim Marriage App: No Photos, No Chat | Muslim Matching",
-    description: "A Muslim marriage app where you ask the real questions first. No photos, no chat, no calls. Five stages of written questions, then her wali. Free.",
+    description: "A Muslim marriage app with no photos and no chat. Answer each other's questions in writing, deal breakers first, then her walī. Free.",
     schema: [ORG_SCHEMA, SITE_SCHEMA, APP_SCHEMA],
     body: `${hero()}
 ${facts}
 ${broke}
 ${story()}
 ${rounds}
+${sides}
 ${chatTrap}
 ${invite}
 ${safety}

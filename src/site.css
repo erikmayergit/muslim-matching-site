@@ -76,7 +76,7 @@
   details.menu > summary::-webkit-details-marker { display: none; }
 
   /* Strike-through lines in the dark "problem" block */
-  .strike { position: relative; display: inline-block; color: rgba(255,255,255,.45); }
+  .strike { position: relative; display: inline-block; white-space: nowrap; color: rgba(255,255,255,.45); }
   .strike::after { content: ""; position: absolute; left: -2%; right: -2%; top: 54%; height: .09em; background: #E84A78; border-radius: 99px; transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
   .in .strike::after, .strike.in::after { transform: scaleX(1); }
   /* On phones a line can wrap, so the strike is a real line-through that fades in instead. */
