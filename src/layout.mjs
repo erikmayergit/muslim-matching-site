@@ -51,9 +51,9 @@ export function header(current) {
     `<a href="${href}" class="${cls} ${current === href ? "text-ink" : "text-ink/60"} hover:text-ink transition-colors"${
       current === href ? ' aria-current="page"' : ""
     }>${label}</a>`;
-  const brand = `<a href="/" class="flex items-center gap-2.5 shrink-0" aria-label="${BRAND} home">
+  const brand = `<a href="/" class="flex items-center gap-2.5 max-[379px]:gap-1.5 shrink-0" aria-label="${BRAND} home">
       <img src="/assets/logo.png" alt="" width="30" height="30" class="h-[30px] w-auto rounded-lg" />
-      <span class="font-display font-bold text-[16px] tracking-tight">${BRAND}</span>
+      <span class="font-display font-bold text-[16px] max-[379px]:text-[14px] max-[339px]:text-[12px] tracking-tight">${BRAND}</span>
     </a>`;
   return `<header class="site-header sticky top-0 z-50 px-3 pt-3">
   <nav class="navbar" aria-label="Main">
@@ -63,7 +63,7 @@ export function header(current) {
       <a href="${esc(webAppUrl("header"))}" data-cta="webapp" data-spot="header" class="px-2 text-sm font-medium text-ink/75 hover:text-ink transition-colors">Open web app</a>
       <a href="/download/" data-cta="download" data-spot="header" class="btn-primary !rounded-full !px-5 !py-2">Get the app</a>
     </div>
-    <a href="/download/" data-cta="download" data-spot="header_mobile" class="btn-primary !rounded-full !px-4 !py-2 !text-[13px] whitespace-nowrap ml-auto md:hidden">Get the app</a>
+    <a href="/download/" data-cta="download" data-spot="header_mobile" class="btn-primary !rounded-full !px-4 max-[379px]:!px-3 !py-2 !text-[13px] max-[339px]:!text-[12px] whitespace-nowrap ml-auto md:hidden">Get the app</a>
     <details class="menu md:hidden">
       <summary class="flex h-11 w-11 items-center justify-center cursor-pointer" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
       <div class="absolute inset-x-3 mt-3 rounded-2xl border border-line bg-paper/95 backdrop-blur-xl px-5 py-4 flex flex-col gap-4 shadow-lg">

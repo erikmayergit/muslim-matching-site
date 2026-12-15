@@ -81,7 +81,7 @@
   .in .strike::after, .strike.in::after { transform: scaleX(1); }
   /* On phones a line can wrap, so the strike is a real line-through that fades in instead. */
   @media (max-width: 639px) {
-    .strike { display: inline; text-decoration-line: line-through; text-decoration-thickness: .09em; text-decoration-color: transparent; transition: text-decoration-color .5s ease; }
+    .strike { display: inline; white-space: normal; text-decoration-line: line-through; text-decoration-thickness: .09em; text-decoration-color: transparent; transition: text-decoration-color .5s ease; }
     .strike::after { display: none; }
     .in .strike { text-decoration-color: #E84A78; }
   }
