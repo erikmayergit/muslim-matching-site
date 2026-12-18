@@ -661,6 +661,7 @@ ${ctaBand("kw_nophoto_footer", "Start with who they are", "It's free on iPhone, 
     ["Which Muslim marriage apps have no chat?", "Muslim Matching, IslamicKnot and Healthy Nikah. Muslim Matching uses written questions, IslamicKnot sends the man to her walī, and Healthy Nikah shares contact details after a match."],
     ["Which Muslim marriage apps involve the walī?", "On Muslim Matching the brother gets the walī's number when both are sure. On IslamicKnot he is the first contact. Healthy Nikah and Sunnah Match ask women for his details. On Muzz and Pure Matrimony adding him is optional. Wali Marriage, which opens in March 2027, has him approve first."],
     ["Which Muslim marriage app is the biggest?", "Muzz. It says it has over 20 million members. If you want the most profiles to look through, start there."],
+    ["What is a good alternative to Muzz?", "For no photos and no chat, try Muslim Matching, which is ours. To go straight to the walī, look at IslamicKnot. To keep a chat with blurred photos, look at Pure Matrimony. Muzz has the most members, so you can also use it next to a smaller app."],
     ["Are Muslim marriage apps halal?", "It depends on how you use one. Ask if it keeps you away from private talk, protects your modesty and brings in the walī. Ask a scholar you trust if you're unsure."],
   ];
   pages.push({
@@ -692,6 +693,15 @@ ${ctaBand("kw_nophoto_footer", "Start with who they are", "It's free on iPhone, 
 <p>Look at when he comes in: before the first word, during the talk or at the end. Not sure what his role is? Read <a href="/blog/what-is-a-wali/">what a walī is in Islam</a>.</p>
 <h3>Then the size</h3>
 <p>A big app gives you more profiles. A small one, like ours, asks more of each person but has fewer people near you. You can use a big one and a small one at the same time.</p>
+<h2>Looking for an alternative to Muzz or Salams?</h2>
+<p>Start with what you want to change.</p>
+<ul>
+  <li><strong>You don't want your photo online:</strong> Muslim Matching has no photos at all, only avatars. Healthy Nikah hides them until a match.</li>
+  <li><strong>You're tired of chats that go nowhere:</strong> Muslim Matching, IslamicKnot and Healthy Nikah have no private chat.</li>
+  <li><strong>You want her walī in it from the start:</strong> on IslamicKnot the man calls him first.</li>
+  <li><strong>You want to keep the chat, but with blurred photos:</strong> Pure Matrimony.</li>
+  <li><strong>You want the most people near you:</strong> stay with Muzz. No other app here is bigger.</li>
+</ul>
 <h2>How we checked</h2>
 <p>We read each app's own website, help pages or store page on ${CHECKED}. Where we found nothing, we say so. We didn't test the other apps as members. Apps change, so check the source before you pay.</p>
 <p>Do you work on one of these apps and see a mistake? Write to <a href="mailto:support@muslim-matching.com">support@muslim-matching.com</a> and we'll correct it.</p></div>

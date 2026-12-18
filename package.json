@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node src/build.mjs && tailwindcss -c src/tailwind.config.cjs -i src/site.css -o assets/site.css --minify"
+    "build": "node src/build.mjs && tailwindcss -c src/tailwind.config.cjs -i src/site.css -o assets/site.css --minify",
+    "links": "node src/link-report.mjs"
   },
   "devDependencies": {
     "qrcode": "^1.5.4",

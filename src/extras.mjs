@@ -1,0 +1,76 @@
+// Extra files the build writes next to the sitemap (19 Dec 2026, from the two
+// "How to market your app" articles Erik picked):
+// - llms.txt: a plain list of our pages for AI assistants,
+// - feed.xml: news feed (RSS) of the blog posts,
+// - the IndexNow key file, so Bing and others accept "this page changed" messages.
+import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { SITE, BRAND, IOS_LIVE } from "./layout.mjs";
+import { REDIRECTS } from "./redirects.mjs";
+
+// Public by design: the file only proves that we own the site.
+const INDEXNOW_KEY = "c0905a84084344eb9d58c32f53d36702";
+
+const ENT = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
+const plain = (x) => x.replace(/&(amp|lt|gt|quot|#39);/g, (m) => ENT[m]).trim();
+const xml = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const pick = (h, re) => plain((h.match(re) || [])[1] || "");
+
+export function readPosts(root) {
+  const dir = join(root, "blog");
+  return readdirSync(dir)
+    .filter((s) => existsSync(join(dir, s, "index.html")) && !Object.hasOwn(REDIRECTS, s))
+    .map((slug) => {
+      const h = readFileSync(join(dir, slug, "index.html"), "utf8");
+      return {
+        slug,
+        url: `${SITE}/blog/${slug}/`,
+        title: pick(h, /<title>([^<]*)<\/title>/).replace(/ \| Muslim Matching$/, ""),
+        desc: pick(h, /<meta name="description" content="([^"]*)"/),
+        date: pick(h, /article:published_time" content="([^"]+)"/),
+      };
+    })
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+}
+
+export function writeExtras(root, pages) {
+  const posts = readPosts(root);
+  const main = pages
+    .filter((p) => !p.noindex)
+    .map((p) => {
+      const f = join(root, p.path === "/" ? "" : p.path, "index.html");
+      const h = readFileSync(f, "utf8");
+      return `- [${pick(h, /<title>([^<]*)<\/title>/)}](${SITE}${p.path}): ${pick(h, /<meta name="description" content="([^"]*)"/)}`;
+    });
+  writeFileSync(
+    join(root, "llms.txt"),
+    `# ${BRAND}
+
+> Muslim Matching is a marriage app for Muslims with no photos, no chat and no calls. A man and a woman ask each other questions in writing over five stages. If both say yes, the brother gets her walī's number. It is free on ${IOS_LIVE ? "iPhone, Android" : "Android"} and in the browser.
+
+## The app
+
+${main.join("\n")}
+
+## Guides
+
+${posts.map((p) => `- [${p.title}](${p.url}): ${p.desc}`).join("\n")}
+`,
+  );
+  writeFileSync(
+    join(root, "feed.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>${BRAND} guides</title>
+<link>${SITE}/blog/</link>
+<description>Guides to nikah and Muslim marriage.</description>
+<language>en</language>
+<atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />
+${posts.filter((p) => p.date).slice(0, 30).map((p) => `<item><title>${xml(p.title)}</title><link>${p.url}</link><guid>${p.url}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate><description>${xml(p.desc)}</description></item>`).join("\n")}
+</channel>
+</rss>
+`,
+  );
+  writeFileSync(join(root, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
+}

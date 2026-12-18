@@ -14,6 +14,7 @@ import { page, SITE } from "./layout.mjs";
 import { buildPages } from "./pages.mjs";
 import { reskinBlog } from "./reskin-blog.mjs";
 import { REDIRECTS, redirectPage } from "./redirects.mjs";
+import { writeExtras } from "./extras.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -100,5 +101,7 @@ Disallow: /src/
 Sitemap: ${SITE}/sitemap.xml
 `,
 );
+
+writeExtras(ROOT, pages);
 
 console.log(`Built ${pages.length} pages, updated ${reskinned} blog pages, sitemap with ${urls.length} URLs.`);
