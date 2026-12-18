@@ -23,6 +23,8 @@ export const REDIRECTS = {
   "haram-define": "meaning-of-haram",
   "religion-of-islam": "what-is-islam",
   "islam-religion": "what-is-islam",
+  // 18 Dec 2026: the 2026 page is over, the 2027 page replaces it.
+  "ramadan-time-2026": "ramadan-2027",
 };
 
 const SITE = "https://muslim-matching.com";
