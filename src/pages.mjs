@@ -15,9 +15,10 @@
 // gets her walī's number and it continues off the app. Invite link for someone met outside the app.
 // Answers checked before sending (numbers, links, flirting, plans to meet blocked). Report + block.
 // No ads, no tracking in the app. 8 languages. No prices on the site (Erik: "3 no").
-// No competitor names. No invented numbers.
+// Competitor names only on the compare page and the pages in rivals.mjs (Erik, 15 and 19 Dec). No invented numbers.
 // HADITH: only the two cleared in References/2026-06-01-scholarly-verification-hadith.md, with source.
 
+import { rivalPages, RIVAL_LINKS } from "./rivals.mjs";
 import {
   SITE, BRAND, WEB_APP, APP_STORE_ID, IOS_LIVE, esc, storeButtons, faqBlock, faqSchema, ctaBand, pageHero,
   breadcrumbSchema, arrowIcon, appStoreUrl, playUrl, webAppUrl, sparkles, heroGlow,
@@ -566,15 +567,16 @@ ${ctaBand("faq_footer", "Get the app and start your first round", "It's free on 
   });
 
   // PAGES FOR AI ANSWERS AND SEARCH (15 Dec 2026)
-  // The comparison page is the ONE page that may name other apps (Erik, 15 Dec 2026: "a is fine").
+  // The comparison page (Erik, 15 Dec 2026: "a is fine") and the pages in rivals.mjs (Erik, 19 Dec:
+  // "wheres my competitor pages?") are the only pages that may name other apps.
   // Facts only, each with a link to that app's own page. Recheck every few months and change CHECKED.
   const CHECKED = "15 December 2026";
   const src = (href, label) => `<a href="${href}" target="_blank" rel="noopener nofollow">${label}</a>`;
   const table = (head, rows, caption) => `<div class="cmp-wrap" tabindex="0" role="region" aria-label="${esc(caption)}"><table class="cmp"><caption class="sr-only">${caption}</caption><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows
     .map((r) => `<tr${r.us ? ' class="us"' : ""}><th scope="row">${r.name}</th>${r.cells.map((c) => `<td>${c}</td>`).join("")}</tr>`)
     .join("")}</tbody></table></div>`;
-  const articleSchema = (headline, path) => ({
-    "@type": "Article", headline, mainEntityOfPage: SITE + path, datePublished: "2026-12-15", dateModified: "2026-12-15",
+  const articleSchema = (headline, path, date = "2026-12-15") => ({
+    "@type": "Article", headline, mainEntityOfPage: SITE + path, datePublished: date, dateModified: date,
     author: { "@id": ORG_ID }, publisher: { "@id": ORG_ID },
   });
   const byline = `<p class="!mt-0 !text-sm">By the Muslim Matching team. Checked on ${CHECKED}.</p>`;
@@ -783,6 +785,8 @@ ${ctaBand("legit_footer", "Have a look for yourself", "It's free on iPhone, Andr
   <li><strong>You want to keep the chat, but with blurred photos:</strong> Pure Matrimony.</li>
   <li><strong>You want the most people near you:</strong> stay with Muzz. No other app here is bigger.</li>
 </ul>
+<h2>One page for each app</h2>
+<p>Prices, owner, photos, chat and the walī, next to ours: ${RIVAL_LINKS.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" · ")}. And the two biggest: <a href="/muzz-vs-salams/">Muzz vs Salams</a>.</p>
 <h2>How we checked</h2>
 <p>We read each app's own website, help pages or store page on ${CHECKED}. Where we found nothing, we say so. We didn't test the other apps as members. You can also read <a href="/is-muslim-matching-legit/">who runs Muslim Matching</a>. Apps change, so check the source before you pay.</p>
 <p>Do you work on one of these apps and see a mistake? Write to <a href="mailto:support@muslim-matching.com">support@muslim-matching.com</a> and we'll correct it.</p></div>
@@ -791,6 +795,8 @@ ${ctaBand("legit_footer", "Have a look for yourself", "It's free on iPhone, Andr
 ${faqBlock(FAQ_CMP, { heading: "Questions about Muslim marriage apps" })}
 ${ctaBand("compare_footer", "Want to try the one without photos?", "It's free on iPhone, Android and in your browser.")}`,
   });
+
+  pages.push(...rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }));
 
   // KEYWORD PAGES
   const kw = (o) =>

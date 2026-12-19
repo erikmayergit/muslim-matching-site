@@ -77,6 +77,16 @@
   .cmp tbody th { @apply font-semibold text-ink; position: sticky; left: 0; background: #fff; width: 150px; }
   .cmp:has(th:nth-child(5)) tbody th { min-width: 124px; }
   .cmp thead th:first-child { position: sticky; left: 0; }
+  /* Two-app tables on a phone: the label goes on its own line above the two cells. */
+  @media (max-width: 640px) {
+    .duo .cmp, .duo .cmp :is(thead, tbody) { display: block; }
+    .duo .cmp tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #E7E2D6; }
+    .duo .cmp tbody tr:last-child { border-bottom: 0; }
+    .duo .cmp :is(th, td) { border-bottom: 0; overflow-wrap: anywhere; }
+    .duo .cmp tbody th { grid-column: 1 / -1; width: auto; padding-bottom: 0; position: static; }
+    .duo .cmp tbody td { padding-top: 4px; }
+    .duo .cmp thead th:first-child { display: none; }
+  }
   .cmp small { @apply block text-[13px] font-normal text-ink/60; }
   .cmp td a { @apply block mt-1 text-[13px]; }
   .cmp tr.us > * { background: #EEF1FF; }
