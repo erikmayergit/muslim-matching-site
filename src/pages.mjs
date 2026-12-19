@@ -507,7 +507,7 @@ ${ctaBand("sisters_footer", "Start with the questions that matter to you", "It's
   <h2>Something not right?</h2>
   <p>Open their profile, tap the menu, and choose <strong>Report</strong> or <strong>Block</strong>. You can also write to <a href="mailto:support@muslim-matching.com">support@muslim-matching.com</a>, and we read every message.</p>
   <h2>What we don't check</h2>
-  <p>We don't check IDs and we don't run background checks, so we can't confirm that what someone says about themselves is true. Bring in your family and your walī early, and never send money to a match. <a href="/is-muslim-matching-legit/">Who runs Muslim Matching and what it costs</a> is on its own page.</p>
+  <p>We don't check IDs and we don't run background checks, so we can't confirm that what someone says about themselves is true. Bring in your family and your walī early, and never send money to a match. These are the <a href="/blog/is-he-serious-about-marriage/">signs that he is serious about marriage</a>. <a href="/is-muslim-matching-legit/">Who runs Muslim Matching and what it costs</a> is on its own page.</p>
   <p>For the details, read our <a href="/child-safety">child safety standards</a> and our <a href="/privacy">privacy policy</a>.</p>
 </section>
 ${ctaBand("safety_footer", "Get the app", "It's free on iPhone, Android and in your browser.")}`,
@@ -740,6 +740,8 @@ ${ctaBand("legit_footer", "Have a look for yourself", "It's free on iPhone, Andr
     ["Which Muslim marriage apps involve the walī?", "On Muslim Matching the brother gets the walī's number when both are sure. On IslamicKnot he is the first contact. Healthy Nikah and Sunnah Match ask women for his details. On Muzz and Pure Matrimony adding him is optional. Wali Marriage, which opens in March 2027, has him approve first."],
     ["Which Muslim marriage app is the biggest?", "Muzz. It says it has over 20 million members. If you want the most profiles to look through, start there."],
     ["What is a good alternative to Muzz?", "For no photos and no chat, try Muslim Matching, which is ours. To go straight to the walī, look at IslamicKnot. To keep a chat with blurred photos, look at Pure Matrimony. Muzz has the most members, so you can also use it next to a smaller app."],
+    ["Is Muzz halal?", "It depends on how you use it. Muzz has photos, and after a match it has private chat and video calls. Women can blur their photos, and you can add a walī or chaperone who gets a weekly transcript by email, but that is optional. If you use it, add him on the first day, blur your photo, write only about marriage and bring the families in early. Ask a scholar you trust if you're unsure."],
+    ["Which Muslim marriage apps are free?", "Muslim Matching is free to browse, send 5 requests a day and do all five stages. Muzz is free to match and chat. Salams has its main features for free. IslamicKnot is free for women, and men pay per family contact. SingleMuslim and Pure Matrimony are free to download, and Healthy Nikah is free to browse. Most of them sell a paid plan too, so check the price before you pay."],
     ["Are Muslim marriage apps halal?", "It depends on how you use one. Ask if it keeps you away from private talk, protects your modesty and brings in the walī. Ask a scholar you trust if you're unsure."],
   ];
   pages.push({

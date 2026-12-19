@@ -55,9 +55,9 @@ export function groupedPostList(cards) {
   const groups = {};
   for (const c of cards) {
     const s = " " + String(c.slug).toLowerCase().replace(/-/g, " ") + " ";
-    const t = / (apps?|matchmak\w*|matchmakers|salams|muslima|single|date|dating|chat) /.test(s) ? order[0]
+    const t = / (apps?|matchmak\w*|matchmakers|salams|muslima|single|date|dating|chat|find|meeting|serious) /.test(s) ? order[0]
       : / (nikah|walima|mahr|dowry|wedding|ceremony|dua|dress|gifts) /.test(s) ? order[1]
-      : / (marriage|marry|married|wife|love) /.test(s) ? order[2] : order[3];
+      : / (marriage|marry|married|wife|love|mahram) /.test(s) ? order[2] : order[3];
     (groups[t] = groups[t] || []).push(c.html);
   }
   return order.filter((t) => groups[t]).map((t) => `<section class="mt-12 first:mt-0">
