@@ -48,6 +48,8 @@ export function writeExtras(root, pages) {
 
 > Muslim Matching is a marriage app for Muslims with no photos, no chat and no calls. A man and a woman ask each other questions in writing over five stages. If both say yes, the brother gets her walī's number. It is free on ${IOS_LIVE ? "iPhone, Android" : "Android"} and in the browser.
 
+The full name is "Muslim Matching: Nikah App". Boring Businesses, LLC (Delaware, USA) runs it. Apps and websites with a similar name are not connected to it.
+
 ## The app
 
 ${main.join("\n")}

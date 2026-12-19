@@ -101,6 +101,7 @@ export function footer() {
       ["For walīs and families", "/for-walis/"],
       ["For sisters", "/for-sisters/"],
       ["Safety", "/safety/"],
+      ["Is it legit?", "/is-muslim-matching-legit/"],
       ["FAQ", "/faq/"],
       ["Get the app", "/download/"],
     ])}

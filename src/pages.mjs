@@ -32,10 +32,13 @@ const check = `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24
 // One app, one company, one website: every page points at the same @id, so search engines see
 // a single app instead of one per page (schema skill review, 3 Dec 2026).
 const ORG_ID = SITE + "/#org";
+const PLAY_PAGE = "https://play.google.com/store/apps/details?id=com.muslimmatching.app";
 const APP_SCHEMA = {
   "@type": ["MobileApplication", "WebApplication"],
   "@id": SITE + "/#app",
   name: BRAND,
+  alternateName: "Muslim Matching: Nikah App",
+  sameAs: [PLAY_PAGE, ...(IOS_LIVE ? [`https://apps.apple.com/app/id${APP_STORE_ID}`] : [])],
   operatingSystem: "iOS, Android, Web",
   applicationCategory: "LifestyleApplication",
   url: SITE + "/",
@@ -49,6 +52,9 @@ const ORG_SCHEMA = {
   "@type": "Organization", "@id": ORG_ID, name: BRAND, url: SITE + "/",
   logo: { "@type": "ImageObject", url: SITE + "/assets/logo.png", width: 240, height: 240 },
   email: "support@muslim-matching.com",
+  legalName: "Boring Businesses, LLC",
+  address: { "@type": "PostalAddress", streetAddress: "131 Continental Dr, Suite 305", addressLocality: "Newark", addressRegion: "DE", postalCode: "19713", addressCountry: "US" },
+  sameAs: [PLAY_PAGE, "https://www.youtube.com/@muslimmatching"],
 };
 const SITE_SCHEMA = { "@type": "WebSite", "@id": SITE + "/#website", name: BRAND, alternateName: "muslim-matching.com", url: SITE + "/", publisher: { "@id": ORG_ID } };
 
@@ -338,6 +344,11 @@ const blog = (cards) =>
 </section>`
     : "";
 
+// US prices of the five Premium plans. Source: store/pricing/2026-11-22-web-billing-prices.csv in the
+// app repo, and the range on the live Google Play page (read 19 Dec 2026). Change here when a price changes.
+const PLANS = [["1 week", "$14.99"], ["1 month", "$24.99"], ["3 months", "$49.99"], ["6 months", "$69.99"], ["1 year", "$99.99"]];
+const PRICE_LINE = "In the US, Premium costs $14.99 for a week, $24.99 for a month, $49.99 for 3 months, $69.99 for 6 months or $99.99 for a year. Other countries have their own prices, and you see yours before you pay.";
+
 // ── FAQ ────────────────────────────────────────────────────────────────────
 const FAQ_HOME = [
   ["Is it free?", "Yes. Browsing, 5 requests a day, all five stages and the walī step are free. Premium is for people who want to go faster. You don't need it to get married."],
@@ -495,6 +506,8 @@ ${ctaBand("sisters_footer", "Start with the questions that matter to you", "It's
 <section class="wrap mt-16 prose-page max-w-2xl" data-reveal>
   <h2>Something not right?</h2>
   <p>Open their profile, tap the menu, and choose <strong>Report</strong> or <strong>Block</strong>. You can also write to <a href="mailto:support@muslim-matching.com">support@muslim-matching.com</a>, and we read every message.</p>
+  <h2>What we don't check</h2>
+  <p>We don't check IDs and we don't run background checks, so we can't confirm that what someone says about themselves is true. Bring in your family and your walī early, and never send money to a match. <a href="/is-muslim-matching-legit/">Who runs Muslim Matching and what it costs</a> is on its own page.</p>
   <p>For the details, read our <a href="/child-safety">child safety standards</a> and our <a href="/privacy">privacy policy</a>.</p>
 </section>
 ${ctaBand("safety_footer", "Get the app", "It's free on iPhone, Android and in your browser.")}`,
@@ -505,6 +518,8 @@ ${ctaBand("safety_footer", "Get the app", "It's free on iPhone, Android and in y
     ...FAQ_HOME,
     ...FAQ_HOW.slice(1),
     ["What does Premium add?", "See who sent you a request and accept it, 25 requests a day instead of 5, a Premium badge, and a second try after a vetting closes. It's a subscription that renews unless you cancel at least 24 hours before the period ends."],
+    ["How much does Premium cost?", `${PRICE_LINE} Sisters who can't afford it can get Premium for free in the app.`],
+    ["Who makes Muslim Matching?", `Boring Businesses, LLC, a company registered in Delaware, USA. You'll see the same name on our Google Play page. More on <a class="text-ultra underline" href="/is-muslim-matching-legit/">who we are and what we can't promise</a>.`],
     ["How do I delete my account?", `In the app's settings. Stuck? Write to <a class="text-ultra underline" href="mailto:support@muslim-matching.com">support@muslim-matching.com</a>.`],
   ];
   pages.push({
@@ -606,6 +621,69 @@ ${table(["", "Most marriage apps", "Muslim Matching"], [
 <div class="mt-20"></div>
 ${faqBlock(FAQ_NOPHOTO, { heading: "About marriage apps without photos" })}
 ${ctaBand("kw_nophoto_footer", "Start with who they are", "It's free on iPhone, Android and in your browser.")}`,
+  });
+
+  // IS IT LEGIT (19 Dec 2026): AI answers asked about our name mixed us up with other apps or did
+  // not know us. Never name those apps here: only the comparison page may name other apps.
+  const LEGIT_PATH = "/is-muslim-matching-legit/";
+  const ON_IPHONE = IOS_LIVE ? "On iPhone, get it in the App Store." : "It isn't in the App Store yet, so on iPhone you use it in your browser.";
+  const FAQ_LEGIT = [
+    ["Is Muslim Matching a scam?", "No. It's a working app from a registered US company, Boring Businesses, LLC. You can use it without paying, and Google Play or Apple handles payments in the phone apps. You can cancel Premium yourself at any time."],
+    ["Who owns Muslim Matching?", "Boring Businesses, LLC, a company registered in Delaware, USA."],
+    ["Is Muslim Matching free?", `Yes. You can browse, send 5 requests a day, do all five stages and reach the walī for free. ${PRICE_LINE}`],
+    ["Is Muslim Matching in the App Store?", IOS_LIVE ? "Yes. It's in the App Store and on Google Play, and it also works in your browser." : `Not yet. On iPhone, open <a class="text-ultra underline" href="${WEB_APP}">app.muslim-matching.com</a> in your browser. On Android, it's on Google Play.`],
+    ["Does Muslim Matching check who people are?", "No. We don't check IDs and we don't run background checks. Involve your family and your walī, and ask about the person outside the app before anyone agrees to a nikah."],
+    ["Does Muslim Matching have photos or chat?", "No. Everyone has an avatar instead of a photo. There's no chat and no calls. Two people who match answer each other's questions in writing."],
+    ["How many people use it?", "It's new, so far fewer than the big apps. In some cities you may find only a few people, or nobody yet."],
+  ];
+  pages.push({
+    path: LEGIT_PATH,
+    title: "Is Muslim Matching Legit? Who Runs It and What It Costs",
+    description: "Muslim Matching is a real marriage app run by Boring Businesses, LLC, a US company. See the price, what we check, and what we can't promise.",
+    schema: [APP_SCHEMA, ORG_SCHEMA, { ...articleSchema("Is Muslim Matching legit?", LEGIT_PATH), about: { "@id": SITE + "/#app" }, datePublished: "2026-12-19", dateModified: "2026-12-19" }, faqSchema(FAQ_LEGIT), breadcrumbSchema("Is Muslim Matching legit?", LEGIT_PATH)],
+    body: `${pageHero({ eyebrow: "About the app", h1: "Is Muslim Matching legit?", lead: "Yes. Muslim Matching is a real Muslim marriage app, run by a registered US company called Boring Businesses, LLC. It's also new and small, and we don't check IDs. Here's what to know before you join.", spot: "legit_hero" })}
+<section class="wrap mt-16 grid lg:grid-cols-[1.4fr_1fr] gap-12 items-start">
+  <div class="prose-page max-w-2xl min-w-0" data-reveal><p class="!mt-0 !text-sm">By the Muslim Matching team. Checked on 19 December 2026.</p>
+<h2>The facts</h2>
+${table(["", "Muslim Matching"], [
+  { name: "Full name", cells: ["Muslim Matching: Nikah App"] },
+  { name: "What it is", cells: ["A marriage app for Muslims aged 18 or older. No photos, no chat and no calls."] },
+  { name: "Who runs it", cells: ["Boring Businesses, LLC, registered in Delaware, USA"] },
+  { name: "Where to get it", cells: [`<a href="${PLAY_PAGE}" target="_blank" rel="noopener">Google Play</a><a href="${WEB_APP}">app.muslim-matching.com</a><span class="block mt-1">${ON_IPHONE}</span>`] },
+  { name: "On Google Play since", cells: ["8 November 2026"] },
+  { name: "Price", cells: ["Free. Premium is optional."] },
+  { name: "Contact", cells: [`<a href="mailto:support@muslim-matching.com">support@muslim-matching.com</a>`] },
+], "Facts about Muslim Matching")}
+<h2>Make sure it's the right app</h2>
+<p>Several marriage apps and websites have a name close to ours, and people mix them up. We have nothing to do with them, so their prices and reviews aren't ours.</p>
+<p>Ours is called <strong>Muslim Matching: Nikah App</strong>. On Google Play the developer is <strong>Boring Businesses</strong>. Our only website is <strong>muslim-matching.com</strong>, with a hyphen.</p>
+<h2>What it costs</h2>
+<p>You can browse, send 5 requests a day, do all five stages of questions and reach her walī without paying. Premium shows you who sent you a request and lets you accept it, and gives you 25 requests a day.</p>
+${table(["Premium plan", "US price"], PLANS.map(([n, p]) => ({ name: n, cells: [p] })), "Premium prices in the US")}
+<p>Other countries have their own prices, and you see yours before you pay. Premium renews until you cancel. Do that at least 24 hours before the period ends. Sisters who can't afford Premium can get it for free in the app.</p>
+<h2>What we do to keep it safe</h2>
+<ul>
+  <li>Nobody has a photo on the app, so there's no picture of you to save or share.</li>
+  <li>There's no private chat. Every answer is checked before it's sent, and phone numbers, links, flirting and plans to meet get blocked.</li>
+  <li>You can report or block anyone.</li>
+  <li>The brother gets her walī's number only after you both say yes.</li>
+</ul>
+<h2>What we can't promise</h2>
+<ul>
+  <li><strong>We don't check IDs.</strong> We don't run background checks either. What people write about themselves may not be true.</li>
+  <li><strong>The check on answers isn't perfect.</strong> Something can get through. If it does, report it.</li>
+  <li><strong>We're small.</strong> In some cities you'll find only a few people, or nobody yet.</li>
+</ul>
+<p>So do what you'd do with any proposal. Bring in your family and your walī, and ask people who know the person. Never send money to someone you met on an app.</p>
+<h2>What happens to your data</h2>
+<p>Our database is in Ireland. We don't sell your data and there are no ads. An AI model checks what you write before others can see it. It gets only the text, not your account. You can delete your account in the settings at any time. Our <a href="/privacy">privacy policy</a> has the details.</p>
+<h2>Check us yourself</h2>
+<p>Look at our <a href="${PLAY_PAGE}" target="_blank" rel="noopener">Google Play page</a> and compare the company name with the one in our <a href="/terms">terms</a>. You can also write to us and see if we answer. To see how we differ from other apps, read our <a href="/compare-muslim-marriage-apps/">comparison of Muslim marriage apps</a>.</p></div>
+  <div class="mx-auto w-full max-w-[290px] lg:sticky lg:top-24" data-reveal="2"><div class="phone">${IMG("01-browse", "The browse screen in Muslim Matching, with an avatar instead of a photo")}</div></div>
+</section>
+<div class="mt-20"></div>
+${faqBlock(FAQ_LEGIT, { heading: "Questions about Muslim Matching" })}
+${ctaBand("legit_footer", "Have a look for yourself", "It's free on iPhone, Android and in your browser.")}`,
   });
 
   const IK = "https://islamicknot.com", HN = "https://healthynikah.com", WM = "https://walimarriage.com", MZ = "https://muzz.com/us/en/help";
