@@ -480,6 +480,7 @@ ${ctaBand("wali_footer", "Share the app with the person who's looking", "It's fr
     <h2 class="!mt-0">Know where he stands before your family meets him</h2>
     <p>Children, where you'd live, polygyny, how he practises, who does what at home, money. You ask in writing, he answers in writing, and you see his answers before anyone gets attached.</p>
     <p>A profile shows how he describes himself. His answers over five stages show you a lot more.</p>
+    <p>Looking outside the app too? Read <a class="text-ultra underline" href="/blog/how-to-find-a-muslim-husband/">how to find a Muslim husband without dating</a>.</p>
   </div>
 </section>
 ${faqBlock(FAQ_SIS, { heading: "Questions from sisters" })}
@@ -614,7 +615,7 @@ ${table(["", "Most marriage apps", "Muslim Matching"], [
 ], "Photos and chat on most marriage apps and on Muslim Matching")}
 <p>The names and the sources are in our <a href="/compare-muslim-marriage-apps/">comparison of Muslim marriage apps</a>.</p>
 <h2>Who it doesn't suit</h2>
-<p>If you want to see a face before you read a profile, or you'd like to message people freely, you won't enjoy this app. We're also newer and smaller than the big apps, so in some cities you'll find fewer people.</p>
+<p>If you want to see a face before you read a profile, or you'd like to message people freely, you won't enjoy this app. We're also newer and smaller than the big apps, so in some cities you'll find fewer people. Here is <a href="/is-muslim-matching-legit/">who runs Muslim Matching and what it costs</a>.</p>
 <p>Read next: <a href="/blog/what-is-a-wali/">what a walī is and what he does</a>, and <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a>.</p></div>
   <div class="mx-auto w-full max-w-[290px] lg:sticky lg:top-24" data-reveal="2"><div class="phone">${IMG("01-browse", "A profile on Muslim Matching with an avatar, roots, languages and what she follows")}</div></div>
 </section>
@@ -783,7 +784,7 @@ ${ctaBand("legit_footer", "Have a look for yourself", "It's free on iPhone, Andr
   <li><strong>You want the most people near you:</strong> stay with Muzz. No other app here is bigger.</li>
 </ul>
 <h2>How we checked</h2>
-<p>We read each app's own website, help pages or store page on ${CHECKED}. Where we found nothing, we say so. We didn't test the other apps as members. Apps change, so check the source before you pay.</p>
+<p>We read each app's own website, help pages or store page on ${CHECKED}. Where we found nothing, we say so. We didn't test the other apps as members. You can also read <a href="/is-muslim-matching-legit/">who runs Muslim Matching</a>. Apps change, so check the source before you pay.</p>
 <p>Do you work on one of these apps and see a mistake? Write to <a href="mailto:support@muslim-matching.com">support@muslim-matching.com</a> and we'll correct it.</p></div>
 </section>
 <div class="mt-20"></div>
