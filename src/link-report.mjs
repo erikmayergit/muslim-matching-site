@@ -19,7 +19,7 @@ const fileOf = (p) => {
 };
 const MIN = 4;
 // Known and left alone: legal and help pages, and guides with no natural place for a link yet.
-const SKIP = new Set(["/", "/blog/", "/faq/", "/download/", "/safety/", "/privacy", "/terms", "/eula", "/child-safety", "/support", "/blog/salaam/", "/blog/salams/", "/blog/muslima/", "/blog/muslim-life-quotes/", "/blog/muslim-symbol-of-religion/"]);
+const SKIP = new Set(["/", "/blog/", "/faq/", "/download/", "/safety/", "/privacy", "/terms", "/eula", "/child-safety", "/support", "/blog/salams/", "/blog/muslima/", "/blog/muslim-life-quotes/", "/blog/muslim-symbol-of-religion/"]);
 const inbound = Object.fromEntries(xmlUrls.map((p) => [p, new Set()]));
 const broken = [], old = [], into = Object.fromEntries(posts.map((p) => [p.slug, new Set()])), few = [], ideas = [];
 const PHRASES = { "what-is-a-wali": /\bwal[iī]\b/i, istikhara: /\bistikhara\b/i, "mahr-islam": /\bmahr\b/i, "nikah-ceremony": /\bnikah ceremony\b/i, "can-a-muslim-marry-a-christian": /\bPeople of the Book\b/i, "ramadan-2027": /\bRamadan\b/, "questions-to-ask-before-marriage-islam": /\bquestions to ask\b/i };
