@@ -112,6 +112,9 @@ export function footer() {
       ["Muslim matrimony", "/muslim-matrimony/"],
       ["App without photos or chat", "/muslim-marriage-app-no-photos/"],
       ["Compare marriage apps", "/compare-muslim-marriage-apps/"],
+      ["Islamic marriage glossary", "/glossary/"],
+      ["Hijri date today", "/hijri-date-today/"],
+      ["Ramadan 2027 timetable", "/blog/ramadan-2027/"],
       ["What is a walī?", "/blog/what-is-a-wali/"],
       ["All articles", "/blog/"],
     ])}
@@ -178,7 +181,7 @@ export const CTA_SCRIPT = `<script>
 
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet" />`;
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />`;
 
 // ── The page shell ─────────────────────────────────────────────────────────
 export function page({ path, title, description, body, schema = [], noindex = false, ogImage = "/assets/og.jpg" }) {

@@ -19,6 +19,7 @@
 // HADITH: only the two cleared in References/2026-06-01-scholarly-verification-hadith.md, with source.
 
 import { rivalPages, RIVAL_LINKS } from "./rivals.mjs";
+import { growthPages } from "./growth-pages.mjs";
 import {
   SITE, BRAND, WEB_APP, APP_STORE_ID, IOS_LIVE, esc, storeButtons, faqBlock, faqSchema, ctaBand, pageHero,
   breadcrumbSchema, arrowIcon, appStoreUrl, playUrl, webAppUrl, sparkles, heroGlow,
@@ -797,6 +798,7 @@ ${ctaBand("compare_footer", "Want to try the one without photos?", "It's free on
   });
 
   pages.push(...rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }));
+  pages.push(...growthPages({ SITE, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }));
 
   // KEYWORD PAGES
   const kw = (o) =>
@@ -899,7 +901,7 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
   <li>Ask the questions that decide a marriage, in writing, in turns. Nobody sees an answer until both are in.</li>
   <li>When you're both sure, bring in her walī. Then it's the family.</li>
 </ul>
-<p>Read more: <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>, <a href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a> and <a href="/blog/muslim-marriage-rules/">Muslim marriage rules</a>.</p>`,
+<p>Read more: <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>, <a href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a>, <a href="/glossary/fitna/">what fitna means in Islam</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>`,
     faqHeading: "About halal dating",
     faq: [
       ["Is dating allowed in Islam?", `Dating the way most apps mean it, private meetings and closeness before marriage, isn't. Getting to know a possible spouse for marriage, modestly and with the family involved, is. Read <a class="text-ultra underline" href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a>`],
@@ -926,7 +928,7 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
 <p>Living with the in-laws, polygyny, hijra, how many children and when, money, schooling and the mahr. You go through them in five stages, in writing. So when the families meet, the answers are already there.</p>
 <h2>In the language you're at home in</h2>
 <p>English, Arabic, Urdu, Turkish, Indonesian, French, Spanish and German.</p>
-<p>Read more: <a href="/blog/nikah-nama/">the nikah nama</a> and <a href="/blog/matchmaking-muslim/">Muslim matchmaking</a>.</p>`,
+<p>Read more: <a href="/glossary/rishta/">what rishta means</a>, <a href="/blog/nikah-nama/">the nikah nama</a>, <a href="/blog/matchmaking-muslim/">Muslim matchmaking</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>`,
     faqHeading: "About Muslim matrimony",
     faq: [
       ["Can parents make the profile for their son or daughter?", "The profile belongs to the person getting married, who must be 18 or older. The family comes in at the walī step."],

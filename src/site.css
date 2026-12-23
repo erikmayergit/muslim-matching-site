@@ -74,9 +74,9 @@
   .cmp tbody tr:last-child > * { border-bottom: 0; }
   @media (max-width: 640px) { .cmp:not(:has(th:nth-child(5))) :is(th, td) { @apply px-3 py-3 text-sm; min-width: 0; } }
   .cmp thead th { @apply text-sm font-semibold text-ink; background: #FAF8F3; }
-  .cmp tbody th { @apply font-semibold text-ink; position: sticky; left: 0; background: #fff; width: 150px; }
-  .cmp:has(th:nth-child(5)) tbody th { min-width: 124px; }
-  .cmp thead th:first-child { position: sticky; left: 0; }
+  .cmp tbody th { @apply font-semibold text-ink; }
+  .cmp:has(th:nth-child(5)) tbody th { position: sticky; left: 0; background: #fff; width: 150px; min-width: 124px; }
+  .cmp:has(th:nth-child(5)) thead th:first-child { position: sticky; left: 0; }
   /* Two-app tables on a phone: the label goes on its own line above the two cells. */
   @media (max-width: 640px) {
     .duo .cmp, .duo .cmp :is(thead, tbody) { display: block; }

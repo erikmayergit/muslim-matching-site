@@ -1,0 +1,1125 @@
+// Wave 1 SEO growth engines for muslim-matching.com (23 Dec 2026):
+// 1. Live Hijri Date Today & Islamic Calendar 2027 (/hijri-date-today/)
+// 2. Ramadan 2027 City Hub (/ramadan-2027/) + 33 city timetable pages (/ramadan-2027/<city>/)
+// 3. Islamic Marriage Glossary hub (/glossary/) + 4 zero-difficulty missing term pages
+//    (/glossary/fitna/, /glossary/rishta/, /glossary/iddah/, /glossary/khula/)
+//
+// Facts and rules:
+// - Prayer times come strictly from src/ramadan-2027-times.json (AlAdhan, verified 23 Dec 2026).
+// - 2027 Islamic dates verified against Umm al-Qura / FCNA / USNO (23 Dec 2026).
+// - Religious rules follow GL-007: no Qur'an or hadith text typed from memory; reference verse
+//   numbers and verified scholarly pages instead. Plain, friendly voice (L-05). No prices.
+
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const DIR = dirname(fileURLToPath(import.meta.url));
+const TIMES = JSON.parse(readFileSync(join(DIR, "ramadan-2027-times.json"), "utf8"));
+const UPDATED = "2026-12-23";
+const UPDATED_HUMAN = "23 December 2026";
+
+const TZ_LABEL = {
+  "America/New_York": "Eastern Time (EST)",
+  "America/Detroit": "Eastern Time (EST)",
+  "America/Toronto": "Eastern Time (EST)",
+  "America/Chicago": "Central Time (CST)",
+  "America/Los_Angeles": "Pacific Time (PST)",
+  "Europe/London": "UK Time (GMT)",
+  "Europe/Dublin": "Ireland Time (GMT)",
+  "Europe/Paris": "Central European Time (CET)",
+  "Europe/Amsterdam": "Central European Time (CET)",
+  "Europe/Berlin": "Central European Time (CET)",
+  "Europe/Istanbul": "Turkey Time (TRT)",
+  "Asia/Dubai": "Gulf Standard Time (GST)",
+  "Asia/Riyadh": "Arabia Standard Time (AST)",
+  "Asia/Karachi": "Pakistan Standard Time (PKT)",
+  "Asia/Jakarta": "Western Indonesia Time (WIB)",
+  "Asia/Kuala_Lumpur": "Malaysia Time (MYT)",
+  "Australia/Sydney": "Australian Eastern Daylight Time (AEDT)",
+  "Australia/Melbourne": "Australian Eastern Daylight Time (AEDT)",
+  "Africa/Johannesburg": "South Africa Standard Time (SAST)",
+};
+
+const cleanMethod = (m) =>
+  String(m)
+    .replace("Diyanet İşleri Başkanlığı, Turkey (experimental)", "Diyanet İşleri Başkanlığı (Türkiye)")
+    .trim();
+
+export const CITY_GROUPS = [
+  {
+    region: "United States",
+    note: "Times use the Islamic Society of North America (ISNA) method. The Fiqh Council of North America has announced Monday 8 February 2027 as the first fast and Tuesday 9 March 2027 as Eid al-Fitr. Mosques that wait for a local sighting may start on Tuesday 9 February.",
+    cities: [
+      {
+        name: "New York", slug: "new-york", country: "USA",
+        localNote: "New York City public schools are closed on Tuesday 9 March 2027 for Eid al-Fitr. Because Ramadan 2027 finishes before the US daylight saving switch on 14 March, all 30 days in New York stay on Eastern Standard Time.",
+        communityHtml: `Explore our data on <a href="/blog/muslim-population-new-york/">Muslims in New York</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Chicago", slug: "chicago", country: "USA",
+        localNote: "Chicago sits in winter throughout Ramadan 2027, keeping early February fasts relatively short before daylight stretches out toward March. All 30 days fall on Central Standard Time before the mid-March clock change.",
+        communityHtml: `Explore our data on <a href="/blog/muslim-population-illinois/">Muslims in Illinois</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Dallas", slug: "dallas", country: "USA",
+        localNote: "At Dallas's southern latitude, winter daylight changes more gradually than in northern US cities, so suhoor and iftar shift by about two minutes every few days across February and early March.",
+        communityHtml: `Explore our data on <a href="/blog/muslim-population-texas/">Muslims in Texas</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Detroit", slug: "detroit", country: "USA",
+        localNote: "Greater Detroit and Dearborn sit near the western edge of Eastern Standard Time, so both fajr and maghrib occur noticeably later on the clock than in New York even though both share Eastern Time.",
+        communityHtml: `Explore our data on <a href="/blog/muslim-population-michigan/">Muslims in Michigan</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Houston", slug: "houston", country: "USA",
+        localNote: "Houston's milder February weather and closer proximity to the equator mean fasting hours stay steady around twelve to thirteen hours across the month, with maghrib after 6:00 PM from Day 1.",
+        communityHtml: `Explore our data on <a href="/blog/muslim-population-texas/">Muslims in Texas</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Los Angeles", slug: "los-angeles", country: "USA",
+        localNote: "Southern California mosques vary between the Fiqh Council of North America calendar (starting 8 February) and local crescent sighting committees (which may start 9 February). All Ramadan dates stay on Pacific Standard Time.",
+        communityHtml: `Explore our data on <a href="/blog/muslim-population-california/">Muslims in California</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Minneapolis", slug: "minneapolis", country: "USA",
+        localNote: "Minneapolis's northern latitude gives it some of the shortest early-Ramadan fasts in the United States, with daylight lengthening rapidly by nearly an hour and a half between 8 February and 9 March.",
+        communityHtml: `Explore our data on <a href="/blog/muslim-population-minnesota/">Muslims in Minnesota</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Philadelphia", slug: "philadelphia", country: "USA",
+        localNote: "Philadelphia's suhoor and iftar times run roughly four to six minutes after New York each day on Eastern Standard Time, finishing before the US spring clock change on 14 March 2027.",
+        communityHtml: `Explore our data on <a href="/blog/muslim-population-usa/">Muslims in the USA</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Washington DC", slug: "washington-dc", country: "USA",
+        localNote: "Across Washington DC, Northern Virginia and Maryland, mosques follow either ISNA/FCNA calculation or local moon sighting. Maghrib moves from roughly 5:37 PM on Day 1 to past 6:08 PM by the end of Ramadan.",
+        communityHtml: `Explore our data on <a href="/blog/muslim-population-usa/">Muslims in the USA</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+    ],
+  },
+  {
+    region: "Canada",
+    note: "Times use the Islamic Society of North America (ISNA) method. Many Canadian mosques follow the Fiqh Council of North America (expected start Monday 8 February 2027), while others wait for a local sighting and may start on Tuesday 9 February.",
+    cities: [
+      {
+        name: "Toronto", slug: "toronto", country: "Canada",
+        localNote: "Ramadan 2027 falls in mid-winter in Toronto and the Greater Toronto Area, before clocks spring forward on 14 March. Expect fasts to lengthen steadily as March approaches.",
+        communityHtml: `Explore our data on <a href="/blog/muslim-population-canada/">Muslims in Canada</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Montreal", slug: "montreal", country: "Canada",
+        localNote: "Because Montreal lies farther east than Toronto in the same Eastern Standard Time zone, both fajr and maghrib arrive roughly twenty to twenty-five minutes earlier on the clock each day.",
+        communityHtml: `Explore our data on <a href="/blog/muslim-population-canada/">Muslims in Canada</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+    ],
+  },
+  {
+    region: "United Kingdom",
+    note: "Times use the Muslim World League method. In the UK, mosques differ more on fajr than on maghrib, so use this timetable to plan and check your local mosque timetable before you fast. The expected start is Monday 8 February 2027, or Tuesday 9 February for mosques that wait for a local moon sighting.",
+    cities: [
+      {
+        name: "London", slug: "london", country: "UK",
+        localNote: "London's entire Ramadan 2027 sits on Greenwich Mean Time before UK clocks change at the end of March. Central London mosques (such as East London Mosque and Regent's Park) publish their own unified fajr schedules each year, which can differ by several minutes from standard MWL calculation.",
+        communityHtml: `Explore our census data on <a href="/blog/muslim-population-london/">Muslims in London</a> and <a href="/blog/single-muslims-uk/">single Muslims in the UK</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
+      },
+      {
+        name: "Birmingham", slug: "birmingham", country: "UK",
+        localNote: "Birmingham sits slightly north and west of London, so fajr starts a few minutes later and maghrib sets about five minutes after London throughout February and early March on GMT.",
+        communityHtml: `Explore our census data on <a href="/blog/single-muslims-uk/">single Muslims in Birmingham and the UK</a> and <a href="/blog/muslim-population-uk/">Muslims in the UK</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
+      },
+      {
+        name: "Manchester", slug: "manchester", country: "UK",
+        localNote: "Manchester's northern latitude causes daylight to expand by almost two hours across Ramadan 2027, taking fasts from just over eleven hours at the start to more than thirteen hours by Eid.",
+        communityHtml: `Explore our census data on <a href="/blog/single-muslims-uk/">single Muslims in Manchester and the UK</a> and <a href="/blog/muslim-population-uk/">Muslims in the UK</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
+      },
+      {
+        name: "Bradford", slug: "bradford", country: "UK",
+        localNote: "Many Bradford mosques follow local UK moon sighting announcements, which can place Day 1 on Tuesday 9 February if the crescent is not confirmed locally on Sunday evening.",
+        communityHtml: `Explore our census data on <a href="/blog/muslim-population-bradford/">Muslims in Bradford</a> and <a href="/blog/single-muslims-uk/">single Muslims in the UK</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
+      },
+      {
+        name: "Leicester", slug: "leicester", country: "UK",
+        localNote: "Leicester's fajr and maghrib times sit closely between London and Birmingham on GMT, with all 30 days of Ramadan 2027 finishing well before British Summer Time begins on 28 March.",
+        communityHtml: `Explore our census data on <a href="/blog/muslim-population-uk/">Muslims in the UK</a> and <a href="/blog/single-muslims-uk/">single Muslims in Leicester and the UK</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
+      },
+      {
+        name: "Glasgow", slug: "glasgow", country: "UK",
+        localNote: "As the northernmost UK city in our list, Glasgow sees the biggest shift in fasting length across Ramadan 2027, growing by over two hours from early February to early March.",
+        communityHtml: `Explore our census data on <a href="/blog/muslim-population-uk/">Muslims in the UK</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+    ],
+  },
+  {
+    region: "Ireland",
+    note: "Times use the Muslim World League method in Ireland Time (GMT). Irish mosques announce the confirmed start date through local Islamic centres such as Clonskeagh and Dublin City mosques.",
+    cities: [
+      {
+        name: "Dublin", slug: "dublin", country: "Ireland",
+        localNote: "Because Dublin sits farther west than Britain while sharing GMT in winter, both suhoor and iftar occur around twenty minutes later on the clock than in London.",
+        communityHtml: `Read our full <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+    ],
+  },
+  {
+    region: "Europe",
+    note: "The European Council for Fatwa and Research and Türkiye's Diyanet have announced Monday 8 February 2027 as the first day of fasting and Tuesday 9 March 2027 as Eid al-Fitr. Mosques that wait for a local sighting may start one day later.",
+    cities: [
+      {
+        name: "Paris", slug: "paris", country: "France",
+        localNote: "Paris stays on Central European Time (CET) throughout Ramadan 2027. Because France uses CET while sitting relatively far west, both fajr and maghrib fall roughly an hour later on the clock than in London.",
+        communityHtml: `Read our full <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Amsterdam", slug: "amsterdam", country: "Netherlands",
+        localNote: "Amsterdam's latitude brings a rapid daylight jump across Ramadan 2027, adding nearly two hours to the daily fast between 8 February and 9 March on Central European Time.",
+        communityHtml: `Read our full <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Berlin", slug: "berlin", country: "Germany",
+        localNote: "Berlin sits toward the eastern side of Central European Time, so fajr and maghrib fall roughly thirty-five minutes earlier on the clock than in Amsterdam and forty-five minutes earlier than in Paris.",
+        communityHtml: `Read our full <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Istanbul", slug: "istanbul", country: "Türkiye",
+        localNote: "Times follow Türkiye's Diyanet calendar, which places 1 Ramadan on Monday 8 February 2027 and Eid al-Fitr (Ramazan Bayramı) on Tuesday 9 March 2027 on permanent Turkey Time (UTC+3).",
+        communityHtml: `Read our full <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+    ],
+  },
+  {
+    region: "Middle East and Asia",
+    note: "Times use the standard regional calculation method for each country. Saudi Arabia's Umm al-Qura calendar places 1 Ramadan on Monday 8 February 2027, while South and Southeast Asian authorities confirm the start after local moon sighting on 29 Sha'ban.",
+    cities: [
+      {
+        name: "Makkah", slug: "makkah", country: "Saudi Arabia",
+        localNote: "Makkah follows the Umm al-Qura calendar of Saudi Arabia (Arabia Standard Time, UTC+3). Winter evenings are mild and fasts stay close to twelve and a half to thirteen hours across the month.",
+        communityHtml: `Plan ahead with our <a href="/blog/eid-al-adha-2027/">Hajj and Eid al-Adha 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Riyadh", slug: "riyadh", country: "Saudi Arabia",
+        localNote: "Because Riyadh sits east of Makkah within Arabia Standard Time, both fajr and maghrib occur roughly twenty-five to thirty minutes earlier than in Makkah each day.",
+        communityHtml: `Read our full <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Dubai", slug: "dubai", country: "UAE",
+        localNote: "Dubai observes Gulf Standard Time (UTC+4), with comfortable winter fasting weather in February and steady daylight hours that shift by less than forty minutes across the whole month.",
+        communityHtml: `Read our full <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Karachi", slug: "karachi", country: "Pakistan",
+        localNote: "Pakistan's Central Ruet-e-Hilal Committee announces the official start of Ramadan after local moon sighting, which can place Day 1 one day after Saudi Arabia. Times follow the University of Islamic Sciences, Karachi method.",
+        communityHtml: `Read our full <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/glossary/rishta/">how rishta works in Islam</a>.`,
+      },
+      {
+        name: "Lahore", slug: "lahore", country: "Pakistan",
+        localNote: "Lahore lies north-east of Karachi in Pakistan Standard Time, so suhoor ends and iftar begins roughly twenty-five to thirty-five minutes earlier on the clock than in Karachi.",
+        communityHtml: `Read our full <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/glossary/rishta/">how rishta works in Islam</a>.`,
+      },
+      {
+        name: "Jakarta", slug: "jakarta", country: "Indonesia",
+        localNote: "Close to the equator, Jakarta's suhoor and iftar times barely move all month, changing by only a few minutes between Day 1 and Day 29. Times follow Indonesia's Ministry of Religious Affairs (Kemenag).",
+        communityHtml: `Read our full <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Kuala Lumpur", slug: "kuala-lumpur", country: "Malaysia",
+        localNote: "Kuala Lumpur sits near the equator on Malaysia Time (UTC+8), keeping fasting length almost flat at roughly thirteen hours and twenty minutes every day. Times follow JAKIM.",
+        communityHtml: `Read our full <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+    ],
+  },
+  {
+    region: "Australia and South Africa",
+    note: "Because February and March fall in late summer in the Southern Hemisphere, fasts start longer and get shorter every day through Ramadan 2027. Follow your local moon sighting council for the confirmed start date.",
+    cities: [
+      {
+        name: "Sydney", slug: "sydney", country: "Australia",
+        localNote: "Ramadan 2027 begins during late Australian summer in Sydney on Daylight Saving Time (AEDT), with fasts starting near fifteen hours and easing by over an hour before Eid al-Fitr.",
+        communityHtml: `Explore our census data on <a href="/blog/muslim-population-australia/">Muslims in Australia</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Melbourne", slug: "melbourne", country: "Australia",
+        localNote: "At Melbourne's southern latitude, Day 1 of Ramadan 2027 is the longest fast of all 33 cities we track (over fifteen hours), shrinking steadily by more than an hour and fifteen minutes across the month.",
+        communityHtml: `Explore our census data on <a href="/blog/muslim-population-australia/">Muslims in Australia</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Cape Town", slug: "cape-town", country: "South Africa",
+        localNote: "Cape Town's summer Ramadan starts with sunset near 7:46 PM and shortens by about an hour across February and early March on South Africa Standard Time. Check the Muslim Judicial Council for the official moon sighting announcement.",
+        communityHtml: `Read our full <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+      {
+        name: "Johannesburg", slug: "johannesburg", country: "South Africa",
+        localNote: "Johannesburg sits north-east of Cape Town on South Africa Standard Time, giving earlier sunsets (around 6:56 PM on Day 1) and fasts roughly forty minutes shorter than in Cape Town.",
+        communityHtml: `Read our full <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+      },
+    ],
+  },
+];
+
+export const ALL_CITIES = CITY_GROUPS.flatMap((g) => g.cities.map((c) => ({ ...c, region: g.region, regionNote: g.note })));
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+function toMin(hhmm) {
+  const [h, m] = hhmm.split(":").map(Number);
+  return h * 60 + m;
+}
+function fmtDur(mins) {
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return `${h}h ${String(m).padStart(2, "0")}m`;
+}
+function ramadanDates() {
+  const out = [];
+  const base = Date.UTC(2027, 1, 8); // Mon 8 Feb 2027
+  for (let i = 0; i < 30; i++) {
+    const dt = new Date(base + i * 86400000);
+    const dd = String(dt.getUTCDate()).padStart(2, "0");
+    const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+    const yyyy = dt.getUTCFullYear();
+    const prev = new Date(base + (i - 1) * 86400000);
+    out.push({
+      dayNum: i + 1,
+      key: `${dd}-${mm}-${yyyy}`,
+      iso: `${yyyy}-${mm}-${dd}`,
+      label: `${DAYS[dt.getUTCDay()]} ${dt.getUTCDate()} ${MONTHS[dt.getUTCMonth()]}`,
+      prevLabel: `${DAYS[prev.getUTCDay()]} ${prev.getUTCDate()} ${MONTHS[prev.getUTCMonth()]}`,
+    });
+  }
+  return out;
+}
+const RAMADAN_DAYS = ramadanDates();
+
+const TOP_HUBS = [
+  ["New York", "/ramadan-2027/new-york/"],
+  ["London", "/ramadan-2027/london/"],
+  ["Toronto", "/ramadan-2027/toronto/"],
+  ["Dubai", "/ramadan-2027/dubai/"],
+];
+
+// ── Ramadan 2027 City Hub (/ramadan-2027/) ───────────────────────────────
+function buildRamadanCitiesHub(helpers) {
+  const { SITE, articleSchema, breadcrumbSchema, pageHero, ctaBand } = helpers;
+  const path = "/ramadan-2027/";
+  const title = "Ramadan 2027 Timetables by City (33 Printable Calendars)";
+  const description = "Printable 30-day Ramadan 2027 suhoor (fajr) and iftar (maghrib) timetables for 33 major cities across the USA, UK, Canada, Europe, Middle East, Asia and Australia.";
+
+  const groupsHtml = CITY_GROUPS.map((g) => {
+    const cards = g.cities
+      .map((c) => {
+        const d = TIMES[c.name];
+        const [f1, , m1] = d.days["08-02-2027"];
+        const [f29, , m29] = d.days["08-03-2027"];
+        const dur1 = fmtDur(toMin(m1) - toMin(f1));
+        return `<a href="/ramadan-2027/${c.slug}/" class="card p-5 block hover:border-ultra transition-colors group">
+          <div class="flex items-baseline justify-between gap-2">
+            <h3 class="font-display text-xl font-bold text-ink group-hover:text-ultra transition-colors">${c.name}</h3>
+            <span class="text-xs text-ink/45">${c.country}</span>
+          </div>
+          <p class="mt-2 text-xs text-ink/60 tabular-nums">Day 1: Fajr <strong class="text-ink">${f1}</strong> · Iftar <strong class="text-ultra">${m1}</strong> (${dur1})</p>
+          <p class="mt-1 text-xs text-ink/50 tabular-nums">Day 29: Fajr ${f29} · Iftar ${m29}</p>
+        </a>`;
+      })
+      .join("\n        ");
+    return `<section class="mt-12 first:mt-0">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink">${g.region}</h2>
+      <p class="mt-2 text-sm text-ink/60 max-w-3xl">${g.note}</p>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        ${cards}
+      </div>
+    </section>`;
+  }).join("\n  ");
+
+  const body = `${pageHero({
+    eyebrow: "Ramadan 2027 · 33 Cities",
+    h1: "Ramadan 2027 timetables by city",
+    lead: "Pick your city for a printable 30-day suhoor (fajr) and iftar (maghrib) calendar, daily fast lengths and Laylatul Qadr odd nights. Expected start: Monday 8 February 2027.",
+    spot: "",
+  })}
+
+<section class="wrap -mt-4">
+  <div class="mx-auto max-w-5xl">
+    <div class="mb-10 flex flex-wrap gap-3 text-sm">
+      <a href="/blog/ramadan-2027/" class="btn-store !min-h-0 !py-2.5 !px-4 !text-xs">Main Ramadan 2027 guide</a>
+      <a href="/blog/eid-al-fitr-2027/" class="btn-store !min-h-0 !py-2.5 !px-4 !text-xs">Eid al-Fitr 2027</a>
+      <a href="/blog/eid-al-adha-2027/" class="btn-store !min-h-0 !py-2.5 !px-4 !text-xs">Eid al-Adha 2027</a>
+      <a href="/hijri-date-today/" class="btn-store !min-h-0 !py-2.5 !px-4 !text-xs">Hijri date today</a>
+    </div>
+    ${groupsHtml}
+  </div>
+</section>
+
+<div class="mt-16"></div>
+${ctaBand("ramadan_hub_footer", "Want to break next Ramadan's fast with your spouse?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then involve her walī. Free.")}`;
+
+  return {
+    path,
+    title,
+    description,
+    priority: "0.8",
+    schema: [articleSchema(title, path, UPDATED), breadcrumbSchema("Ramadan 2027 timetables", path)],
+    body,
+  };
+}
+
+// ── Individual Ramadan 2027 City Page (/ramadan-2027/<city>/) ────────────
+function buildCityPage(city, helpers) {
+  const { SITE, articleSchema, faqSchema, pageHero, faqBlock, ctaBand } = helpers;
+  const data = TIMES[city.name];
+  if (!data) throw new Error(`Missing prayer times for ${city.name}`);
+
+  const methodClean = cleanMethod(data.method);
+  const tzLabel = TZ_LABEL[data.tz] || data.tz;
+
+  const rows = RAMADAN_DAYS.map((d) => {
+    const [fajr, sunrise, maghrib] = data.days[d.key];
+    const durMin = toMin(maghrib) - toMin(fajr);
+    return { ...d, fajr, sunrise, maghrib, durMin, dur: fmtDur(durMin) };
+  });
+
+  const day1 = rows[0];
+  const day29 = rows[28];
+  const shortest = rows.reduce((a, b) => (b.durMin < a.durMin ? b : a), rows[0]);
+  const longest = rows.reduce((a, b) => (b.durMin > a.durMin ? b : a), rows[0]);
+  const trend = day29.durMin > day1.durMin
+    ? `Fasts in ${city.name} get longer through the month, rising from ${day1.dur} on Day 1 to ${day29.dur} on Day 29.`
+    : day29.durMin < day1.durMin
+      ? `Fasts in ${city.name} get shorter through the month, dropping from ${day1.dur} on Day 1 to ${day29.dur} on Day 29.`
+      : `Fasts in ${city.name} stay close to ${day1.dur} throughout the month.`;
+
+  const path = `/ramadan-2027/${city.slug}/`;
+  const title = `Ramadan 2027 Timetable ${city.name}: Suhoor & Iftar Times`;
+  const description = `Ramadan 2027 suhoor (fajr) and iftar (maghrib) times for ${city.name}, ${city.country}. Day 1 starts at ${day1.fajr} and breaks at ${day1.maghrib} (${day1.dur}). Full 30-day printable calendar.`;
+
+  const regionCities = CITY_GROUPS.find((g) => g.region === city.region).cities.filter((c) => c.slug !== city.slug);
+  const myIdx = ALL_CITIES.findIndex((c) => c.slug === city.slug);
+  const ringNeighbours = [1, 2, 3, 4].map((step) => ALL_CITIES[(myIdx + step) % ALL_CITIES.length]);
+  const seen = new Set([city.slug]);
+  const siblingLinks = [];
+  for (const c of [...regionCities, ...ringNeighbours]) {
+    if (!seen.has(c.slug)) {
+      seen.add(c.slug);
+      siblingLinks.push([c.name, `/ramadan-2027/${c.slug}/`]);
+    }
+  }
+  for (const [n, h] of TOP_HUBS) {
+    const s = h.split("/")[2];
+    if (!seen.has(s)) {
+      seen.add(s);
+      siblingLinks.push([n, h]);
+    }
+  }
+
+  const faq = [
+    [
+      `What time is suhoor and iftar in ${city.name} on Day 1 of Ramadan 2027?`,
+      `On Monday 8 February 2027 (expected Day 1), fajr (stop eating) in ${city.name} is at ${day1.fajr} and maghrib (iftar) is at ${day1.maghrib}, a fast of ${day1.dur}. Always check your local mosque timetable before you fast.`,
+    ],
+    [
+      `How long is the fast in ${city.name} during Ramadan 2027?`,
+      `The shortest fast in ${city.name} is ${shortest.dur} (on ${shortest.label}) and the longest is ${longest.dur} (on ${longest.label}). ${trend}`,
+    ],
+    [
+      `When does Ramadan 2027 start and end in ${city.name}?`,
+      `Ramadan 2027 is expected to start on Monday 8 February 2027 and end on Monday 8 March (29 days) or Tuesday 9 March (30 days), with Eid al-Fitr expected on Tuesday 9 March or Wednesday 10 March 2027. The moon sighting decides the exact dates.`,
+    ],
+    [
+      `Which calculation method does this ${city.name} timetable use?`,
+      `This timetable uses ${methodClean} via AlAdhan in local ${city.name} time (${tzLabel}). Some mosques adjust fajr or maghrib by a few minutes, so follow your own mosque when breaking or starting your fast.`,
+    ],
+  ];
+
+  const compactTimes = rows.map((r) => [r.iso, r.dayNum, r.fajr, r.sunrise, r.maghrib, r.dur]);
+  const tableRows = rows
+    .map((r) => {
+      const isOdd = r.dayNum > 20 && r.dayNum % 2 === 1;
+      const note =
+        r.dayNum === 1
+          ? "Expected first fast"
+          : isOdd
+            ? `Odd night (starts ${r.prevLabel} at sunset)`
+            : r.dayNum === 30
+              ? "If moon is not seen Mon 8 Mar"
+              : "";
+      return `<tr data-iso="${r.iso}"${isOdd ? ' class="bg-[#EEF1FF]"' : ""}>
+        <td class="px-2 sm:px-3 py-2 sm:py-2.5 font-semibold text-ink tabular-nums">${r.dayNum}</td>
+        <td class="px-2 sm:px-3 py-2 sm:py-2.5 text-ink/80">${r.label}${note ? `<span class="block text-[11px] sm:text-xs text-ink/50">${note}</span>` : ""}</td>
+        <td class="px-2 sm:px-3 py-2 sm:py-2.5 font-semibold text-ink tabular-nums whitespace-nowrap">${r.fajr}</td>
+        <td class="px-2 sm:px-3 py-2 sm:py-2.5 text-ink/60 tabular-nums whitespace-nowrap hidden sm:table-cell">${r.sunrise}</td>
+        <td class="px-2 sm:px-3 py-2 sm:py-2.5 font-semibold text-ultra tabular-nums whitespace-nowrap">${r.maghrib}</td>
+        <td class="px-2 sm:px-3 py-2 sm:py-2.5 text-ink/65 tabular-nums whitespace-nowrap hidden min-[420px]:table-cell">${r.dur}</td>
+      </tr>`;
+    })
+    .join("\n      ");
+
+  const body = `<style>
+@page { margin: 10mm; }
+@media print {
+  header.site-header, footer, .no-print, #faq, #city-live-cards, .chip, .blur-\\[140px\\] { display: none !important; }
+  body { background: #fff !important; color: #000 !important; font-size: 11px !important; }
+  section { padding-top: 4px !important; padding-bottom: 4px !important; margin-top: 0 !important; }
+  h1 { font-size: 18px !important; margin-top: 0 !important; text-align: left !important; }
+  .print-lead { font-size: 11px !important; margin-top: 4px !important; text-align: left !important; }
+  .print-table { font-size: 10.5px !important; }
+  .print-table td, .print-table th { padding: 2.5px 5px !important; }
+  .print-table .hidden { display: table-cell !important; }
+  .print-table span.block { display: inline !important; margin-left: 6px; font-size: 9.5px !important; }
+}
+tr.today-row { outline: 2px solid #1E3FF5; outline-offset: -2px; background: #E3E9FF !important; }
+</style>
+${pageHero({
+  eyebrow: `Ramadan 2027 · ${city.country}`,
+  h1: `Ramadan 2027 timetable for ${city.name}`,
+  lead: `Expected first fast: Monday 8 February 2027. On Day 1 in ${city.name}, stop eating (fajr) at ${day1.fajr} and break your fast (maghrib) at ${day1.maghrib} (${day1.dur}).`,
+  spot: "",
+})}
+
+<section class="wrap -mt-6">
+  <div class="mx-auto max-w-4xl">
+    <div class="grid gap-3 sm:grid-cols-3" id="city-live-cards">
+      <div class="card p-5 text-center">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink/50" id="c-kicker">Countdown</p>
+        <p class="mt-2 font-display text-3xl font-bold text-ultra tabular-nums" id="c-main">8 Feb 2027</p>
+        <p class="mt-1 text-xs text-ink/60" id="c-sub">Expected start in ${city.name}</p>
+      </div>
+      <div class="card p-5 text-center">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink/50" id="c-suhoor-lbl">Day 1 Suhoor ends (Fajr)</p>
+        <p class="mt-2 font-display text-3xl font-bold text-ink tabular-nums" id="c-suhoor">${day1.fajr}</p>
+        <p class="mt-1 text-xs text-ink/60">${tzLabel}</p>
+      </div>
+      <div class="card p-5 text-center">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink/50" id="c-iftar-lbl">Day 1 Iftar (Maghrib)</p>
+        <p class="mt-2 font-display text-3xl font-bold text-ultra tabular-nums" id="c-iftar">${day1.maghrib}</p>
+        <p class="mt-1 text-xs text-ink/60" id="c-dur">Fast length: ${day1.dur}</p>
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-xs sm:text-sm text-ink/60">Method: <strong class="text-ink">${methodClean}</strong> (AlAdhan) · ${tzLabel} · Updated ${UPDATED_HUMAN}. Follow your local mosque timetable.</p>
+      <div class="flex flex-wrap gap-2 no-print">
+        <button type="button" onclick="window.print()" class="btn-primary !py-2.5 !px-4 !text-xs">Print or save PDF</button>
+        <a href="/ramadan-2027/" class="btn-store !min-h-0 !py-2.5 !px-4 !text-xs">All 33 cities</a>
+      </div>
+    </div>
+
+    <div class="mt-4 overflow-x-auto rounded-2xl border border-line bg-white shadow-sm" tabindex="0">
+      <table class="w-full text-left text-xs sm:text-sm print-table">
+        <caption class="sr-only">Ramadan 2027 suhoor and iftar timetable for ${city.name}</caption>
+        <thead class="bg-paper border-b border-line text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-ink/60">
+          <tr>
+            <th class="px-2 sm:px-3 py-2.5 sm:py-3">Day</th>
+            <th class="px-2 sm:px-3 py-2.5 sm:py-3">Date</th>
+            <th class="px-2 sm:px-3 py-2.5 sm:py-3">Fajr</th>
+            <th class="px-2 sm:px-3 py-2.5 sm:py-3 hidden sm:table-cell">Sunrise</th>
+            <th class="px-2 sm:px-3 py-2.5 sm:py-3">Maghrib</th>
+            <th class="px-2 sm:px-3 py-2.5 sm:py-3 hidden min-[420px]:table-cell">Fast</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-line">
+      ${tableRows}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-xs text-ink/55">Highlighted rows mark the odd nights of the last ten nights (Laylatul Qadr). In Islam, each night begins at sunset the evening before.</p>
+  </div>
+</section>
+
+<section class="wrap mt-14 no-print">
+  <div class="prose-page mx-auto max-w-3xl">
+    <h2>Ramadan 2027 in ${city.name}: fasting hours and local notes</h2>
+    <p>${trend} The shortest fast is <strong>${shortest.dur}</strong> on ${shortest.label}, and the longest is <strong>${longest.dur}</strong> on ${longest.label}.</p>
+    <p>${city.localNote}</p>
+    <p>${city.regionNote}</p>
+
+    <h2>Key Ramadan and Eid dates for ${city.name}</h2>
+    <ul>
+      <li><strong>Expected first fast:</strong> Monday 8 February 2027 (first taraweeh Sunday night, 7 February).</li>
+      <li><strong>Last ten nights begin:</strong> Saturday 27 February 2027 at sunset (maghrib at ${rows[19].maghrib}).</li>
+      <li><strong>Night of the 27th:</strong> Friday 5 March 2027 at sunset (maghrib at ${rows[25].maghrib}).</li>
+      <li><strong>Eid al-Fitr 2027:</strong> expected Tuesday 9 March or Wednesday 10 March 2027. See our <a href="/blog/eid-al-fitr-2027/">Eid al-Fitr 2027 guide</a>.</li>
+      <li><strong>Eid al-Adha 2027:</strong> expected Sunday 16 May or Monday 17 May 2027. See our <a href="/blog/eid-al-adha-2027/">Eid al-Adha 2027 guide</a>.</li>
+      <li><strong>Today's Islamic date:</strong> check our live <a href="/hijri-date-today/">Hijri date today and Islamic calendar 2027</a>.</li>
+    </ul>
+
+    <h2>Other Ramadan 2027 city timetables</h2>
+    <p>Looking for another city? Check nearby timetables or view <a href="/ramadan-2027/">all 33 Ramadan 2027 city calendars</a>, the main <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a> and our <a href="/blog/what-time-iftar/">iftar time guide</a>:</p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      ${siblingLinks.map(([n, h]) => `<a class="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium !no-underline text-ink hover:border-ultra hover:text-ultra transition-colors" href="${h}">${n}</a>`).join("\n      ")}
+    </div>
+
+    <h2>Muslim community and marriage resources</h2>
+    <p>${city.communityHtml}</p>
+  </div>
+</section>
+
+<div class="mt-16"></div>
+${faqBlock(faq, { heading: `Questions about Ramadan 2027 in ${city.name}` })}
+<div class="no-print">${ctaBand(`ramadan_city_${city.slug}`, "Want to break next Ramadan's fast with your spouse?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then involve her walī. Free.")}</div>
+
+<script>
+(function(){
+  var D=${JSON.stringify(compactTimes)};
+  var tz=${JSON.stringify(data.tz)};
+  try {
+    var parts = new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    var map = {};
+    parts.forEach(function(p){ map[p.type] = p.value; });
+    var y = Number(map.year), mo = Number(map.month), da = Number(map.day);
+    var todayStr = map.year + "-" + map.month + "-" + map.day;
+    var hit = D.find(function(r){ return r[0] === todayStr; });
+    var k=document.getElementById("c-kicker"), m=document.getElementById("c-main"), s=document.getElementById("c-sub");
+    if (hit) {
+      var tr = document.querySelector('tr[data-iso="' + todayStr + '"]');
+      if (tr) tr.classList.add("today-row");
+      k.textContent = "Today in ${city.name}";
+      if (hit[1] === 30) {
+        m.textContent = "Day 30 / Eid";
+        s.textContent = "Eid al-Fitr if moon seen Mon 8 Mar; else 30th fast";
+      } else {
+        m.textContent = "Day " + hit[1];
+        s.textContent = "Ramadan 1448 (expected calendar)";
+      }
+      document.getElementById("c-suhoor-lbl").textContent = "Today's Suhoor ends (Fajr)";
+      document.getElementById("c-suhoor").textContent = hit[2];
+      document.getElementById("c-iftar-lbl").textContent = "Today's Iftar (Maghrib)";
+      document.getElementById("c-iftar").textContent = hit[4];
+      document.getElementById("c-dur").textContent = "Fast length: " + hit[5];
+    } else {
+      var diff = Math.round((Date.UTC(2027,1,8) - Date.UTC(y,mo-1,da)) / 864e5);
+      if (diff > 0) {
+        m.textContent = diff + (diff === 1 ? " day" : " days");
+        s.textContent = "until expected 1 Ramadan (8 Feb 2027)";
+      } else if (diff < -29) {
+        k.textContent = "Next Ramadan";
+        m.textContent = "28 Jan 2028";
+        s.textContent = "Expected start of Ramadan 2028";
+        document.getElementById("c-suhoor-lbl").textContent = "2027 Day 1 Suhoor (Fajr)";
+        document.getElementById("c-iftar-lbl").textContent = "2027 Day 1 Iftar (Maghrib)";
+      }
+    }
+  } catch(e){}
+})();
+</script>`;
+
+  return {
+    path,
+    title,
+    description,
+    priority: "0.6",
+    schema: [
+      articleSchema(title, path, UPDATED),
+      faqSchema(faq),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Muslim Matching", item: SITE + "/" },
+          { "@type": "ListItem", position: 2, name: "Ramadan 2027", item: SITE + "/ramadan-2027/" },
+          { "@type": "ListItem", position: 3, name: city.name, item: SITE + path },
+        ],
+      },
+    ],
+    body,
+  };
+}
+
+// ── Live Hijri Date Today & Islamic Calendar 2027 ─────────────────────────
+function buildHijriPage(helpers) {
+  const { articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand } = helpers;
+  const path = "/hijri-date-today/";
+  const title = "Hijri Date Today & Islamic Calendar 2027 (1448–1449 AH)";
+  const description = "See today's Hijri date live, convert any Gregorian date to the Islamic calendar, and view all 12 Islamic months plus 2027 Ramadan, Eid and Muharram dates.";
+
+  const islamicMonths = [
+    ["1", "Muharram", "Sacred month", "Islamic New Year (1 Muharram) and the Day of Ashura (10 Muharram)."],
+    ["2", "Safar", "2nd month", "Second lunar month of the Hijri year."],
+    ["3", "Rabi' al-Awwal", "3rd month", "The month of the Prophet's ﷺ birth and Hijrah to Madinah."],
+    ["4", "Rabi' al-Thani", "4th month", "Fourth lunar month (also called Rabi' al-Akhir)."],
+    ["5", "Jumada al-Ula", "5th month", "Fifth lunar month."],
+    ["6", "Jumada al-Thaniyah", "6th month", "Sixth lunar month (also called Jumada al-Akhirah)."],
+    ["7", "Rajab", "Sacred month", "One of the four sacred months in Islam."],
+    ["8", "Sha'ban", "8th month", "Month before Ramadan; 1 Sha'ban 1448 is expected on 9 January 2027."],
+    ["9", "Ramadan", "Fasting month", "The month of obligatory fasting and the Qur'an; expected 8 February 2027."],
+    ["10", "Shawwal", "10th month", "Starts with Eid al-Fitr (expected 9 or 10 March 2027) and the six sunnah fasts."],
+    ["11", "Dhul Qi'dah", "Sacred month", "Third sacred month; expected to begin 8 April 2027."],
+    ["12", "Dhul Hijjah", "Sacred month", "Month of Hajj, Day of Arafah (15 May 2027) and Eid al-Adha (16 May 2027)."],
+  ];
+
+  // Every 2027 date verified via Umm al-Qura calendar (23 Dec 2026)
+  const dates2027 = [
+    ["1 Sha'ban 1448", "Saturday 9 January 2027", "Month before Ramadan"],
+    ["1 Ramadan 1448", "Monday 8 February 2027", `<a href="/blog/ramadan-2027/">Ramadan 2027 timetable</a>`],
+    ["1 Shawwal 1448", "Tuesday 9 March or Wednesday 10 March 2027", `<a href="/blog/eid-al-fitr-2027/">Eid al-Fitr 2027</a>`],
+    ["1 Dhul Qi'dah 1448", "Thursday 8 April 2027", "Start of the sacred month"],
+    ["1 Dhul Hijjah 1448", "Friday 7 May 2027", "Start of the ten days of Dhul Hijjah"],
+    ["9 Dhul Hijjah 1448", "Saturday 15 May 2027", "Day of Arafah"],
+    ["10 Dhul Hijjah 1448", "Sunday 16 May or Monday 17 May 2027", `<a href="/blog/eid-al-adha-2027/">Eid al-Adha 2027</a>`],
+    ["1 Muharram 1449", "Sunday 6 June 2027", "Islamic New Year 1449 AH"],
+    ["10 Muharram 1449", "Tuesday 15 June 2027", "Day of Ashura"],
+    ["1 Ramadan 1449", "Friday 28 January 2028", "Expected start of Ramadan 2028"],
+  ];
+
+  const faq = [
+    ["What is today's Hijri date?", "The live card at the top of this page shows today's Islamic date using the Umm al-Qura calendar of Saudi Arabia. Because Islamic months begin with the sighting of the new crescent moon, your local mosque may be one day ahead or behind."],
+    ["When is Islamic New Year 1449 AH?", "1 Muharram 1449 AH is expected on Sunday 6 June 2027 (with the Day of Ashura on Tuesday 15 June 2027), subject to local crescent moon sighting."],
+    ["When does the Islamic day begin?", "In Islam, the new day starts at sunset (maghrib), not at midnight. That is why Friday night begins at Thursday sunset, and the first taraweeh of Ramadan takes place the evening before the first day of fasting."],
+    ["Why is the Islamic calendar shorter than the Gregorian calendar?", "The Hijri calendar follows twelve lunar cycles, which total 354 or 355 days. That makes it 10 to 12 days shorter than the solar year, so Ramadan and Eid move earlier every year."],
+    ["What are the four sacred months in Islam?", "The four sacred months are Muharram, Rajab, Dhul Qi'dah and Dhul Hijjah. They are the 1st, 7th, 11th and 12th months of the Islamic year."],
+    ["Is it good to marry in Shawwal or any Islamic month?", "Muslims may contract a nikah in any month of the year. The Prophet ﷺ married Aisha in Shawwal (Sahih Muslim 1423a), answering the old superstition against marrying between the two Eids."],
+  ];
+
+  const body = `${pageHero({
+    eyebrow: "Islamic Calendar · 1448–1449 AH",
+    h1: "Hijri date today and Islamic calendar 2027",
+    lead: "Check today's Islamic date live, convert any Gregorian date to the Hijri calendar, and see every major Islamic date across 2027 (1448–1449 AH).",
+    spot: "",
+  })}
+
+<section class="wrap -mt-6">
+  <div class="mx-auto max-w-4xl grid gap-4 md:grid-cols-2">
+    <div class="card p-6 sm:p-8 text-center flex flex-col justify-center">
+      <p class="text-xs font-semibold uppercase tracking-wider text-ink/50">Today's Hijri Date (Umm al-Qura)</p>
+      <p class="mt-3 font-display text-3xl sm:text-4xl font-bold text-ultra" id="hj-today">1448 AH · Enable JS for live date</p>
+      <p class="mt-2 text-sm text-ink/60" id="hj-greg">1 Ramadan 1448 is expected on 8 February 2027</p>
+      <p class="mt-3 text-xs text-ink/50">Dates follow the Umm al-Qura calendar. Local moon sighting can differ by one day, and the Islamic day begins at maghrib.</p>
+    </div>
+    <div class="card p-6 sm:p-8">
+      <p class="text-xs font-semibold uppercase tracking-wider text-ink/50">Gregorian to Hijri converter</p>
+      <label for="hj-pick" class="mt-3 block text-sm font-semibold text-ink">Pick any date (1937–2076)</label>
+      <input id="hj-pick" type="date" min="1937-03-14" max="2076-11-26" class="mt-2 w-full rounded-xl border border-line2 bg-paper px-4 py-3 text-base text-ink" value="2027-02-08" />
+      <div class="mt-4 rounded-xl bg-alt px-4 py-3">
+        <p class="text-xs text-ink/55">Islamic date (Umm al-Qura)</p>
+        <p class="mt-1 font-display text-xl font-bold text-ink" id="hj-out">Ramadan 1, 1448 AH</p>
+      </div>
+      <p class="mt-2 text-xs text-ink/50">Runs right in your browser. Nothing is uploaded or stored.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap mt-14">
+  <div class="prose-page mx-auto max-w-3xl">
+    <h2>Key Islamic dates in 2027 (1448–1449 AH)</h2>
+    <p>All dates below follow the Umm al-Qura calendar of Saudi Arabia (verified ${UPDATED_HUMAN}). Because lunar months are confirmed by sighting the new crescent moon, mosques that wait for a local sighting may observe a date one day later.</p>
+    <div class="cmp-wrap" tabindex="0">
+      <table class="cmp">
+        <thead><tr><th>Islamic date</th><th>Expected Gregorian date</th><th>Guide</th></tr></thead>
+        <tbody>
+          ${dates2027.map(([h, g, l]) => `<tr><th>${h}</th><td>${g}</td><td>${l}</td></tr>`).join("\n          ")}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>The 12 Islamic months in order</h2>
+    <p>The Hijri year starts with Muharram and ends with Dhul Hijjah. Each month lasts 29 or 30 days depending on when the new crescent is seen.</p>
+    <div class="cmp-wrap" tabindex="0">
+      <table class="cmp">
+        <thead><tr><th>#</th><th>Month</th><th>Status</th><th>What happens in this month</th></tr></thead>
+        <tbody>
+          ${islamicMonths.map(([n, m, st, d]) => `<tr><th>${n}</th><td><strong>${m}</strong></td><td>${st}</td><td>${d}</td></tr>`).join("\n          ")}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Ramadan 2027 timetables by city</h2>
+    <p>Need exact suhoor (fajr) and iftar (maghrib) times for your city? Open our <a href="/ramadan-2027/">33 printable Ramadan 2027 city timetables</a>, the <a href="/blog/ramadan-2027/">main Ramadan 2027 calendar</a> or our <a href="/blog/what-time-iftar/">iftar time guide</a>:</p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      ${ALL_CITIES.map((c) => `<a class="rounded-full border border-line bg-white px-3 py-1 text-xs font-medium !no-underline text-ink hover:border-ultra hover:text-ultra transition-colors" href="/ramadan-2027/${c.slug}/">${c.name}</a>`).join("\n      ")}
+    </div>
+
+    <h2>Planning a nikah in 2027?</h2>
+    <p>Many families use the Islamic calendar to choose a wedding date, especially in Shawwal between the two Eids. If you are preparing for marriage, see our <a href="/blog/nikah-invitation-wording/">free nikah invitation wording maker</a> (which adds the Hijri date automatically), browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.</p>
+  </div>
+</section>
+
+<div class="mt-16"></div>
+${faqBlock(faq, { heading: "Questions about the Hijri calendar" })}
+${ctaBand("hijri_footer", "Looking for a spouse before next Ramadan?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then involve her walī. Free.")}
+
+<script>
+(function(){
+  var HM=["Muharram","Safar","Rabi' al-Awwal","Rabi' al-Thani","Jumada al-Ula","Jumada al-Thaniyah","Rajab","Sha'ban","Ramadan","Shawwal","Dhul Qi'dah","Dhul Hijjah"];
+  function tabularHijri(dt){
+    var jd=Math.floor((Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())/864e5)+2440587.5);
+    var l=jd-1948440+10632;
+    var n=Math.floor((l-1)/10631);
+    l=l-10631*n+354;
+    var j=(Math.floor((10985-l)/5316))*(Math.floor((50*l)/17719))+(Math.floor(l/5670))*(Math.floor((43*l)/15238));
+    l=l-(Math.floor((30-j)/15))*(Math.floor((17719*j)/50))-(Math.floor(j/16))*(Math.floor((15238*j)/43))+29;
+    var m=Math.floor((24*l)/709);
+    var d=l-Math.floor((709*m)/24);
+    var y=30*n+j-30;
+    return HM[m-1]+" "+d+", "+y+" AH";
+  }
+  function fmtHijri(dt){
+    for (var i=0;i<2;i++){
+      var cal=i===0?"islamic-umalqura":"islamic-civil";
+      try {
+        var f=new Intl.DateTimeFormat("en-u-ca-"+cal,{day:"numeric",month:"long",year:"numeric"});
+        if (f.resolvedOptions().calendar===cal) return f.format(dt);
+      } catch(e){}
+    }
+    return tabularHijri(dt);
+  }
+  function fmtGreg(dt){
+    return new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(dt);
+  }
+  var now=new Date();
+  var t=document.getElementById("hj-today"), g=document.getElementById("hj-greg");
+  if (t) t.textContent=fmtHijri(now);
+  if (g) g.textContent=fmtGreg(now);
+  var pick=document.getElementById("hj-pick"), out=document.getElementById("hj-out");
+  if (pick && out) {
+    var render=function(){
+      if (!pick.value) return;
+      var p=pick.value.split("-").map(Number);
+      if (p.length!==3 || !isFinite(p[0]) || p[0]<1937 || p[0]>2076) {
+        out.textContent="Choose a date between 1937 and 2076";
+        return;
+      }
+      var dt=new Date(0);
+      dt.setFullYear(p[0],p[1]-1,p[2]);
+      dt.setHours(12,0,0,0);
+      out.textContent=fmtHijri(dt);
+    };
+    pick.addEventListener("input",render);
+    pick.addEventListener("change",render);
+    render();
+  }
+})();
+</script>`;
+
+  return {
+    path,
+    title,
+    description,
+    priority: "0.8",
+    schema: [articleSchema(title, path, UPDATED), faqSchema(faq), breadcrumbSchema("Hijri date today", path)],
+    body,
+  };
+}
+
+// ── Islamic Marriage Glossary Hub + 4 Missing Term Pages ───────────────────
+const GLOSSARY_TERMS = [
+  {
+    term: "Fitna",
+    arabic: "فتنة",
+    slug: "fitna",
+    path: "/glossary/fitna/",
+    short: "A test, trial or temptation that can pull a person away from Allah.",
+    category: "Before marriage",
+    title: "Fitna Meaning in Islam: What It Means in Marriage & Life",
+    desc: "What does fitna mean in Islam? Learn the Arabic root meaning (trial, test, temptation), how Muslims use it today, and how to guard against it when looking for a spouse.",
+    h1: "What does fitna mean in Islam?",
+    lead: "Fitna (فتنة) means a test, trial or temptation. In everyday Muslim life, it often refers to situations that stir up desire, doubt or conflict and pull a person away from what pleases Allah.",
+    body: `<h2>The meaning of fitna</h2>
+<p>In Arabic, <strong>fitna</strong> originally referred to heating gold in fire to separate what is pure from what is not. In the Qur'an and Sunnah, the word carries several related meanings depending on the context:</p>
+<ul>
+  <li><strong>A test or trial:</strong> hardship, wealth, family or anything Allah uses to test a believer's faith and patience (see Qur'an 21:35 and 64:15).</li>
+  <li><strong>Temptation:</strong> something that attracts a person toward sin, especially between unrelated men and women.</li>
+  <li><strong>Civil strife or confusion:</strong> division and turmoil within the Muslim community.</li>
+</ul>
+<h2>How Muslims use the word when looking for marriage</h2>
+<p>When single Muslims talk about avoiding fitna, they usually mean protecting their heart, eyes and chastity while searching for a spouse. That is why Islam sets clear Islamic limits before the <a href="/blog/what-is-nikah/">nikah</a>:</p>
+<ul>
+  <li><strong>No private seclusion (khalwah):</strong> a man and a woman who are not <a href="/blog/mahram/">mahram</a> to each other do not meet alone. In Jami' at-Tirmidhi 2165 (graded sahih), the Prophet ﷺ warned that whenever a man is alone with a woman, the third is Shaytan.</li>
+  <li><strong>Avoiding endless private chat:</strong> weeks of late-night messages create emotional attachment before you even know if the marriage can happen. Read <a href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a></li>
+  <li><strong>Involving the walī early:</strong> bringing her <a href="/blog/what-is-a-wali/">walī</a> into the process keeps intentions clear and protects both people.</li>
+</ul>
+<h2>Practical ways to keep your marriage search free from fitna</h2>
+<ol>
+  <li><strong>Ask deal breakers first.</strong> Agree on deen, children, living arrangements and finances before getting emotionally attached. Use our <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.</li>
+  <li><strong>Keep communication structured and purposeful.</strong> Write clearly about marriage instead of casual small talk.</li>
+  <li><strong>Make istikhāra and involve family early.</strong> See <a href="/blog/istikhara/">how to pray istikhāra</a> once you have real answers in front of you.</li>
+</ol>
+<p>That is also why we built <a href="/muslim-marriage-app-no-photos/">Muslim Matching without photos or private chat</a>. You answer five stages of written questions, and only when both people are sure does the brother receive her walī's number.</p>`,
+    faq: [
+      ["Is fitna always a bad thing?", "Not always. In the Qur'an, fitna often means a test from Allah, including blessings like wealth and children (Qur'an 64:15). Whether a test harms or elevates a person depends on how they respond."],
+      ["What does 'avoiding fitna' mean before marriage?", "It means staying away from situations that lead to haram attachment or sin, such as private unsupervised meetings, flirting, photo swapping or long aimless chats with someone you are not married to."],
+      ["Does Islam allow getting to know someone before nikah?", `Yes, for the purpose of marriage and within Islamic limits: modestly, honestly, without private seclusion and with the walī involved. See our guide on <a class="text-ultra underline" href="/halal-dating/">halal dating and what to do instead</a>.`],
+    ],
+    related: [
+      ["/glossary/rishta/", "Rishta meaning"],
+      ["/glossary/iddah/", "Iddah in Islam"],
+      ["/glossary/khula/", "Khula in Islam"],
+      ["/blog/meaning-of-haram/", "Meaning of haram"],
+      ["/blog/what-is-a-wali/", "What is a walī?"],
+    ],
+  },
+  {
+    term: "Rishta",
+    arabic: "رشتہ",
+    slug: "rishta",
+    path: "/glossary/rishta/",
+    short: "A marriage proposal or family-led match, used widely in Urdu and South Asian Muslim families.",
+    category: "Finding a spouse",
+    title: "Rishta Meaning: How Muslim Marriage Proposals Work",
+    desc: "What does rishta mean? Learn the meaning of rishta in Urdu and Muslim marriage culture, how family proposals work, what a marriage CV includes and common mistakes to avoid.",
+    h1: "What does rishta mean?",
+    lead: "Rishta (رشتہ) is an Urdu word meaning a relationship, bond or marriage proposal. Among South Asian Muslims and in the UK, US and Canada, 'looking for a rishta' means looking for a serious marriage match with family involvement.",
+    body: `<h2>Where the word comes from</h2>
+<p>In Urdu (from Persian), <strong>rishta</strong> means a connection or tie between two people or two families. When someone says "a rishta came for our daughter" or "we are looking for a rishta", they mean a formal marriage proposal rather than casual dating.</p>
+<h2>How a typical rishta process works</h2>
+<ol>
+  <li><strong>Sharing a profile or marriage CV:</strong> families or individuals share key details about deen, age, education, work, family background and what they are looking for. You can make a clean one in minutes with our <a href="/blog/muslim-marriage-cv/">free Muslim marriage CV maker</a>.</li>
+  <li><strong>Checking compatibility:</strong> both sides ask practical questions about prayer, lifestyle, living with in-laws, work and children.</li>
+  <li><strong>Family meeting:</strong> the brother and sister meet with her <a href="/blog/what-is-a-wali/">walī</a> and family present. See <a href="/blog/first-meeting-for-marriage/">how to handle the first meeting for marriage</a>.</li>
+  <li><strong>Istikhāra and decision:</strong> both sides pray <a href="/blog/istikhara/">istikhāra</a>, agree on the <a href="/blog/mahr-islam/">mahr</a> and move to the <a href="/blog/nikah-ceremony/">nikah ceremony</a>.</li>
+</ol>
+<h2>Where traditional rishtas go right and where they struggle</h2>
+<ul>
+  <li><strong>What works well:</strong> families are involved from the start, intentions are clear, and there is less risk of <a href="/glossary/fitna/">fitna</a> or months wasted in a talking stage.</li>
+  <li><strong>What often goes wrong:</strong> a one-page biodata rarely answers the real deal breakers (how you practise Islam, finances, polygyny, living with parents, raising children). Families can also focus too heavily on status or appearance instead of deen and character.</li>
+</ul>
+<h2>How to run a better rishta search</h2>
+<p>Whether you meet through family, a masjid, <a href="/blog/matchmaking-muslim/">Muslim matchmaking</a> or an app, put the real questions early. On <a href="/muslim-matrimony/">Muslim Matching</a>, every profile skips photos and goes straight into five written stages of compatibility questions before her walī's number is shared. You can also explore <a href="/blog/single-muslim/">finding a single Muslim spouse</a> with our free <a href="/blog/questions-to-ask-before-marriage-islam/">100 marriage questions</a>.</p>`,
+    faq: [
+      ["Is a rishta the same as an arranged marriage?", "Not necessarily. In Islam, a woman's free consent is required for a valid nikah. A rishta simply means families help introduce two people and stay involved while the couple decides whether to marry."],
+      ["What should you put on a rishta biodata or marriage CV?", `Keep it clear and honest: age, city, religious practice, education, work, family summary, languages and your main deal breakers. Our <a class="text-ultra underline" href="/blog/muslim-marriage-cv/">free Muslim marriage CV maker</a> builds one right in your browser.`],
+      ["Can you look for a rishta if your family does not have many contacts?", `Yes. Many practising Muslims use mosque services, trusted matchmakers or serious marriage apps built around the walī. See our guides on <a class="text-ultra underline" href="/blog/how-to-find-a-muslim-husband/">how to find a Muslim husband</a> and <a class="text-ultra underline" href="/blog/how-to-find-a-muslim-wife/">how to find a Muslim wife</a>.`],
+    ],
+    related: [
+      ["/glossary/fitna/", "Fitna meaning"],
+      ["/glossary/iddah/", "Iddah in Islam"],
+      ["/glossary/khula/", "Khula in Islam"],
+      ["/blog/muslim-marriage-cv/", "Free Muslim marriage CV maker"],
+      ["/blog/matchmaking-muslim/", "Muslim matchmaking guide"],
+    ],
+  },
+  {
+    term: "Iddah",
+    arabic: "عدة",
+    slug: "iddah",
+    path: "/glossary/iddah/",
+    short: "The Islamic waiting period a woman observes after divorce or her husband's passing before remarrying.",
+    category: "Divorce and remarriage",
+    title: "Iddah in Islam: Meaning, Length and Rules Explained",
+    desc: "What is iddah in Islam? See the waiting period length after divorce, khula or a husband's passing (Qur'an 2:228, 2:234, 65:4), and what rules apply before remarrying.",
+    h1: "What is iddah in Islam?",
+    lead: "Iddah (عدة) is the waiting period a Muslim woman observes after a divorce or after her husband passes away. During iddah, she does not contract a new marriage.",
+    body: `<h2>How long is the iddah period?</h2>
+<p>The Qur'an sets clear lengths for iddah depending on the situation:</p>
+<div class="cmp-wrap" tabindex="0">
+  <table class="cmp">
+    <thead><tr><th>Situation</th><th>Length of iddah</th><th>Qur'an reference</th></tr></thead>
+    <tbody>
+      <tr><th>Divorce (woman who menstruates)</th><td>Three menstrual cycles</td><td>Qur'an 2:228</td></tr>
+      <tr><th>Divorce (woman who does not menstruate)</th><td>Three lunar months</td><td>Qur'an 65:4</td></tr>
+      <tr><th>Divorce or widowhood while pregnant</th><td>Until she gives birth</td><td>Qur'an 65:4</td></tr>
+      <tr><th>Widow (not pregnant)</th><td>Four lunar months and ten days</td><td>Qur'an 2:234</td></tr>
+      <tr><th>Divorce before consummation</th><td>No iddah required</td><td>Qur'an 33:49</td></tr>
+      <tr><th>After <a href="/glossary/khula/">khula</a></th><td>One menstrual cycle (or three cycles according to other scholars)</td><td>Consult a local scholar</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Months in iddah are counted by the lunar calendar. You can check lunar dates on our <a href="/hijri-date-today/">Hijri date today and Islamic calendar</a>.</p>
+<h2>Why does Islam prescribe iddah?</h2>
+<ul>
+  <li><strong>Clarity of lineage:</strong> it confirms whether the woman is expecting a child from the previous marriage.</li>
+  <li><strong>Room for reconciliation:</strong> after a revocable divorce (first or second talaq), the couple still has time to reconcile before the marriage ends completely.</li>
+  <li><strong>Respect and transition:</strong> for a widow, it honours the marriage and gives time to grieve before moving forward.</li>
+</ul>
+<h2>Can a woman get marriage proposals during iddah?</h2>
+<p>During a revocable divorce, she is still legally married to her husband, so no other man may propose to her. During the iddah of a widow or an irrevocable separation, an explicit marriage proposal is not allowed (Qur'an 2:235), and no <a href="/blog/what-is-nikah/">nikah</a> may take place until the waiting period finishes. Once iddah ends, she is completely free to marry again with her <a href="/blog/what-is-a-wali/">walī</a> involved.</p>
+<p><em>Note:</em> personal divorce and iddah cases can have specific details (such as exact dates, types of separation or maintenance rights). Always confirm your exact calculation with a qualified scholar or local Islamic council.</p>`,
+    faq: [
+      ["Can a woman remarry before her iddah finishes?", "No. A nikah contracted during a woman's iddah is not valid in Islam. Wait until the waiting period is completely finished before contracting a new marriage."],
+      ["Does a man have an iddah period after divorce?", "No, iddah applies to the woman. However, a man must still wait before marrying his former wife's sister or a fifth wife if his former wife is still in a revocable iddah."],
+      ["Is iddah counted in solar or lunar months?", "Islamic rulings use the lunar (Hijri) calendar. A lunar month is 29 or 30 days."],
+    ],
+    related: [
+      ["/glossary/khula/", "Khula in Islam"],
+      ["/glossary/fitna/", "Fitna meaning"],
+      ["/glossary/rishta/", "Rishta meaning"],
+      ["/blog/muslim-marriage-rules/", "Muslim marriage rules"],
+      ["/blog/single-muslim/", "Single Muslim marriage guide"],
+    ],
+  },
+  {
+    term: "Khula",
+    arabic: "خلع",
+    slug: "khula",
+    path: "/glossary/khula/",
+    short: "Separation initiated by the wife in Islam, usually by returning the mahr she received.",
+    category: "Divorce and remarriage",
+    title: "Khula in Islam: Meaning, Process, Mahr and Iddah",
+    desc: "What is khula in Islam? Learn how wife-initiated separation works (Qur'an 2:229), how it differs from talaq and faskh, what happens to the mahr and the iddah period.",
+    h1: "What is khula in Islam?",
+    lead: "Khula (خلع) is the Islamic way for a wife to end a marriage when she cannot continue living with her husband. In khula, she requests separation and usually returns the mahr (or part of it) that he gave her.",
+    body: `<h2>How khula differs from talaq and faskh</h2>
+<p>Islamic law gives clear paths when a marriage breaks down, depending on who initiates it and why:</p>
+<div class="cmp-wrap" tabindex="0">
+  <table class="cmp">
+    <thead><tr><th>Term</th><th>Who initiates it</th><th>What happens to the mahr</th></tr></thead>
+    <tbody>
+      <tr><th>Talaq</th><td>The husband pronounces divorce</td><td>The wife keeps her full <a href="/blog/mahr-islam/">mahr</a></td></tr>
+      <tr><th>Khula</th><td>The wife requests separation</td><td>The wife returns the mahr (or an agreed compensation)</td></tr>
+      <tr><th>Faskh</th><td>An Islamic judge or council annuls the marriage for harm or valid cause</td><td>Determined by the judge; the wife generally keeps her mahr if the husband is at fault</td></tr>
+    </tbody>
+  </table>
+</div>
+<h2>The basis of khula in Islam</h2>
+<p>Khula is established in Qur'an 2:229 (where there is no blame if the wife offers ransom to free herself when the couple fears they cannot uphold the limits of Allah) and in the well-known case in Sahih al-Bukhari 5273, where the wife of Thabit ibn Qays came to the Prophet ﷺ and returned the garden he had given her as mahr to separate from him.</p>
+<h2>What is the iddah after khula?</h2>
+<p>Scholars differ on the <a href="/glossary/iddah/">iddah</a> after khula: a major opinion (based on the narrations of Thabit ibn Qays's wife) holds that it is <strong>one menstrual cycle</strong>, while other schools hold it is <strong>three menstrual cycles</strong>. Because divorce laws and civil registration also vary by country (see <a href="/blog/is-a-nikah-legally-binding-in-uk/">is a nikah legally binding in the UK?</a>), consult a trusted local scholar or Sharia council to handle both the Islamic and civil steps properly.</p>
+<h2>Moving forward after separation</h2>
+<p>Divorce carries no shame in Islam when a marriage truly cannot work. Once the waiting period ends, both people may look again for a spouse who shares their values. Next time, put the hard questions first: see our <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a> and <a href="/blog/muslim-marriage-contract/">how a Muslim marriage contract works</a>.</p>`,
+    faq: [
+      ["Does the husband have to agree to khula?", "In normal khula, the wife asks and the husband agrees to release her in return for the mahr. If a husband refuses despite genuine harm or failure to fulfil his obligations, an Islamic judge or qualified council can annul the marriage (faskh)."],
+      ["Does a wife always have to return the entire mahr in khula?", "Usually she returns the mahr he gave her, though the husband may agree to take less or forgive it altogether. Scholars say he should not demand more than he gave."],
+      ["Can a couple remarry after khula?", "Yes, if both wish to reconcile later, they can do so only with a new nikah contract, a new mahr and her walī's involvement."],
+    ],
+    related: [
+      ["/glossary/iddah/", "Iddah in Islam"],
+      ["/glossary/fitna/", "Fitna meaning"],
+      ["/glossary/rishta/", "Rishta meaning"],
+      ["/blog/mahr-islam/", "Mahr in Islam"],
+      ["/blog/muslim-marriage-contract/", "Muslim marriage contract"],
+    ],
+  },
+];
+
+const EXISTING_GLOSSARY_LINKS = [
+  ["Nikah", "نكاح", "/blog/what-is-nikah/", "The Islamic marriage contract between a man and a woman with consent, walī, witnesses and mahr."],
+  ["Mahr", "مهر", "/blog/mahr-islam/", "The mandatory marriage gift the husband gives directly to the bride as part of the nikah."],
+  ["Walī", "ولي", "/blog/what-is-a-wali/", "The bride's male guardian (usually her father) who protects her interests and contracts her nikah."],
+  ["Walima", "وليمة", "/blog/walima/", "The wedding banquet hosted after the nikah to announce the marriage and share food."],
+  ["Mahram", "محرم", "/blog/mahram/", "Close family members whom a Muslim can never marry and with whom hijab and chaperoning rules differ."],
+  ["Istikhāra", "استخارة", "/blog/istikhara/", "The sunnah prayer asking Allah to guide you to what is best before a major decision like marriage."],
+  ["Nikah Nama", "نکاح نامہ", "/blog/nikah-nama/", "The written Islamic marriage certificate recording the couple, mahr, witnesses and conditions."],
+  ["Halal", "حلال", "/blog/halal-meaning/", "What is permissible in Islam, including how a man and woman get to know each other for marriage."],
+  ["Haram", "حرام", "/blog/meaning-of-haram/", "What Allah has forbidden, including private seclusion and relationships outside marriage."],
+  ["Salaam", "سلام", "/blog/salaam/", "The Islamic greeting of peace ('As-salamu alaykum') and how to reply to it."],
+];
+
+function buildGlossaryHub(helpers) {
+  const { SITE, articleSchema, breadcrumbSchema, pageHero, ctaBand } = helpers;
+  const path = "/glossary/";
+  const title = "Islamic Marriage Glossary: Nikah, Mahr, Wali & More";
+  const description = "Plain-English guide to every key Islamic marriage word: nikah, mahr, wali, walima, mahram, fitna, rishta, iddah, khula and istikhara. Verified sources.";
+
+  const allCards = [
+    ...GLOSSARY_TERMS.map((t) => ({ term: t.term, arabic: t.arabic, href: t.path, desc: t.short })),
+    ...EXISTING_GLOSSARY_LINKS.map(([term, arabic, href, desc]) => ({ term, arabic, href, desc })),
+  ].sort((a, b) => a.term.localeCompare(b.term));
+
+  const definedTermSet = {
+    "@type": "DefinedTermSet",
+    "@id": SITE + "/glossary/#set",
+    name: "Islamic Marriage Glossary",
+    description,
+    url: SITE + path,
+    hasDefinedTerm: allCards.map((c) => ({
+      "@type": "DefinedTerm",
+      name: c.term,
+      description: c.desc,
+      url: SITE + c.href,
+    })),
+  };
+
+  const body = `${pageHero({
+    eyebrow: "Glossary",
+    h1: "Islamic marriage terms, explained simply",
+    lead: "Every key word you hear during a Muslim marriage search, from nikah and mahr to fitna, rishta, iddah and khula. Plain English, no jargon.",
+    spot: "",
+  })}
+
+<section class="wrap -mt-4">
+  <div class="mx-auto max-w-5xl grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    ${allCards
+      .map(
+        (c) => `<a href="${c.href}" class="card p-6 block hover:border-ultra transition-colors group">
+      <div class="flex items-baseline justify-between gap-2">
+        <h2 class="font-display text-2xl font-bold text-ink group-hover:text-ultra transition-colors">${c.term}</h2>
+        <span class="font-serif text-lg text-ink/45" lang="ar" dir="rtl">${c.arabic}</span>
+      </div>
+      <p class="mt-2.5 text-sm leading-relaxed text-ink/65">${c.desc}</p>
+      <p class="mt-4 text-xs font-semibold text-ultra">Read guide →</p>
+    </a>`,
+      )
+      .join("\n    ")}
+  </div>
+
+  <div class="prose-page mx-auto max-w-3xl mt-16">
+    <h2>Tools to use alongside these guides</h2>
+    <ul>
+      <li><a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a> (with a filterable question picker).</li>
+      <li><a href="/blog/muslim-marriage-cv/">Free Muslim marriage CV / biodata maker</a> (runs in your browser, nothing uploaded).</li>
+      <li><a href="/blog/nikah-invitation-wording/">Free nikah invitation wording maker</a> (adds the Hijri date automatically).</li>
+      <li><a href="/hijri-date-today/">Live Hijri date today and Islamic calendar 2027</a> and <a href="/ramadan-2027/">Ramadan 2027 timetables by city</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="mt-16"></div>
+${ctaBand("glossary_footer", "Put these principles into practice", "Muslim Matching has no photos and no chat. Five stages of written questions, then her walī steps in. Free.")}`;
+
+  return {
+    path,
+    title,
+    description,
+    priority: "0.8",
+    schema: [articleSchema(title, path, UPDATED), definedTermSet, breadcrumbSchema("Glossary", path)],
+    body,
+  };
+}
+
+function buildGlossaryTermPage(t, helpers) {
+  const { SITE, articleSchema, faqSchema, pageHero, faqBlock, ctaBand } = helpers;
+  const definedTerm = {
+    "@type": "DefinedTerm",
+    name: t.term,
+    description: t.short,
+    inDefinedTermSet: SITE + "/glossary/#set",
+    url: SITE + t.path,
+  };
+  const crumb = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Muslim Matching", item: SITE + "/" },
+      { "@type": "ListItem", position: 2, name: "Glossary", item: SITE + "/glossary/" },
+      { "@type": "ListItem", position: 3, name: t.term, item: SITE + t.path },
+    ],
+  };
+
+  const body = `${pageHero({
+    eyebrow: `Glossary · ${t.category}`,
+    h1: `${t.h1} <span class="font-serif font-normal text-ink/45" lang="ar" dir="rtl">(${t.arabic})</span>`,
+    lead: t.lead,
+    spot: "",
+  })}
+
+<section class="wrap -mt-4">
+  <div class="prose-page mx-auto max-w-3xl">
+    <p class="!mt-0 !text-sm text-ink/50">Part of the <a href="/glossary/">Islamic marriage glossary</a>. Updated ${UPDATED_HUMAN}.</p>
+    ${t.body}
+    <h2>Related terms and guides</h2>
+    <ul>
+      ${t.related.map(([h, label]) => `<li><a href="${h}">${label}</a></li>`).join("\n      ")}
+      <li><a href="/glossary/">See all 14 terms in the Islamic marriage glossary</a></li>
+    </ul>
+  </div>
+</section>
+
+<div class="mt-16"></div>
+${faqBlock(t.faq, { heading: `Questions about ${t.term.toLowerCase()}` })}
+${ctaBand(`glossary_${t.slug}_footer`, "Looking for a spouse the halal way?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then involve her walī. Free.")}`;
+
+  return {
+    path: t.path,
+    title: t.title,
+    description: t.desc,
+    priority: "0.7",
+    schema: [articleSchema(t.h1, t.path, UPDATED), definedTerm, faqSchema(t.faq), crumb],
+    body,
+  };
+}
+
+export function growthPages(helpers) {
+  return [
+    buildHijriPage(helpers),
+    buildRamadanCitiesHub(helpers),
+    buildGlossaryHub(helpers),
+    ...GLOSSARY_TERMS.map((t) => buildGlossaryTermPage(t, helpers)),
+    ...ALL_CITIES.map((c) => buildCityPage(c, helpers)),
+  ];
+}

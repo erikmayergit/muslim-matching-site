@@ -37,7 +37,7 @@ const qrSvg = (
 const pages = buildPages({ blogCards: readBlogCards(), qrSvg });
 
 // Cache-busting tag for the stylesheet: hash of the page sources.
-const cssv = createHash("sha1").update(readFileSync(join(ROOT, "src/pages.mjs")) + readFileSync(join(ROOT, "src/layout.mjs")) + readFileSync(join(ROOT, "src/site.css")) + readFileSync(join(ROOT, "src/reskin-blog.mjs")) + readFileSync(join(ROOT, "src/link-map.mjs"))).digest("hex").slice(0, 8);
+const cssv = createHash("sha1").update(readFileSync(join(ROOT, "src/pages.mjs")) + readFileSync(join(ROOT, "src/rivals.mjs")) + readFileSync(join(ROOT, "src/growth-pages.mjs")) + readFileSync(join(ROOT, "src/layout.mjs")) + readFileSync(join(ROOT, "src/site.css")) + readFileSync(join(ROOT, "src/reskin-blog.mjs")) + readFileSync(join(ROOT, "src/link-map.mjs"))).digest("hex").slice(0, 8);
 
 // lastmod: keep the date from the last sitemap when a page did not change, so Google
 // sees a real "changed on" date instead of today's date on every build.
@@ -67,7 +67,7 @@ for (const [from, to] of Object.entries(REDIRECTS)) {
 const reskinned = reskinBlog(ROOT, cssv);
 
 // ── sitemap.xml: marketing pages + legal pages + every blog post folder ────
-const urls = pages.filter((p) => !p.noindex).map((p) => ({ loc: SITE + p.path, lastmod: changedOn[SITE + p.path], pri: p.path === "/" ? "1.0" : "0.8" }));
+const urls = pages.filter((p) => !p.noindex).map((p) => ({ loc: SITE + p.path, lastmod: changedOn[SITE + p.path], pri: p.priority || (p.path === "/" ? "1.0" : "0.8") }));
 for (const legal of ["privacy", "terms", "eula", "child-safety", "support"]) {
   if (existsSync(join(ROOT, legal + ".html"))) urls.push({ loc: `${SITE}/${legal}`, lastmod: null, pri: "0.3" });
 }
