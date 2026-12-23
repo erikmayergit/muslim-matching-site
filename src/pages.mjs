@@ -20,6 +20,7 @@
 
 import { rivalPages, RIVAL_LINKS } from "./rivals.mjs";
 import { growthPages } from "./growth-pages.mjs";
+import { wave2Pages } from "./wave2-pages.mjs";
 import {
   SITE, BRAND, WEB_APP, APP_STORE_ID, IOS_LIVE, esc, storeButtons, faqBlock, faqSchema, ctaBand, pageHero,
   breadcrumbSchema, arrowIcon, appStoreUrl, playUrl, webAppUrl, sparkles, heroGlow,
@@ -799,6 +800,7 @@ ${ctaBand("compare_footer", "Want to try the one without photos?", "It's free on
 
   pages.push(...rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }));
   pages.push(...growthPages({ SITE, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }));
+  pages.push(...wave2Pages({ SITE, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }));
 
   // KEYWORD PAGES
   const kw = (o) =>

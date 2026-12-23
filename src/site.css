@@ -70,13 +70,21 @@
   .cmp-wrap:focus-visible { outline: 2px solid #1E3FF5; outline-offset: 2px; }
   .cmp { @apply w-full text-left text-[15px] leading-[1.55] text-ink/70; border-collapse: separate; border-spacing: 0; }
   .cmp:has(th:nth-child(5)) { min-width: 980px; }
+  .cmp.cmp-data { min-width: 720px; }
   .cmp th, .cmp td { @apply px-4 py-4 align-top border-b border-line; }
   .cmp tbody tr:last-child > * { border-bottom: 0; }
-  @media (max-width: 640px) { .cmp:not(:has(th:nth-child(5))) :is(th, td) { @apply px-3 py-3 text-sm; min-width: 0; } }
+  @media (max-width: 640px) {
+    .cmp:not(:has(th:nth-child(5))) :is(th, td) { @apply px-3 py-3 text-sm; min-width: 0; }
+    .cmp:has(th:nth-child(5)) :is(th, td) { padding: 10px; font-size: 13px; }
+  }
   .cmp thead th { @apply text-sm font-semibold text-ink; background: #FAF8F3; }
   .cmp tbody th { @apply font-semibold text-ink; }
-  .cmp:has(th:nth-child(5)) tbody th { position: sticky; left: 0; background: #fff; width: 150px; min-width: 124px; }
-  .cmp:has(th:nth-child(5)) thead th:first-child { position: sticky; left: 0; }
+  .cmp:has(th:nth-child(5)) tbody th { position: sticky; left: 0; z-index: 1; background: #fff; width: 150px; min-width: 124px; border-right: 1px solid #E6E2D8; }
+  .cmp:has(th:nth-child(5)) thead th:first-child { position: sticky; left: 0; z-index: 2; border-right: 1px solid #E6E2D8; }
+  @media (max-width: 640px) {
+    .cmp:has(th:nth-child(5)) tbody th,
+    .cmp:has(th:nth-child(5)) thead th:first-child { width: 112px; min-width: 104px; }
+  }
   /* Two-app tables on a phone: the label goes on its own line above the two cells. */
   @media (max-width: 640px) {
     .duo .cmp, .duo .cmp :is(thead, tbody) { display: block; }

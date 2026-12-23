@@ -113,6 +113,8 @@ export function footer() {
       ["App without photos or chat", "/muslim-marriage-app-no-photos/"],
       ["Compare marriage apps", "/compare-muslim-marriage-apps/"],
       ["Islamic marriage glossary", "/glossary/"],
+      ["Dua for marriage", "/dua-for-marriage/"],
+      ["World Muslim population", "/muslim-population-world/"],
       ["Hijri date today", "/hijri-date-today/"],
       ["Ramadan 2027 timetable", "/blog/ramadan-2027/"],
       ["What is a walī?", "/blog/what-is-a-wali/"],

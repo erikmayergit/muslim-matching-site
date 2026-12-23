@@ -13,6 +13,7 @@
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { WAVE2_GLOSSARY_TERMS } from "./wave2-pages.mjs";
 
 const DIR = dirname(fileURLToPath(import.meta.url));
 const TIMES = JSON.parse(readFileSync(join(DIR, "ramadan-2027-times.json"), "utf8"));
@@ -821,7 +822,7 @@ const GLOSSARY_TERMS = [
 <h2>How Muslims use the word when looking for marriage</h2>
 <p>When single Muslims talk about avoiding fitna, they usually mean protecting their heart, eyes and chastity while searching for a spouse. That is why Islam sets clear Islamic limits before the <a href="/blog/what-is-nikah/">nikah</a>:</p>
 <ul>
-  <li><strong>No private seclusion (khalwah):</strong> a man and a woman who are not <a href="/blog/mahram/">mahram</a> to each other do not meet alone. In Jami' at-Tirmidhi 2165 (graded sahih), the Prophet ﷺ warned that whenever a man is alone with a woman, the third is Shaytan.</li>
+  <li><strong>No private seclusion (<a href="/glossary/khalwah/">khalwah</a>):</strong> a man and a woman who are not <a href="/blog/mahram/">mahram</a> to each other do not meet alone. In Jami' at-Tirmidhi 2165 (graded sahih), the Prophet ﷺ warned that whenever a man is alone with a woman, the third is Shaytan.</li>
   <li><strong>Avoiding endless private chat:</strong> weeks of late-night messages create emotional attachment before you even know if the marriage can happen. Read <a href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a></li>
   <li><strong>Involving the walī early:</strong> bringing her <a href="/blog/what-is-a-wali/">walī</a> into the process keeps intentions clear and protects both people.</li>
 </ul>
@@ -857,13 +858,13 @@ const GLOSSARY_TERMS = [
     h1: "What does rishta mean?",
     lead: "Rishta (رشتہ) is an Urdu word meaning a relationship, bond or marriage proposal. Among South Asian Muslims and in the UK, US and Canada, 'looking for a rishta' means looking for a serious marriage match with family involvement.",
     body: `<h2>Where the word comes from</h2>
-<p>In Urdu (from Persian), <strong>rishta</strong> means a connection or tie between two people or two families. When someone says "a rishta came for our daughter" or "we are looking for a rishta", they mean a formal marriage proposal rather than casual dating.</p>
+<p>In Urdu (from Persian), <strong>rishta</strong> means a connection or tie between two people or two families. When someone says "a rishta came for our daughter" or "we are looking for a rishta", they mean a formal marriage proposal (<a href="/glossary/khitbah/">khitbah</a>) rather than casual dating.</p>
 <h2>How a typical rishta process works</h2>
 <ol>
   <li><strong>Sharing a profile or marriage CV:</strong> families or individuals share key details about deen, age, education, work, family background and what they are looking for. You can make a clean one in minutes with our <a href="/blog/muslim-marriage-cv/">free Muslim marriage CV maker</a>.</li>
   <li><strong>Checking compatibility:</strong> both sides ask practical questions about prayer, lifestyle, living with in-laws, work and children.</li>
   <li><strong>Family meeting:</strong> the brother and sister meet with her <a href="/blog/what-is-a-wali/">walī</a> and family present. See <a href="/blog/first-meeting-for-marriage/">how to handle the first meeting for marriage</a>.</li>
-  <li><strong>Istikhāra and decision:</strong> both sides pray <a href="/blog/istikhara/">istikhāra</a>, agree on the <a href="/blog/mahr-islam/">mahr</a> and move to the <a href="/blog/nikah-ceremony/">nikah ceremony</a>.</li>
+  <li><strong>Istikhāra and decision:</strong> both sides pray <a href="/blog/istikhara/">istikhāra</a>, agree on the <a href="/blog/mahr-islam/">mahr</a> (<a href="/glossary/sadaq/">sadaq</a>) and move to the <a href="/blog/nikah-ceremony/">nikah ceremony</a> (<a href="/glossary/qabul/">ijab and qabul</a>).</li>
 </ol>
 <h2>Where traditional rishtas go right and where they struggle</h2>
 <ul>
@@ -915,7 +916,7 @@ const GLOSSARY_TERMS = [
 <h2>Why does Islam prescribe iddah?</h2>
 <ul>
   <li><strong>Clarity of lineage:</strong> it confirms whether the woman is expecting a child from the previous marriage.</li>
-  <li><strong>Room for reconciliation:</strong> after a revocable divorce (first or second talaq), the couple still has time to reconcile before the marriage ends completely.</li>
+  <li><strong>Room for reconciliation:</strong> after a revocable divorce (first or second <a href="/glossary/talaq/">talaq</a>), the couple still has time to reconcile before the marriage ends completely. Judicial annulment (<a href="/glossary/faskh/">faskh</a>) and wife-initiated <a href="/glossary/khula/">khula</a> also carry waiting periods.</li>
   <li><strong>Respect and transition:</strong> for a widow, it honours the marriage and gives time to grieve before moving forward.</li>
 </ul>
 <h2>Can a woman get marriage proposals during iddah?</h2>
@@ -951,9 +952,9 @@ const GLOSSARY_TERMS = [
   <table class="cmp">
     <thead><tr><th>Term</th><th>Who initiates it</th><th>What happens to the mahr</th></tr></thead>
     <tbody>
-      <tr><th>Talaq</th><td>The husband pronounces divorce</td><td>The wife keeps her full <a href="/blog/mahr-islam/">mahr</a></td></tr>
+      <tr><th><a href="/glossary/talaq/">Talaq</a></th><td>The husband pronounces divorce</td><td>The wife keeps her full <a href="/blog/mahr-islam/">mahr</a> (<a href="/glossary/sadaq/">sadaq</a>)</td></tr>
       <tr><th>Khula</th><td>The wife requests separation</td><td>The wife returns the mahr (or an agreed compensation)</td></tr>
-      <tr><th>Faskh</th><td>An Islamic judge or council annuls the marriage for harm or valid cause</td><td>Determined by the judge; the wife generally keeps her mahr if the husband is at fault</td></tr>
+      <tr><th><a href="/glossary/faskh/">Faskh</a></th><td>An Islamic judge or council annuls the marriage for harm or valid cause</td><td>Determined by the judge; the wife generally keeps her mahr if the husband is at fault</td></tr>
     </tbody>
   </table>
 </div>
@@ -995,10 +996,11 @@ function buildGlossaryHub(helpers) {
   const { SITE, articleSchema, breadcrumbSchema, pageHero, ctaBand } = helpers;
   const path = "/glossary/";
   const title = "Islamic Marriage Glossary: Nikah, Mahr, Wali & More";
-  const description = "Plain-English guide to every key Islamic marriage word: nikah, mahr, wali, walima, mahram, fitna, rishta, iddah, khula and istikhara. Verified sources.";
+  const description = "Plain-English guide to 24 key Islamic marriage terms: nikah, mahr, wali, talaq, khula, faskh, qiwamah, nafaqah, khalwah, fitna, rishta and iddah.";
 
   const allCards = [
     ...GLOSSARY_TERMS.map((t) => ({ term: t.term, arabic: t.arabic, href: t.path, desc: t.short })),
+    ...WAVE2_GLOSSARY_TERMS.map((t) => ({ term: t.term, arabic: t.arabic, href: t.path, desc: t.short })),
     ...EXISTING_GLOSSARY_LINKS.map(([term, arabic, href, desc]) => ({ term, arabic, href, desc })),
   ].sort((a, b) => a.term.localeCompare(b.term));
 
@@ -1019,7 +1021,7 @@ function buildGlossaryHub(helpers) {
   const body = `${pageHero({
     eyebrow: "Glossary",
     h1: "Islamic marriage terms, explained simply",
-    lead: "Every key word you hear during a Muslim marriage search, from nikah and mahr to fitna, rishta, iddah and khula. Plain English, no jargon.",
+    lead: "24 key words you hear during a Muslim marriage search, from nikah, mahr and wali to talaq, khula, qiwamah, khalwah, fitna and rishta. Plain English, no jargon.",
     spot: "",
   })}
 
@@ -1029,8 +1031,8 @@ function buildGlossaryHub(helpers) {
       .map(
         (c) => `<a href="${c.href}" class="card p-6 block hover:border-ultra transition-colors group">
       <div class="flex items-baseline justify-between gap-2">
-        <h2 class="font-display text-2xl font-bold text-ink group-hover:text-ultra transition-colors">${c.term}</h2>
-        <span class="font-serif text-lg text-ink/45" lang="ar" dir="rtl">${c.arabic}</span>
+        <h2 class="font-display text-2xl font-bold text-ink group-hover:text-ultra transition-colors">${c.term.replace(/&/g, "&amp;")}</h2>
+        <span class="font-serif text-lg text-ink/60" lang="ar" dir="rtl">${c.arabic}</span>
       </div>
       <p class="mt-2.5 text-sm leading-relaxed text-ink/65">${c.desc}</p>
       <p class="mt-4 text-xs font-semibold text-ultra">Read guide →</p>
@@ -1046,6 +1048,7 @@ function buildGlossaryHub(helpers) {
       <li><a href="/blog/muslim-marriage-cv/">Free Muslim marriage CV / biodata maker</a> (runs in your browser, nothing uploaded).</li>
       <li><a href="/blog/nikah-invitation-wording/">Free nikah invitation wording maker</a> (adds the Hijri date automatically).</li>
       <li><a href="/hijri-date-today/">Live Hijri date today and Islamic calendar 2027</a> and <a href="/ramadan-2027/">Ramadan 2027 timetables by city</a>.</li>
+      <li><a href="/dua-for-marriage/">Authentic duas for marriage in Islam</a> and our <a href="/muslim-population-world/">world Muslim population data hub</a>.</li>
     </ul>
   </div>
 </section>
@@ -1058,7 +1061,7 @@ ${ctaBand("glossary_footer", "Put these principles into practice", "Muslim Match
     title,
     description,
     priority: "0.8",
-    schema: [articleSchema(title, path, UPDATED), definedTermSet, breadcrumbSchema("Glossary", path)],
+    schema: [articleSchema(title, path, "2026-12-24"), definedTermSet, breadcrumbSchema("Glossary", path)],
     body,
   };
 }
@@ -1095,7 +1098,7 @@ function buildGlossaryTermPage(t, helpers) {
     <h2>Related terms and guides</h2>
     <ul>
       ${t.related.map(([h, label]) => `<li><a href="${h}">${label}</a></li>`).join("\n      ")}
-      <li><a href="/glossary/">See all 14 terms in the Islamic marriage glossary</a></li>
+      <li><a href="/glossary/">See all 24 terms in the Islamic marriage glossary</a></li>
     </ul>
   </div>
 </section>
