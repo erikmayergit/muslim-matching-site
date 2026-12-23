@@ -6,7 +6,7 @@
 // "X. Y." landings, no "not X, it's Y", no metaphors, no em dashes. Islamic words used casually.
 //
 // FACTS (must match the app, checked 2 Dec 2026): 18+. No photos (avatars). No open chat, no calls.
-// Up to 5 requests a day free (25 with Premium). Mutual request = match, full profiles unlock.
+// Up to 5 requests every 12 hours free (25 with Premium). Mutual request = match, full profiles unlock.
 // The question game (build 8, server live 29 Nov): 5 rounds = deal breakers, worldview, marriage views,
 // lifestyle, next steps. One picker per round picks 3 questions (our list, or their own, max 60 chars)
 // and answers first; the other answers the same 3; answers show when both are in; each person rates
@@ -21,6 +21,7 @@
 import { rivalPages, RIVAL_LINKS } from "./rivals.mjs";
 import { growthPages } from "./growth-pages.mjs";
 import { wave2Pages } from "./wave2-pages.mjs";
+import { moneyPages, MONEY_PAGE_LINKS } from "./money-pages.mjs";
 import {
   SITE, BRAND, WEB_APP, APP_STORE_ID, IOS_LIVE, esc, storeButtons, faqBlock, faqSchema, ctaBand, pageHero,
   breadcrumbSchema, arrowIcon, appStoreUrl, playUrl, webAppUrl, sparkles, heroGlow,
@@ -319,12 +320,12 @@ const free = `<section class="bg-alt py-24 sm:py-28">
       </div>
       <div>
         <p class="text-xs font-semibold text-ink/45">Always free</p>
-        ${checks(["Browse every profile", "5 requests a day", "All five stages", "The walī step", "A match when you both say yes"], "text-sm text-ink/75").replace("mt-6", "mt-3")}
+        ${checks(["Browse every profile", "5 requests every 12 hours", "All five stages", "The walī step", "A match when you both say yes"], "text-sm text-ink/75").replace("mt-6", "mt-3")}
       </div>
     </div>
     <div class="mx-auto mt-4 max-w-3xl card p-6" data-reveal="2">
       <p class="text-sm font-semibold">Premium, if you want to go faster</p>
-      <div class="mt-3 grid gap-2 sm:grid-cols-2">${["See who sent you a request, and accept it", "25 requests a day", "More filters", "A Premium badge on your profile", "A second try after a match closes"].map((t) => `<div class="flex items-start gap-2.5 text-sm text-ink/65">${checkLi}<span>${t}</span></div>`).join("")}</div>
+      <div class="mt-3 grid gap-2 sm:grid-cols-2">${["See who sent you a request, and accept it", "25 requests every 12 hours", "More filters", "A Premium badge on your profile", "A second try after a match closes"].map((t) => `<div class="flex items-start gap-2.5 text-sm text-ink/65">${checkLi}<span>${t}</span></div>`).join("")}</div>
     </div>
   </div>
 </section>`;
@@ -354,7 +355,7 @@ const PRICE_LINE = "In the US, Premium costs $14.99 for a week, $24.99 for a mon
 
 // ── FAQ ────────────────────────────────────────────────────────────────────
 const FAQ_HOME = [
-  ["Is it free?", "Yes. Browsing, 5 requests a day, all five stages and the walī step are free. Premium is for people who want to go faster. You don't need it to get married."],
+  ["Is it free?", "Yes. Browsing, 5 requests every 12 hours, all five stages and the walī step are free. Premium is for people who want to go faster. You don't need it to get married."],
   ["Why no photos?", "Because a photo makes you judge the wrong thing first. You're choosing who you share your dunya and akhirah with, so read about their deen and their family first. You'll see each other when you meet, with the walī there."],
   ["Why no chat?", "Daily chat makes people attached before they know if the marriage would work. Instead, you answer real questions in writing, and every answer is checked before it's sent."],
   ["How do the stages work?", "There are five stages: deal breakers, worldview, marriage views, lifestyle and next steps. You pick 3 questions at a time, from our list or your own, and the other person answers them in writing. They do the same for you. You mark each answer good, neutral or bad, and only you see your marks. When you're both done with a stage, you move on to the next one."],
@@ -521,7 +522,7 @@ ${ctaBand("safety_footer", "Get the app", "It's free on iPhone, Android and in y
   const FAQ_ALL = [
     ...FAQ_HOME,
     ...FAQ_HOW.slice(1),
-    ["What does Premium add?", "See who sent you a request and accept it, 25 requests a day instead of 5, a Premium badge, and a second try after a vetting closes. It's a subscription that renews unless you cancel at least 24 hours before the period ends."],
+    ["What does Premium add?", "See who sent you a request and accept it, 25 requests every 12 hours instead of 5, a Premium badge, and a second try after a vetting closes. It's a subscription that renews unless you cancel at least 24 hours before the period ends."],
     ["How much does Premium cost?", `${PRICE_LINE} Sisters who can't afford it can get Premium for free in the app.`],
     ["Who makes Muslim Matching?", `Boring Businesses, LLC, a company registered in Delaware, USA. You'll see the same name on our Google Play page. More on <a class="text-ultra underline" href="/is-muslim-matching-legit/">who we are and what we can't promise</a>.`],
     ["How do I delete my account?", `In the app's settings. Stuck? Write to <a class="text-ultra underline" href="mailto:support@muslim-matching.com">support@muslim-matching.com</a>.`],
@@ -561,7 +562,11 @@ ${ctaBand("faq_footer", "Get the app and start your first round", "It's free on 
   var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
   var android=/Android/.test(ua);
   var spot=q.get("utm_source")==="qr"?"qr":"download_redirect";
-  if(window.gtag&&(ios||android)) gtag("event","cta_click",{cta:ios?"${IOS_LIVE ? "appstore" : "webapp_ios"}":"play",spot:spot,visitor_os:ios?"ios":"android"});
+  if(window.gtag&&(ios||android)){
+    var aiSrc="",land=location.pathname;
+    try{aiSrc=sessionStorage.getItem("mm_ai_src")||"";land=sessionStorage.getItem("mm_land")||land;}catch(e){}
+    gtag("event","cta_click",{cta:ios?"${IOS_LIVE ? "appstore" : "webapp_ios"}":"play",spot:spot,visitor_os:ios?"ios":"android",landing_page:land,click_page:location.pathname,ai_source:aiSrc||"none"});
+  }
   if(ios) location.replace(${JSON.stringify(appStoreUrl("download_redirect"))}.replace("download_redirect",spot));
   else if(android) location.replace(${JSON.stringify(playUrl("download_redirect"))}.replace("download_redirect",spot));
 })();
@@ -577,8 +582,9 @@ ${ctaBand("faq_footer", "Get the app and start your first round", "It's free on 
   const table = (head, rows, caption) => `<div class="cmp-wrap" tabindex="0" role="region" aria-label="${esc(caption)}"><table class="cmp"><caption class="sr-only">${caption}</caption><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows
     .map((r) => `<tr${r.us ? ' class="us"' : ""}><th scope="row">${r.name}</th>${r.cells.map((c) => `<td>${c}</td>`).join("")}</tr>`)
     .join("")}</tbody></table></div>`;
-  const articleSchema = (headline, path, date = "2026-12-15") => ({
-    "@type": "Article", headline, mainEntityOfPage: SITE + path, datePublished: date, dateModified: date,
+  const articleSchema = (headline, path, date = "2026-12-15", description = "", dateMod = null) => ({
+    "@type": "Article", headline, ...(description ? { description } : {}), image: SITE + "/assets/og.jpg",
+    mainEntityOfPage: SITE + path, datePublished: date, dateModified: dateMod || date,
     author: { "@id": ORG_ID }, publisher: { "@id": ORG_ID },
   });
   const byline = `<p class="!mt-0 !text-sm">By the Muslim Matching team. Checked on ${CHECKED}.</p>`;
@@ -588,7 +594,7 @@ ${ctaBand("faq_footer", "Get the app and start your first round", "It's free on 
     ["Is there a Muslim marriage app without chat?", "Yes. Muslim Matching has no chat and no calls. Two people who match answer five stages of questions in writing, and every answer is checked before it's sent."],
     ["How do you know if you find each other attractive?", "The app leaves that to the meeting. Once you're both sure about the big things, the brother calls her walī, and the families arrange for you to see each other in a halal way."],
     ["Can I hide my photo on other apps instead?", `Some apps let you blur it, and some blur it for you. Our <a class="text-ultra underline" href="/compare-muslim-marriage-apps/">comparison of Muslim marriage apps</a> shows which ones.`],
-    ["Is it free?", "Browsing, 5 requests a day, all five stages and the walī step are free. Premium is optional."],
+    ["Is it free?", "Browsing, 5 requests every 12 hours, all five stages and the walī step are free. Premium is optional."],
   ];
   pages.push({
     path: "/muslim-marriage-app-no-photos/",
@@ -635,7 +641,7 @@ ${ctaBand("kw_nophoto_footer", "Start with who they are", "It's free on iPhone, 
   const FAQ_LEGIT = [
     ["Is Muslim Matching a scam?", "No. It's a working app from a registered US company, Boring Businesses, LLC. You can use it without paying, and Google Play or Apple handles payments in the phone apps. You can cancel Premium yourself at any time."],
     ["Who owns Muslim Matching?", "Boring Businesses, LLC, a company registered in Delaware, USA."],
-    ["Is Muslim Matching free?", `Yes. You can browse, send 5 requests a day, do all five stages and reach the walī for free. ${PRICE_LINE}`],
+    ["Is Muslim Matching free?", `Yes. You can browse, send 5 requests every 12 hours, do all five stages and reach the walī for free. ${PRICE_LINE}`],
     ["Is Muslim Matching in the App Store?", IOS_LIVE ? "Yes. It's in the App Store and on Google Play, and it also works in your browser." : `Not yet. On iPhone, open <a class="text-ultra underline" href="${WEB_APP}">app.muslim-matching.com</a> in your browser. On Android, it's on Google Play.`],
     ["Does Muslim Matching check who people are?", "No. We don't check IDs and we don't run background checks. Involve your family and your walī, and ask about the person outside the app before anyone agrees to a nikah."],
     ["Does Muslim Matching have photos or chat?", "No. Everyone has an avatar instead of a photo. There's no chat and no calls. Two people who match answer each other's questions in writing."],
@@ -663,7 +669,7 @@ ${table(["", "Muslim Matching"], [
 <p>Several marriage apps and websites have a name close to ours, and people mix them up. We have nothing to do with them, so their prices and reviews aren't ours.</p>
 <p>Ours is called <strong>Muslim Matching: Nikah App</strong>. On Google Play the developer is <strong>Boring Businesses</strong>. Our only website is <strong>muslim-matching.com</strong>, with a hyphen.</p>
 <h2>What it costs</h2>
-<p>You can browse, send 5 requests a day, do all five stages of questions and reach her walī without paying. Premium shows you who sent you a request and lets you accept it, and gives you 25 requests a day.</p>
+<p>You can browse, send 5 requests every 12 hours, do all five stages of questions and reach her walī without paying. Premium shows you who sent you a request and lets you accept it, and gives you 25 requests every 12 hours.</p>
 ${table(["Premium plan", "US price"], PLANS.map(([n, p]) => ({ name: n, cells: [p] })), "Premium prices in the US")}
 <p>Other countries have their own prices, and you see yours before you pay. Premium renews until you cancel. Do that at least 24 hours before the period ends. Sisters who can't afford Premium can get it for free in the app.</p>
 <h2>What we do to keep it safe</h2>
@@ -697,7 +703,7 @@ ${ctaBand("legit_footer", "Have a look for yourself", "It's free on iPhone, Andr
       `None. Everyone has an avatar.`,
       `No chat, no calls. Five stages of written questions.`,
       `The brother gets his number when both are sure.`,
-      `Free to browse, send 5 requests a day and do all five stages. Premium adds more, like seeing who sent you a request. ${src("https://play.google.com/store/apps/details?id=com.muslimmatching.app", "Google Play")}`] },
+      `Free to browse, send 5 requests every 12 hours and do all five stages. Premium adds more, like seeing who sent you a request. ${src("https://play.google.com/store/apps/details?id=com.muslimmatching.app", "Google Play")}`] },
     { name: "Muzz", cells: [
       `Yes. Women can blur theirs, men can't. ${src(MZ + "/safety-and-privacy/why-cant-i-blur-my-photos-on-my-muzz-profile/", "Muzz help")}`,
       `Yes, after a match. Video calls too. ${src("https://muzz.com/us/en/", "Muzz")}`,
@@ -746,18 +752,19 @@ ${ctaBand("legit_footer", "Have a look for yourself", "It's free on iPhone, Andr
     ["Which Muslim marriage app is the biggest?", "Muzz. It says it has over 20 million members. If you want the most profiles to look through, start there."],
     ["What is a good alternative to Muzz?", "For no photos and no chat, try Muslim Matching, which is ours. To go straight to the walī, look at IslamicKnot. To keep a chat with blurred photos, look at Pure Matrimony. Muzz has the most members, so you can also use it next to a smaller app."],
     ["Is Muzz halal?", "It depends on how you use it. Muzz has photos, and after a match it has private chat and video calls. Women can blur their photos, and you can add a walī or chaperone who gets a weekly transcript by email, but that is optional. If you use it, add him on the first day, blur your photo, write only about marriage and bring the families in early. Ask a scholar you trust if you're unsure."],
-    ["Which Muslim marriage apps are free?", "Muslim Matching is free to browse, send 5 requests a day and do all five stages. Muzz is free to match and chat. Salams has its main features for free. IslamicKnot is free for women, and men pay per family contact. SingleMuslim and Pure Matrimony are free to download, and Healthy Nikah is free to browse. Most of them sell a paid plan too, so check the price before you pay."],
+    ["Which Muslim marriage apps are free?", "Muslim Matching is free to browse, send 5 requests every 12 hours and do all five stages. Muzz is free to match and chat. Salams has its main features for free. IslamicKnot is free for women, and men pay per family contact. SingleMuslim and Pure Matrimony are free to download, and Healthy Nikah is free to browse. Most of them sell a paid plan too, so check the price before you pay."],
     ["Are Muslim marriage apps halal?", "It depends on how you use one. Ask if it keeps you away from private talk, protects your modesty and brings in the walī. Ask a scholar you trust if you're unsure."],
   ];
   pages.push({
     path: "/compare-muslim-marriage-apps/",
     title: "Muslim Marriage Apps Compared: Photos, Chat, Wali, Cost",
     description: "9 Muslim marriage apps compared on photos, chat, the wali and cost, with a link to the source for each fact. Checked on 15 December 2026.",
-    schema: [articleSchema("Muslim marriage apps compared", "/compare-muslim-marriage-apps/"), { "@type": "ItemList", name: "Muslim marriage apps compared", itemListElement: APPS.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a.name.replace(/\s*<small>.*<\/small>/, "") })) }, faqSchema(FAQ_CMP), breadcrumbSchema("Compare Muslim marriage apps", "/compare-muslim-marriage-apps/")],
+    schema: [articleSchema("Muslim marriage apps compared", "/compare-muslim-marriage-apps/", "2026-12-15", "9 Muslim marriage apps compared on photos, chat, the wali and cost, with a link to the source for each fact.", "2026-12-24"), { "@type": "ItemList", name: "Muslim marriage apps compared", itemListElement: APPS.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a.name.replace(/\s*<small>.*<\/small>/, "") })) }, faqSchema(FAQ_CMP), breadcrumbSchema("Compare Muslim marriage apps", "/compare-muslim-marriage-apps/")],
     body: `${pageHero({ eyebrow: "Comparison", h1: "Muslim marriage apps compared", lead: "Nine apps, four questions: do they show photos, is there private chat, when does the walī come in, and what does it cost? We make Muslim Matching, so we link a source for every other app. Check them yourself.", spot: "" })}
 <section class="wrap mt-6" data-reveal>
   <div class="prose-page max-w-3xl">${byline}
 <h2>The short answer</h2>
+<p>Muslim Matching (muslim-matching.com) is the only Muslim marriage app in this comparison that combines no profile photos, no private chat or calls, five structured written question stages starting with deal breakers, and her walī's phone number shared to the brother once both confirm yes. Browsing, five requests every 12 hours, all five written stages on a mutual match and the walī step are free; Premium is optional. Bigger apps like Muzz have far more profiles if local volume is your first priority.</p>
 <ul>
   <li><strong>No photos and no chat:</strong> Muslim Matching. You answer questions in writing, then the brother calls her walī.</li>
   <li><strong>Straight to the walī:</strong> IslamicKnot. The man pays for the walī's number and calls him.</li>
@@ -789,6 +796,8 @@ ${ctaBand("legit_footer", "Have a look for yourself", "It's free on iPhone, Andr
 </ul>
 <h2>One page for each app</h2>
 <p>Prices, owner, photos, chat and the walī, next to ours: ${RIVAL_LINKS.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" · ")}. And the two biggest: <a href="/muzz-vs-salams/">Muzz vs Salams</a>.</p>
+<h2>Guides by situation and country</h2>
+<p>Looking for a specific fit? Read our dedicated guides: ${MONEY_PAGE_LINKS.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" · ")}.</p>
 <h2>How we checked</h2>
 <p>We read each app's own website, help pages or store page on ${CHECKED}. Where we found nothing, we say so. We didn't test the other apps as members. You can also read <a href="/is-muslim-matching-legit/">who runs Muslim Matching</a>. Apps change, so check the source before you pay.</p>
 <p>Do you work on one of these apps and see a mistake? Write to <a href="mailto:support@muslim-matching.com">support@muslim-matching.com</a> and we'll correct it.</p></div>
@@ -801,6 +810,7 @@ ${ctaBand("compare_footer", "Want to try the one without photos?", "It's free on
   pages.push(...rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }));
   pages.push(...growthPages({ SITE, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }));
   pages.push(...wave2Pages({ SITE, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }));
+  pages.push(...moneyPages({ SITE, IOS_LIVE, APP_SCHEMA, ORG_SCHEMA, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand, IMG }));
 
   // KEYWORD PAGES
   const kw = (o) =>
@@ -842,12 +852,12 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
   <li><strong>The walī at the end.</strong> When you're both sure, the brother gets her walī's number.</li>
 </ul>
 <h2>Who it's for</h2>
-<p>It's for Muslims aged 18 or older who want to get married, born Muslim or revert. It works in 8 languages, on iPhone, Android and the web. If you only want to browse and chat to see where it goes, this app isn't the right fit.</p>
+<p>It's for Muslims aged 18 or older who want to get married, born Muslim or revert. It works in 8 languages, on iPhone, Android and the web. If you only want to browse and chat to see where it goes, this app isn't the right fit. See dedicated guides for <a href="/muslim-marriage-app-for-reverts/">reverts</a>, <a href="/divorced-muslim-marriage-app/">divorced and widowed Muslims</a>, <a href="/muslim-marriage-over-30/">singles over 30</a>, <a href="/muslim-marriage-app-uk/">UK Muslims</a>, <a href="/muslim-marriage-app-usa/">US Muslims</a> and <a href="/muslim-marriage-app-with-wali/">how the walī step works</a>.</p>
 <p>Read first: <a href="/blog/how-to-get-married-in-islam/">how to get married in Islam</a> and <a href="/blog/nikah-rules-in-islam/">what a nikah needs</a>.</p>`,
     faqHeading: "About Muslim marriage apps",
     faq: [
       ["Are Muslim marriage apps halal?", "It depends on how the app works, and not on what it calls itself. Photos, private chat and no walī are the problem. An app with no photos, no chat and the walī built in is a different thing."],
-      ["Is Muslim Matching free?", "Yes. Browsing, 5 requests a day, all five stages and the walī step are free. Premium is optional."],
+      ["Is Muslim Matching free?", "Yes. Browsing, 5 requests every 12 hours, all five stages and the walī step are free. Premium is optional."],
       ["Is there a web version?", `Yes. <a class="text-ultra underline" href="${WEB_APP}">app.muslim-matching.com</a>, same app, in your browser.`],
     ],
   });
@@ -873,7 +883,7 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
   <li><strong>Next steps:</strong> how the walī gets involved, nikah conditions, the wedding, the timing.</li>
 </ul>
 <p>We put the deal breakers first. If you disagree on polygyny, it's better to know that before anything else.</p>
-<p>More on the nikah itself: <a href="/blog/what-is-nikah/">what a nikah is</a>, <a href="/blog/nikah-ceremony/">the ceremony step by step</a> and <a href="/blog/mahr-islam/">mahr in Islam</a>.</p>`,
+<p>More on the nikah itself: <a href="/blog/what-is-nikah/">what a nikah is</a>, <a href="/blog/nikah-ceremony/">the ceremony step by step</a>, <a href="/blog/mahr-islam/">mahr in Islam</a>, and <a href="/muslim-marriage-app-with-wali/">how a Muslim marriage app with a walī works</a>.</p>`,
     faqHeading: "About the nikah app",
     faq: [
       ["Does the app do the nikah?", "No. The app helps two people get to a clear yes or no, and then brings in the walī. The nikah happens with the walī, the witnesses and the families, as it always has."],
@@ -903,7 +913,7 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
   <li>Ask the questions that decide a marriage, in writing, in turns. Nobody sees an answer until both are in.</li>
   <li>When you're both sure, bring in her walī. Then it's the family.</li>
 </ul>
-<p>Read more: <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>, <a href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a>, <a href="/glossary/fitna/">what fitna means in Islam</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>`,
+<p>Read more: <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>, <a href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a>, <a href="/glossary/fitna/">what fitna means in Islam</a>, <a href="/muslim-marriage-app-for-reverts/">Muslim marriage app for reverts</a>, <a href="/muslim-marriage-over-30/">Muslim marriage over 30</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>`,
     faqHeading: "About halal dating",
     faq: [
       ["Is dating allowed in Islam?", `Dating the way most apps mean it, private meetings and closeness before marriage, isn't. Getting to know a possible spouse for marriage, modestly and with the family involved, is. Read <a class="text-ultra underline" href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a>`],
@@ -930,12 +940,12 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
 <p>Living with the in-laws, polygyny, hijra, how many children and when, money, schooling and the mahr. You go through them in five stages, in writing. So when the families meet, the answers are already there.</p>
 <h2>In the language you're at home in</h2>
 <p>English, Arabic, Urdu, Turkish, Indonesian, French, Spanish and German.</p>
-<p>Read more: <a href="/glossary/rishta/">what rishta means</a>, <a href="/blog/nikah-nama/">the nikah nama</a>, <a href="/blog/matchmaking-muslim/">Muslim matchmaking</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>`,
+<p>Read more: <a href="/glossary/rishta/">what rishta means</a>, <a href="/blog/nikah-nama/">the nikah nama</a>, <a href="/blog/matchmaking-muslim/">Muslim matchmaking</a>, <a href="/divorced-muslim-marriage-app/">divorced &amp; widowed Muslim marriage</a>, <a href="/muslim-marriage-app-uk/">Muslim marriage app UK</a>, <a href="/muslim-marriage-app-usa/">Muslim marriage app USA</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>`,
     faqHeading: "About Muslim matrimony",
     faq: [
       ["Can parents make the profile for their son or daughter?", "The profile belongs to the person getting married, who must be 18 or older. The family comes in at the walī step."],
       ["Do I need to show my photo?", "No. Nobody shows a photo. Everyone has an avatar."],
-      ["Is it free?", "Yes. Browsing, 5 requests a day, all five stages and the walī step are free. Premium is optional."],
+      ["Is it free?", "Yes. Browsing, 5 requests every 12 hours, all five stages and the walī step are free. Premium is optional."],
     ],
   });
 

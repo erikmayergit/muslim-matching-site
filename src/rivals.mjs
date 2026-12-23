@@ -26,7 +26,7 @@ const OURS = {
   photos: "None. Everyone has an avatar.",
   chat: "No chat, no calls. Five stages of written questions, and each answer is checked before it's sent.",
   wali: "The brother gets his number when both are sure.",
-  free: "Browsing, 5 requests a day, all five stages and the walī step.",
+  free: "Browsing, 5 requests every 12 hours, all five stages and the walī step.",
   paid: "Premium is optional.",
 };
 
@@ -190,7 +190,7 @@ export function rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSch
         ["How much does SingleMuslim cost?", "Its App Store page gives £29.99 for 1 month, £59.99 for 6 months and £119.99 for 12 months in the UK. A profile and search are free."],
         ["Can you message for free on SingleMuslim?", "Its App Store page lists \"send, read and reply to messages\" as part of the paid plan."],
         ["What rating does SingleMuslim have?", "On 19 December 2026 its app had 3.4 out of 5 from 2,619 ratings on the UK App Store. Muzz had 4.4 and Pure Matrimony 4.1."],
-        ["Is there a free alternative to SingleMuslim?", "Muslim Matching is free to browse, send 5 requests a day and do all five stages. Muzz is free to match and chat."],
+        ["Is there a free alternative to SingleMuslim?", "Muslim Matching is free to browse, send 5 requests every 12 hours and do all five stages. Muzz is free to match and chat."],
       ],
     },
     {
@@ -221,12 +221,12 @@ export function rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSch
       title: "Sunnah Match Alternative: Price, Wali and Photos",
       desc: "Sunnah Match costs £24.99 a month or £249 once in the UK. See what you get, and which marriage app to use if you want to send requests for free.",
       h1: "Looking for a Sunnah Match alternative?",
-      lead: "Sunnah Match and Muslim Matching have a lot in common: no photos, and the walī has a clear place. The big differences are the price and the chat. On Sunnah Match you pay to send a request and then you chat. On Muslim Matching, which is ours, you send 5 requests a day for free and there's no chat.",
+      lead: "Sunnah Match and Muslim Matching have a lot in common: no photos, and the walī has a clear place. The big differences are the price and the chat. On Sunnah Match you pay to send a request and then you chat. On Muslim Matching, which is ours, you send 5 requests every 12 hours for free and there's no chat.",
       body: `<h2>Who should stay with Sunnah Match</h2>
 <p>It's made for practising Muslims, and its profiles go deep into the deen. A woman records her walī's details before she accepts a request, and he can be invited to read the conversation. If you want to talk directly but with him there, that's a good way to do it.</p>
 <h2>What people want to change, and where to go</h2>
 <ul>
-  <li><strong>The price.</strong> Sunnah Match is free to browse and to answer. To send requests you pay £24.99 a month for 10 a month, or £249 once. On Muslim Matching 5 requests a day are free.</li>
+  <li><strong>The price.</strong> Sunnah Match is free to browse and to answer. To send requests you pay £24.99 a month for 10 a month, or £249 once. On Muslim Matching 5 requests every 12 hours are free.</li>
   <li><strong>You want no chat at all.</strong> On Muslim Matching you both answer the same questions in writing over five stages. You see the other answers when both are in.</li>
   <li><strong>You want more people.</strong> Sunnah Match speaks of thousands of members. ${a("/muzz-alternative/", "Muzz")} says 20 million, but it has photos and open chat.</li>
   <li><strong>You want him in the conversation from the first message.</strong> ${a("/pure-matrimony-alternative/", "Pure Matrimony")} has that too.</li>
@@ -234,7 +234,7 @@ export function rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSch
       faq: [
         ["Is Sunnah Match free?", "You can make a profile, browse and reply to requests for free. To send requests you pay. The UK website lists £24.99 a month or £249 once."],
         ["Does Sunnah Match show photos?", "Its FAQ says the public list has no profile photos, and that the app marks photo sharing as coming soon."],
-        ["Is there an app like Sunnah Match without a monthly fee?", "Muslim Matching, which is ours, has no photos either. Browsing, 5 requests a day, all five stages and the walī step are free."],
+        ["Is there an app like Sunnah Match without a monthly fee?", "Muslim Matching, which is ours, has no photos either. Browsing, 5 requests every 12 hours, all five stages and the walī step are free."],
         ["Are Sunnah Match and Muslim Matching the same?", "No. They're two different apps from two different companies. The names sound alike, so check the name before you download."],
       ],
     },
@@ -270,7 +270,7 @@ export function rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSch
 <p>If there's an HOD Live event near you, it's something an app can't give you. You sit with people, do guided activities and mark your interest in private. Half Our Deen says that about 54% of the people who come match with someone. Only members can see profiles, and it has no ads (${hodFaq}).</p>
 <h2>What people want to change, and where to go</h2>
 <ul>
-  <li><strong>You want to start for free.</strong> Half Our Deen has no trial. Muslim Matching is free to browse, send 5 requests a day and do all five stages.</li>
+  <li><strong>You want to start for free.</strong> Half Our Deen has no trial. Muslim Matching is free to browse, send 5 requests every 12 hours and do all five stages.</li>
   <li><strong>You live far from the events.</strong> Most of them are in the US. Muslim Matching works in 8 languages on iPhone, Android and the web.</li>
   <li><strong>You like the deal breaker questions.</strong> So do we. On Half Our Deen you put five on your profile. On Muslim Matching the whole first stage is deal breakers, and you both answer the same ones.</li>
   <li><strong>You want more people.</strong> ${a("/muzz-vs-salams/", "Muzz and Salams")} are the two big ones.</li>

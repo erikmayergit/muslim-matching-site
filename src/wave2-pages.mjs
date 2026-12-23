@@ -172,7 +172,7 @@ function buildWorldPopulationHub(helpers) {
     </div>
 
     <h2>Using this data to plan your marriage search</h2>
-    <p>Knowing where Muslim communities live helps when you are realistic about location, travel and <a href="/glossary/kafaah/">compatibility</a>. Pair our local guides with our <a href="/blog/ramadan-2027/">Ramadan 2027 calendar</a>, <a href="/hijri-date-today/">Hijri date today</a>, <a href="/dua-for-marriage/">authentic duas for marriage</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>
+    <p>Knowing where Muslim communities live helps when you are realistic about location, travel and <a href="/glossary/kafaah/">compatibility</a>. Explore our country app guides for the <a href="/muslim-marriage-app-uk/">UK</a> and <a href="/muslim-marriage-app-usa/">USA</a>, or pair our local data with our <a href="/blog/ramadan-2027/">Ramadan 2027 calendar</a>, <a href="/hijri-date-today/">Hijri date today</a>, <a href="/dua-for-marriage/">authentic duas for marriage</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>
   </div>
 </section>
 

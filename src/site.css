@@ -71,6 +71,7 @@
   .cmp { @apply w-full text-left text-[15px] leading-[1.55] text-ink/70; border-collapse: separate; border-spacing: 0; }
   .cmp:has(th:nth-child(5)) { min-width: 980px; }
   .cmp.cmp-data { min-width: 720px; }
+  .cmp.cmp-3 { min-width: 520px; }
   .cmp th, .cmp td { @apply px-4 py-4 align-top border-b border-line; }
   .cmp tbody tr:last-child > * { border-bottom: 0; }
   @media (max-width: 640px) {
@@ -96,7 +97,7 @@
     .duo .cmp thead th:first-child { display: none; }
   }
   .cmp small { @apply block text-[13px] font-normal text-ink/60; }
-  .cmp td a { @apply block mt-1 text-[13px]; }
+  .cmp td a[target="_blank"] { @apply block mt-1 text-[13px]; }
   .cmp tr.us > * { background: #EEF1FF; }
   .prose-page a { @apply text-ultra underline underline-offset-2; }
   .prose-page strong { @apply text-ink font-semibold; }

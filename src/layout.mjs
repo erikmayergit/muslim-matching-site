@@ -174,9 +174,28 @@ export const CTA_SCRIPT = `<script>
       else{window.open("https://wa.me/?text="+encodeURIComponent(text+" "+url),"_blank","noopener");}
     });
   });
+  var aiHostRe=/(^|\\.)(chatgpt\\.com|chat\\.openai\\.com|openai\\.com|perplexity\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|claude\\.ai|chat\\.deepseek\\.com|deepseek\\.com|grok\\.com|meta\\.ai|chat\\.mistral\\.ai|mistral\\.ai)$/i;
+  var aiUtmRe=/^(chatgpt(\\.com)?|openai|perplexity(\\.ai)?|gemini(\\.google\\.com)?|copilot|claude(\\.ai)?|deepseek|grok(\\.com)?|meta[_.]?ai|mistral(\\.ai)?)$/i;
+  var qs=new URLSearchParams(location.search||""), refHost="";
+  if(document.referrer){try{refHost=new URL(document.referrer).hostname.toLowerCase();}catch(e){}}
+  var utmSrc=(qs.get("utm_source")||"").trim().toLowerCase();
+  var uM=utmSrc.match(aiUtmRe), rM=refHost.match(aiHostRe);
+  var aiSrc=uM?uM[1].split(".")[0]:(rM?rM[2].split(".")[0]:"");
+  var land=location.pathname;
+  try{
+    if(aiSrc) sessionStorage.setItem("mm_ai_src",aiSrc);
+    else aiSrc=sessionStorage.getItem("mm_ai_src")||"";
+    var savedLand=sessionStorage.getItem("mm_land");
+    if(savedLand) land=savedLand;
+    else sessionStorage.setItem("mm_land",land);
+  }catch(e){}
   document.addEventListener("click",function(e){
     var a=e.target.closest&&e.target.closest("[data-cta]");
-    if(a&&window.gtag) gtag("event","cta_click",{cta:a.getAttribute("data-cta"),spot:a.getAttribute("data-spot")||"",visitor_os:os});
+    if(!a) return;
+    if(aiSrc&&a.href&&a.href.indexOf("app.muslim-matching.com")!==-1&&a.href.indexOf("utm_campaign=")===-1){
+      a.href+=(a.href.indexOf("?")===-1?"?":"&")+"utm_campaign=ai_"+encodeURIComponent(aiSrc);
+    }
+    if(window.gtag) gtag("event","cta_click",{cta:a.getAttribute("data-cta"),spot:a.getAttribute("data-spot")||"",visitor_os:os,landing_page:land,click_page:location.pathname,ai_source:aiSrc||"none"});
   });
 })();
 </script>`;

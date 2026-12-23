@@ -78,7 +78,7 @@
   .ex{margin:1em 0 1.6em;padding:1.4rem 1.1rem;border:1px solid #E6E2D8;border-radius:.9rem;background:#FBFAF6;text-align:center;color:#1A1A2E;font-size:1.02rem;line-height:1.65;overflow-wrap:anywhere;}
   #iv-o{white-space:pre-line;margin:.4rem 0 1rem;} .prose .tool .iv-l{margin-top:1.2rem;font-size:.9rem;font-weight:600;color:#1A1A2E;} .prose .tool .iv-s{margin-top:.6rem;font-size:.95rem;min-height:1.5em;}
 </style>
-<!-- mm:head --><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" /><link rel="stylesheet" href="/assets/site.css?v=614bab2f" /><!-- /mm:head -->
+<!-- mm:head --><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" /><link rel="stylesheet" href="/assets/site.css?v=f6d59549" /><!-- /mm:head -->
 </head>
 <body>
 
@@ -341,9 +341,28 @@ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeT
       else{window.open("https://wa.me/?text="+encodeURIComponent(text+" "+url),"_blank","noopener");}
     });
   });
+  var aiHostRe=/(^|\.)(chatgpt\.com|chat\.openai\.com|openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai|chat\.deepseek\.com|deepseek\.com|grok\.com|meta\.ai|chat\.mistral\.ai|mistral\.ai)$/i;
+  var aiUtmRe=/^(chatgpt(\.com)?|openai|perplexity(\.ai)?|gemini(\.google\.com)?|copilot|claude(\.ai)?|deepseek|grok(\.com)?|meta[_.]?ai|mistral(\.ai)?)$/i;
+  var qs=new URLSearchParams(location.search||""), refHost="";
+  if(document.referrer){try{refHost=new URL(document.referrer).hostname.toLowerCase();}catch(e){}}
+  var utmSrc=(qs.get("utm_source")||"").trim().toLowerCase();
+  var uM=utmSrc.match(aiUtmRe), rM=refHost.match(aiHostRe);
+  var aiSrc=uM?uM[1].split(".")[0]:(rM?rM[2].split(".")[0]:"");
+  var land=location.pathname;
+  try{
+    if(aiSrc) sessionStorage.setItem("mm_ai_src",aiSrc);
+    else aiSrc=sessionStorage.getItem("mm_ai_src")||"";
+    var savedLand=sessionStorage.getItem("mm_land");
+    if(savedLand) land=savedLand;
+    else sessionStorage.setItem("mm_land",land);
+  }catch(e){}
   document.addEventListener("click",function(e){
     var a=e.target.closest&&e.target.closest("[data-cta]");
-    if(a&&window.gtag) gtag("event","cta_click",{cta:a.getAttribute("data-cta"),spot:a.getAttribute("data-spot")||"",visitor_os:os});
+    if(!a) return;
+    if(aiSrc&&a.href&&a.href.indexOf("app.muslim-matching.com")!==-1&&a.href.indexOf("utm_campaign=")===-1){
+      a.href+=(a.href.indexOf("?")===-1?"?":"&")+"utm_campaign=ai_"+encodeURIComponent(aiSrc);
+    }
+    if(window.gtag) gtag("event","cta_click",{cta:a.getAttribute("data-cta"),spot:a.getAttribute("data-spot")||"",visitor_os:os,landing_page:land,click_page:location.pathname,ai_source:aiSrc||"none"});
   });
 })();
 </script>

@@ -1,0 +1,416 @@
+// Wave 3 ($12K/mo Kourosh SEO + AEO Engine): 6 high-intent "painkiller" money landing pages.
+// Built to RomeoSEO's landing-page-writer + ai-citable-pages rules, L-05 plain English,
+// L-60 live app facts (checked 23 Dec 2026), and GL-007 Islamic content rules.
+//
+// Rules enforced:
+// - Never say "no swiping" (live app has SwipeCard on eyeless cards; say "no photos, no chat, no calls").
+// - Live v2 vetting mechanic: each person picks 3 questions for the other to answer; you never answer your own.
+// - No prices on the website (Erik: "3 no"); never claim "everything is free" (mutual match -> wali path is free; Premium is optional).
+// - No competitor names (only allowed on /compare-muslim-marriage-apps/ and src/rivals.mjs).
+// - Every H2 opens with a standalone 40-80 word answer naming "Muslim Matching" so AI engines can quote cleanly.
+// - Real app screenshots in .phone frames, accessible HTML <table> grids, honest "who should pick another app" section.
+
+const UPDATED = "2026-12-24";
+const UPDATED_HUMAN = "24 December 2026";
+
+export const MONEY_PAGE_LINKS = [
+  ["Muslim marriage app for reverts", "/muslim-marriage-app-for-reverts/"],
+  ["Divorced &amp; widowed Muslim marriage", "/divorced-muslim-marriage-app/"],
+  ["Muslim marriage over 30", "/muslim-marriage-over-30/"],
+  ["Muslim marriage app UK", "/muslim-marriage-app-uk/"],
+  ["Muslim marriage app USA", "/muslim-marriage-app-usa/"],
+  ["Muslim marriage app with a walī", "/muslim-marriage-app-with-wali/"],
+];
+
+function buildPages(IOS_LIVE) {
+  const platforms = IOS_LIVE ? "iPhone, Android and desktop browsers" : "Android, iPhone (via the web app) and desktop browsers";
+  const ctaSub = IOS_LIVE
+    ? "No photos, no private chat, five written stages, then her walī's number. Free to start on iPhone, Android and in your browser."
+    : "No photos, no private chat, five written stages, then her walī's number. Free to start on Android and in your browser.";
+
+  return [
+    {
+      path: "/muslim-marriage-app-for-reverts/",
+      crumb: "Muslim marriage app for reverts",
+      faqHeading: "Questions about Muslim marriage for reverts",
+      spot: "money_reverts",
+      eyebrow: "For Reverts &amp; New Muslims",
+      title: "Muslim Marriage App for Reverts: Safe, Halal & Wali-Led",
+      desc: "A Muslim marriage app built for reverts and new Muslims: no photos, no private chat, five written stages on deen and deal breakers, then the wali.",
+      h1: "A Muslim marriage app built for reverts and new Muslims",
+      lead: "When you are a revert, you rarely have an extended Muslim family network to vet proposals for you. Muslim Matching replaces months of risky private chat with five structured written stages, then hands over to her walī.",
+      img1: "03-full-profile",
+      alt1: "A full profile on Muslim Matching showing roots, faith practice, languages and background without a photo",
+      img2: "game-ask",
+      alt2: "Picking three written marriage questions for a match to answer in Muslim Matching",
+      introAnswer: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a free-to-start Muslim marriage app for practising Muslims aged 18 and over, including reverts and new Muslims, on ${platforms}. It uses eyeless avatars instead of profile photos, has no private chat or calls, runs five written question stages starting with deal breakers, and ends by sharing the walī's phone number when both people say yes. Updated ${UPDATED_HUMAN}.</p>`,
+      sections: `
+<h2>Why mainstream apps fail revert Muslims</h2>
+<p>Revert Muslims face two sharp risks on typical photo-and-chat marriage apps: no family network to check someone's background, and high pressure to share photos or spend months in unsupervised messaging. Muslim Matching removes both photos and open chat from the product so neither side can pull the search into a long talking stage.</p>
+<ul>
+  <li><strong>No public face photos:</strong> everyone browses drawn, eyeless avatars built from basic profile facts (covering or beard, height, build, roots, languages and prayer habits). Sisters can also keep hair and skin details private until matched.</li>
+  <li><strong>Deal breakers come first:</strong> stage 1 puts family expectations, polygyny, hijra, children, work, living with in-laws and <a href="/blog/mahr-islam/">mahr</a> on the table before hearts get attached.</li>
+  <li><strong>Every answer is checked before sending:</strong> phone numbers, links, flirting and private meet-up requests are blocked automatically so the process stays clean and purposeful.</li>
+</ul>
+
+<h2>How a revert sister prepares for the walī step</h2>
+<p>In Islamic marriage law, a bride's <a href="/blog/what-is-a-wali/">walī</a> (guardian) contracts her <a href="/blog/what-is-nikah/">nikah</a>. Many scholars explain that if a revert sister does not have a Muslim father or Muslim male blood relative, a trustworthy local Muslim leader, such as her masjid's imam or a local scholar, may serve as her walī. Confirm your exact situation with a local scholar or imam you trust.</p>
+<p>On Muslim Matching, her walī's contact details stay hidden throughout all five written stages. Only when both people finish stage 5 and confirm yes does the brother receive her walī's phone number, so your guardian or imam is never flooded with unvetted strangers. Introduce yourself to your local masjid early so they know you before that call arrives.</p>
+
+<h2>What the five written stages cover</h2>
+<p class="!mt-2 !mb-1 !text-xs !text-ink/60 sm:hidden">Swipe sideways to see all columns →</p>
+<div class="cmp-wrap" tabindex="0" role="region" aria-label="Five written stages on Muslim Matching for reverts">
+  <table class="cmp cmp-3">
+    <caption class="sr-only">Five written stages on Muslim Matching for reverts</caption>
+    <thead><tr><th scope="col">Stage</th><th scope="col">What you ask each other in writing</th><th scope="col">Why it protects reverts</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. Deal breakers</th><td>Children, living with in-laws, career or home, hijra, polygyny, mahr</td><td>Spots family or cultural clashes in days, not after months of chat</td></tr>
+      <tr><th scope="row">2. Worldview</th><td>Prayer habits, scholars followed, Islamic learning, non-mahram limits</td><td>Checks real Islamic practice rather than performed piety</td></tr>
+      <tr><th scope="row">3. Marriage views</th><td>Household roles (<a href="/glossary/qiwamah/">qiwamah</a>), family expectations, views on divorce</td><td>Clarifies how both sides expect a Muslim home to run</td></tr>
+      <tr><th scope="row">4. Lifestyle</th><td>Finances (<a href="/glossary/nafaqah/">nafaqah</a>), schooling, social media, travel, family visits</td><td>Tests practical day-to-day compatibility before families meet</td></tr>
+      <tr><th scope="row">5. Next steps</th><td>How her walī gets involved, <a href="/blog/nikah-ceremony/">nikah</a> timing and conditions</td><td>Confirms a real timeline before sharing the walī's number</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Who Muslim Matching is for, and who should pick another app</h2>
+<p>Muslim Matching fits reverts and born Muslims who want structured, modest vetting without photo swiping or endless messaging, and who are ready to involve her walī once compatibility is clear. Browsing profiles, sending five requests every 12 hours, completing all five written stages on a mutual match, and reaching the walī step are free (Premium is optional for seeing incoming requests and sending more requests).</p>
+<p>You should pick a larger app alongside or instead of Muslim Matching if you want to see face photos first, want open private chat, or live in a small town where a newer app has few nearby profiles yet. Read our honest breakdown on <a href="/is-muslim-matching-legit/">who runs Muslim Matching</a> and <a href="/compare-muslim-marriage-apps/">how Muslim marriage apps compare</a>.</p>
+
+<h2>Helpful guides for reverts preparing for nikah</h2>
+<ul>
+  <li><a href="/blog/how-to-get-married-in-islam/">How to get married in Islam, step by step</a></li>
+  <li><a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a></li>
+  <li><a href="/dua-for-marriage/">Authentic Qur'an duas for marriage and best times</a></li>
+  <li><a href="/glossary/">Islamic marriage glossary (24 terms explained in plain English)</a></li>
+  <li>Also see: <a href="/muslim-marriage-app-with-wali/">Muslim marriage app with a walī</a> and <a href="/divorced-muslim-marriage-app/">divorced &amp; widowed Muslim marriage</a>.</li>
+</ul>`,
+      faq: [
+        ["Can a revert sister use Muslim Matching if her family is not Muslim?", "Yes. If you do not have a Muslim male relative, ask a trusted local imam or masjid leader about acting as your walī, as many scholars advise. Speak with your local masjid ahead of time so they are ready when a serious match finishes stage 5."],
+        ["Does Muslim Matching verify identities or background-check members?", "No. Muslim Matching checks written answers for contact details and inappropriate content, but it does not run ID or background checks. Always involve your walī, local masjid references and trusted advisors before agreeing to nikah, and never send money to anyone you meet online."],
+        ["Is Muslim Matching free for reverts?", "Browsing profiles, sending 5 requests every 12 hours, matching on a mutual request, completing all five written stages and reaching the walī step are free. Optional Premium features add incoming-request visibility and more requests, and sisters who genuinely cannot afford Premium have an in-app option."],
+      ],
+      ctaSub,
+    },
+    {
+      path: "/divorced-muslim-marriage-app/",
+      crumb: "Divorced & widowed Muslim marriage",
+      faqHeading: "Questions about divorced &amp; widowed Muslim marriage",
+      spot: "money_divorced",
+      eyebrow: "Remarriage · Divorced &amp; Widowed",
+      title: "Divorced & Widowed Muslim Marriage App | Muslim Matching",
+      desc: "A serious Muslim marriage app for divorced, widowed and single-parent Muslims. No photos, no time-wasting chat, deal breakers first, then her wali.",
+      h1: "A serious Muslim marriage app for divorced and widowed Muslims",
+      lead: "If you have been married before or are raising children, you do not have months to waste on casual chats or people who treat your past as baggage. Put the real deal breakers first, privately, before anyone sees your face or gets your number.",
+      img1: "game-map",
+      alt1: "The five-stage vetting map in Muslim Matching showing Deal breakers, Worldview, Marriage views, Lifestyle and Next steps",
+      img2: "game-notes",
+      alt2: "Private color-coded rating notes in Muslim Matching helping compare answers across all five stages",
+      introAnswer: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a marriage app for serious Muslims aged 18 and over, including divorced Muslims, widows, widowers and single parents, who want to remarry without photo swiping or open chat. Both sides answer five written stages starting with deal breakers, rate answers privately, stay on a 24-hour move clock, and involve her walī only when both confirm yes. Updated ${UPDATED_HUMAN}.</p>`,
+      sections: `
+<h2>Why remarriage needs deal breakers before emotional attachment</h2>
+<p>Divorced and widowed Muslims often arrive exhausted from photo-first apps where matches spend weeks chatting and then disappear the moment children, co-parenting, living arrangements or family acceptance come up. Muslim Matching puts those exact questions in stage 1 so incompatible matches end cleanly in days rather than draining months of energy.</p>
+<ul>
+  <li><strong>No photos on public profiles:</strong> keep your dignity and privacy in your community without putting pictures of yourself online.</li>
+  <li><strong>24-hour move clock:</strong> every round has a 24-hour response window, cutting out chronic ghosting and endless talking stages.</li>
+  <li><strong>Private answer notes:</strong> rate every written answer good, neutral or bad into a clean summary screen so you decide with clarity instead of guesswork.</li>
+</ul>
+
+<h2>How Muslim Matching works for divorced &amp; widowed singles</h2>
+<p class="!mt-2 !mb-1 !text-xs !text-ink/60 sm:hidden">Swipe sideways to see all columns →</p>
+<div class="cmp-wrap" tabindex="0" role="region" aria-label="How Muslim Matching works for divorced and widowed Muslims">
+  <table class="cmp cmp-3">
+    <caption class="sr-only">How Muslim Matching works for divorced and widowed Muslims</caption>
+    <thead><tr><th scope="col">Step</th><th scope="col">What happens in Muslim Matching</th><th scope="col">Why it helps remarriage</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Profile</th><td>Set marital history, children, roots, deen and eyeless avatar</td><td>Clear upfront expectations without public face photos</td></tr>
+      <tr><th scope="row">Match</th><td>Mutual request unlocks full profiles (free up to 5 requests every 12 hours)</td><td>No flooded inbox of non-serious messages</td></tr>
+      <tr><th scope="row">5 written stages</th><td>Each side picks 3 questions per round from gender-specific banks or writes their own</td><td>Ask directly about kids, blended homes, finances and family support</td></tr>
+      <tr><th scope="row">Walī handoff</th><td>If both confirm yes after stage 5, the brother receives her walī's number</td><td>Families meet only after the hard questions are already answered</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Islamic clarity on remarriage after divorce or widowhood</h2>
+<p>In Islam, remarriage after <a href="/glossary/talaq/">talaq</a>, <a href="/glossary/khula/">khula</a>, <a href="/glossary/faskh/">faskh</a> or widowhood carries no shame once the <a href="/glossary/iddah/">iddah</a> waiting period has finished. Several of the Mothers of the Believers were divorced or widowed before marrying the Prophet ﷺ. A calm, written vetting process honours both your past and your future home.</p>
+
+<h2>Who Muslim Matching is for, and who should pick another app</h2>
+<p>Muslim Matching is built for divorced and widowed Muslims ready for nikah who value modesty, written clarity and family involvement. The path from a mutual request through all five stages to her walī's number is free (optional Premium lets you see incoming requests and send up to 25 requests every 12 hours, and rematch requests are free for sisters to accept).</p>
+<p>Because Muslim Matching is newer and smaller than giant photo-swipe apps, you may see fewer nearby profiles in smaller cities right now. Many members keep Muslim Matching running alongside a larger app or local masjid service. Compare options honestly on our <a href="/compare-muslim-marriage-apps/">Muslim marriage apps comparison</a>.</p>
+
+<h2>Related guides for remarriage</h2>
+<ul>
+  <li><a href="/glossary/iddah/">Iddah waiting period rules in Islam</a></li>
+  <li><a href="/glossary/talaq/">Talaq</a>, <a href="/glossary/khula/">khula</a> and <a href="/glossary/faskh/">faskh</a> explained simply</li>
+  <li><a href="/muslim-marriage-over-30/">Muslim marriage app for singles over 30</a></li>
+  <li><a href="/muslim-marriage-app-with-wali/">Muslim marriage app with a walī</a></li>
+</ul>`,
+      faq: [
+        ["Can a woman join Muslim Matching during her iddah period?", "In Islam, a woman may not contract a new nikah or receive explicit proposals during her iddah waiting period. Wait until your iddah is completely finished before actively searching for a spouse, and check with a trusted scholar if unsure."],
+        ["Can single parents ask about children and blended-family plans right away?", "Yes. Stage 1 is specifically for deal breakers, and in every round you can pick from pre-written marriage questions or type your own questions about children, schooling, housing and co-parenting."],
+        ["Are rematch requests free if a conversation timed out?", "Accepting a rematch request is free for sisters and resumes right where the vetting paused instead of starting over from stage 1. Sending a rematch request is a Premium feature."],
+      ],
+      ctaSub,
+    },
+    {
+      path: "/muslim-marriage-over-30/",
+      crumb: "Muslim marriage over 30",
+      faqHeading: "Questions about Muslim marriage over 30",
+      spot: "money_over30",
+      eyebrow: "Serious Singles · 30+",
+      title: "Muslim Marriage App for Singles Over 30 | Muslim Matching",
+      desc: "Tired of the talking stage in your 30s? Muslim Matching skips photos and chat: five written stages on deal breakers, 24h clock, then her wali.",
+      h1: "Muslim marriage over 30: stop repeating the talking stage",
+      lead: "In your 30s, you already know what kind of Muslim home you want to build. You do not need another app full of blurry selfies and three-week text threads that end in ghosting.",
+      img1: "01-browse",
+      alt1: "Browsing eyeless profiles on Muslim Matching with deen, roots, languages and bio first",
+      img2: "game-rate",
+      alt2: "Reading and privately rating written answers in Muslim Matching",
+      introAnswer: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a marriage app for serious Muslim men and women, including singles in their 30s and 40s, who want structured vetting instead of casual dating apps. Every profile uses an eyeless avatar with no photos, there is no open chat or calling, each match moves through five written question stages on a 24-hour clock, and the brother receives her walī's number once both say yes. Updated ${UPDATED_HUMAN}.</p>`,
+      sections: `
+<h2>Why singles over 30 burn out on photo-first apps</h2>
+<p>Practising brothers and sisters over 30 report the same frustrating loop on mainstream apps: sisters get flooded with low-effort requests from men who ghost when the <a href="/blog/what-is-a-wali/">walī</a> is mentioned, while serious brothers get judged on surface photos or wealth before anyone reads their deen and character. Muslim Matching changes the structure of the app itself so only people willing to answer real marriage questions move forward.</p>
+<ul>
+  <li><strong>Substance before appearance:</strong> profiles show deen, prayer, roots, languages, work, education and life goals without photos. Attraction is checked properly in person with her walī present.</li>
+  <li><strong>No pen-pal drift:</strong> there is no chat box to turn on. Each move has a 24-hour timer, so you reach a real yes or no in days instead of losing another six months.</li>
+  <li><strong>Written clarity you can review with family:</strong> both sides answer the five stages in writing and rate each answer privately before deciding to share the walī's number.</li>
+</ul>
+
+<h2>How Muslim Matching compares to typical swipe apps</h2>
+<p class="!mt-2 !mb-1 !text-xs !text-ink/60 sm:hidden">Swipe sideways to see all columns →</p>
+<div class="cmp-wrap" tabindex="0" role="region" aria-label="Muslim Matching compared with typical Muslim dating apps for singles over 30">
+  <table class="cmp cmp-3">
+    <caption class="sr-only">Muslim Matching compared with typical Muslim dating apps for singles over 30</caption>
+    <thead><tr><th scope="col">What matters at 30+</th><th scope="col">Typical Muslim dating apps</th><th scope="col">Muslim Matching</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">First filter</th><td>Face photo and short bio</td><td>Deen, roots, languages, eyeless avatar (no photos)</td></tr>
+      <tr><th scope="row">Getting to know each other</th><td>Open private chat and calls</td><td>Five written question stages, deal breakers first</td></tr>
+      <tr><th scope="row">Time wasted on ghosting</th><td>Weeks or months in a talking stage</td><td>24-hour clock per move; clear exit after stage 1 or 5</td></tr>
+      <tr><th scope="row">Involving her walī</th><td>Optional or left until last</td><td>Built-in ending: brother gets her walī's number after stage 5</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Who Muslim Matching is for, and who should pick another app</h2>
+<p>Muslim Matching is built for Muslims aged 18+ who are genuinely ready for <a href="/blog/what-is-nikah/">nikah</a>, especially busy professionals and singles over 30 who value privacy, traditional Islamic roles (<a href="/glossary/qiwamah/">qiwamah</a> and <a href="/glossary/nafaqah/">nafaqah</a>) and direct family involvement. Browsing, five requests every 12 hours, all five written stages on a mutual match and the walī step are free; Premium is optional.</p>
+<p>Pick a larger photo-based app if you want the largest possible local pool right away or insist on seeing photos before reading a profile. Because Muslim Matching is newer and smaller, many 30+ members use it alongside masjid networks or a larger app. See <a href="/compare-muslim-marriage-apps/">our full comparison of nine Muslim marriage apps</a>.</p>
+
+<h2>Next reads for serious singles</h2>
+<ul>
+  <li><a href="/blog/is-he-serious-about-marriage/">How to tell if a Muslim man is serious about marriage</a></li>
+  <li><a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a></li>
+  <li><a href="/dua-for-marriage/">Authentic Qur'an duas for marriage</a></li>
+  <li>Also see: <a href="/divorced-muslim-marriage-app/">divorced &amp; widowed Muslim marriage</a> and <a href="/muslim-marriage-app-uk/">Muslim marriage app UK</a>.</li>
+</ul>`,
+      faq: [
+        ["Is Muslim Matching only for people over 30?", "No. Muslim Matching is open to serious Muslims aged 18 and over, and you can set age and core preferences. Singles in their 30s and 40s often prefer it because it eliminates the talking stage."],
+        ["How do we check physical attraction if there are no photos?", "Profiles show a drawn eyeless avatar built from real look facts (height, build, covering or beard) so there are no surprises, and attraction is assessed properly in person during the chaperoned meeting with her walī."],
+        ["Can I use Muslim Matching on iPhone, Android and web?", IOS_LIVE ? "Yes. It works on iPhone via the App Store, on Android via Google Play, and in any browser at app.muslim-matching.com in 8 languages." : "Yes. It works on Android via Google Play and on iPhone and desktop via the web app at app.muslim-matching.com in 8 languages."],
+      ],
+      ctaSub,
+    },
+    {
+      path: "/muslim-marriage-app-uk/",
+      crumb: "Muslim marriage app UK",
+      faqHeading: "Questions about the UK Muslim marriage app",
+      spot: "money_uk",
+      eyebrow: "United Kingdom · Halal Nikah",
+      title: "Muslim Marriage App UK: No Photos, No Chat, Wali First",
+      desc: "Looking for a halal Muslim marriage app in the UK? Muslim Matching skips photos and private chat: five written stages, then her wali's number.",
+      h1: "Muslim marriage app UK: serious nikah without photos or chat",
+      lead: "Nearly 4 million Muslims live across London, Birmingham, Bradford, Manchester, Leicester and Leeds, yet serious singles still struggle to avoid photo apps and months-long chats. Muslim Matching gives UK Muslims a direct written path to her walī.",
+      img1: "01-browse",
+      alt1: "Muslim Matching browse screen with eyeless avatar, deen and family details",
+      img2: "game-wali",
+      alt2: "The walī handoff screen in Muslim Matching after both sides complete all five written stages",
+      introAnswer: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a Muslim marriage app available across the United Kingdom (England, Scotland, Wales and Northern Ireland) on ${platforms}. Unlike photo-and-chat apps, Muslim Matching uses eyeless avatars, has zero private chat or calls, runs five written vetting stages starting with deal breakers, and shares her walī's number when both confirm yes. Updated ${UPDATED_HUMAN}.</p>`,
+      sections: `
+<h2>Why UK Muslims want an alternative to photo-swipe apps</h2>
+<p>According to the 2021–2022 UK censuses, <strong>3,998,875 Muslims</strong> live in the United Kingdom (6.0% of the population), with large practising communities in London, Birmingham, Bradford, Manchester, Leicester, Luton and Leeds. Yet many UK sisters worry about local community privacy when uploading face photos, and both brothers and sisters complain about months wasted in unfocused chats. See our full <a href="/blog/muslim-population-uk/">UK Muslim population breakdown</a> and <a href="/blog/single-muslims-uk/">single Muslims in 76 UK cities</a>.</p>
+<ul>
+  <li><strong>Community privacy built in:</strong> zero profile photos on Muslim Matching means no screenshots of your face circulating in WhatsApp groups or local circles.</li>
+  <li><strong>Works cleanly with UK family &amp; rishta expectations:</strong> both sides answer written questions on living with in-laws, work, finances, children and <a href="/glossary/rishta/">rishta</a> expectations before the parents ever get on the phone.</li>
+  <li><strong>Civil + Islamic clarity:</strong> check our UK legal guide on <a href="/blog/is-a-nikah-legally-binding-in-uk/">whether a nikah is legally binding in the UK</a> while preparing for marriage.</li>
+</ul>
+
+<h2>How Muslim Matching works for UK brothers and sisters</h2>
+<p class="!mt-2 !mb-1 !text-xs !text-ink/60 sm:hidden">Swipe sideways to see all columns →</p>
+<div class="cmp-wrap" tabindex="0" role="region" aria-label="How Muslim Matching works in the UK">
+  <table class="cmp cmp-3">
+    <caption class="sr-only">How Muslim Matching works in the UK</caption>
+    <thead><tr><th scope="col">Stage</th><th scope="col">How it works</th><th scope="col">Included free?</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Browse &amp; request</th><td>Browse eyeless profiles showing country, deen, roots and languages (5 requests every 12 hours)</td><td>Yes (Premium adds 25/12h, more filters &amp; incoming requests)</td></tr>
+      <tr><th scope="row">5 written stages</th><td>Deal breakers, worldview, marriage views, lifestyle and next steps (24h per move)</td><td>Yes, on every mutual match</td></tr>
+      <tr><th scope="row">Walī handoff</th><td>If both confirm yes after stage 5, the brother receives her walī's phone number</td><td>Yes</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Honest note on UK member size (who should pick another app)</h2>
+<p>Muslim Matching is a new, small app compared with established UK apps that have millions of profiles. In big UK hubs like London, Birmingham, Bradford and Manchester you are more likely to find matches than in smaller towns, and we recommend using Muslim Matching alongside your local masjid, family network or a larger app if you want maximum volume today. Read our sourced <a href="/compare-muslim-marriage-apps/">comparison of 9 Muslim marriage apps</a> (including UK options).</p>
+
+<h2>UK Muslim guides and tools</h2>
+<ul>
+  <li><a href="/blog/muslim-population-uk/">Muslim population in the UK (331 council areas)</a> &amp; <a href="/blog/single-muslims-uk/">Single Muslims in the UK by city</a></li>
+  <li><a href="/ramadan-2027/london/">Ramadan 2027 timetable London</a> · <a href="/ramadan-2027/birmingham/">Birmingham</a> · <a href="/ramadan-2027/bradford/">Bradford</a> · <a href="/ramadan-2027/manchester/">Manchester</a></li>
+  <li><a href="/blog/is-a-nikah-legally-binding-in-uk/">Is a nikah legally binding in the UK?</a></li>
+  <li>Also see: <a href="/muslim-marriage-app-usa/">Muslim marriage app USA</a> and <a href="/muslim-marriage-app-with-wali/">Muslim marriage app with a walī</a>.</li>
+</ul>`,
+      faq: [
+        ["Does Muslim Matching work across England, Scotland, Wales and Northern Ireland?", IOS_LIVE ? "Yes. Anyone 18 or older in the UK can use Muslim Matching on iPhone, Android or in any browser at app.muslim-matching.com." : "Yes. Anyone 18 or older in the UK can use Muslim Matching on Android or in any mobile or desktop browser at app.muslim-matching.com."],
+        ["Does the app track my exact UK city or GPS location?", "No. Muslim Matching asks for country only and does not track GPS location, helping protect your privacy in tight-knit UK Muslim communities."],
+        ["How does Muslim Matching compare with larger UK Muslim marriage apps?", `We keep a sourced, fact-checked side-by-side table on our <a class="text-ultra underline" href="/compare-muslim-marriage-apps/">Muslim marriage apps comparison page</a> so you can compare photos, chat and walī rules yourself.`],
+      ],
+      ctaSub,
+    },
+    {
+      path: "/muslim-marriage-app-usa/",
+      crumb: "Muslim marriage app USA",
+      faqHeading: "Questions about the USA Muslim marriage app",
+      spot: "money_usa",
+      eyebrow: "United States · Halal Nikah",
+      title: "Muslim Marriage App USA: No Photos, No Chat, Wali First",
+      desc: "Looking for a halal Muslim marriage app in the US? Muslim Matching has no photos and no private chat: five written stages on deal breakers, then her wali.",
+      h1: "Muslim marriage app USA: halal vetting without the talking stage",
+      lead: "Across New York, California, Texas, Illinois, Michigan and New Jersey, about 5.5 million US Muslims are searching for marriage, and many are done with mainstream dating-style apps. Muslim Matching gives American Muslims a modest written path to her walī.",
+      img1: "02-matches",
+      alt1: "Active matches screen in Muslim Matching showing each vetting stage and hours remaining",
+      img2: "game-wali",
+      alt2: "Final walī contact handoff in Muslim Matching once both sides say yes",
+      introAnswer: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a US-registered Muslim marriage app (run by Boring Businesses, LLC in Delaware) built for practising Muslims aged 18+ across all 50 states and worldwide. It has no profile photos and no private chat or calls; instead, matches complete five written question stages on a 24-hour clock, and the brother receives her walī's number when both confirm yes. Updated ${UPDATED_HUMAN}.</p>`,
+      sections: `
+<h2>Why American Muslims are stepping away from swipe-and-chat apps</h2>
+<p>Pew Research Center (2026) estimates about <strong>5.5 million Muslims</strong> live in the United States (1.6% of the country), spread across major hubs like New York, California, Illinois, New Jersey, Texas, Michigan, Florida and Minnesota. Because US Muslim communities are spread across long distances, many singles default to photo-and-chat apps and end up trapped in long-distance texting that leads nowhere. See our <a href="/blog/muslim-population-usa/">US Muslim population guide by state</a>.</p>
+<ul>
+  <li><strong>Built for long-distance clarity:</strong> before anyone buys a flight or brings two families across state lines, both sides have already answered five stages of written questions on relocation, work, children, prayer and <a href="/blog/mahr-islam/">mahr</a>.</li>
+  <li><strong>No private chat or late-night calls:</strong> protects both people from <a href="/glossary/khalwah/">khalwah</a> and <a href="/glossary/fitna/">fitna</a> while still giving deep, honest answers.</li>
+  <li><strong>Independent &amp; ad-free:</strong> operated by Boring Businesses, LLC in Delaware, USA, with zero ads and zero data-broker tracking. Read <a href="/is-muslim-matching-legit/">who runs Muslim Matching</a>.</li>
+</ul>
+
+<h2>How the 5-stage process works for US singles</h2>
+<p class="!mt-2 !mb-1 !text-xs !text-ink/60 sm:hidden">Swipe sideways to see all columns →</p>
+<div class="cmp-wrap" tabindex="0" role="region" aria-label="How Muslim Matching works for US singles">
+  <table class="cmp cmp-3">
+    <caption class="sr-only">How Muslim Matching works for US singles</caption>
+    <thead><tr><th scope="col">Stage</th><th scope="col">What you decide in writing</th><th scope="col">Outcome</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Browse</th><td>Browse eyeless profiles showing country, deen, roots and languages</td><td>Send up to 5 free requests every 12 hours</td></tr>
+      <tr><th scope="row">Stages 1–5</th><td>Deal breakers, worldview, marriage views, lifestyle and next steps (24h per move)</td><td>Rate every answer privately; no endless chat</td></tr>
+      <tr><th scope="row">Walī step</th><td>Both confirm yes after stage 5</td><td>Brother gets her walī's phone number to continue off the app</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Who Muslim Matching is for, and who should pick another app</h2>
+<p>Muslim Matching fits practising US and Canadian Muslims who want a halal, marriage-only structure where her walī is built into the ending and deal breakers come first. The full path from a mutual match through all five stages to her walī's number is free (Premium is optional for seeing incoming requests, more filters and sending more requests).</p>
+<p>Because Muslim Matching is newer and smaller than giant apps, states with smaller Muslim populations may have fewer profiles right now. You can use Muslim Matching alongside local masjid matchmakers or larger apps. See our sourced <a href="/compare-muslim-marriage-apps/">Muslim marriage apps comparison</a>.</p>
+
+<h2>US Muslim population &amp; Ramadan resources</h2>
+<ul>
+  <li><a href="/blog/muslim-population-usa/">Muslim population in America (all 50 states)</a> · <a href="/blog/muslim-population-new-york/">New York</a> · <a href="/blog/muslim-population-california/">California</a> · <a href="/blog/muslim-population-texas/">Texas</a> · <a href="/blog/muslim-population-michigan/">Michigan</a> · <a href="/blog/muslim-population-illinois/">Illinois</a></li>
+  <li><a href="/ramadan-2027/new-york/">Ramadan 2027 New York</a> · <a href="/ramadan-2027/chicago/">Chicago</a> · <a href="/ramadan-2027/houston/">Houston</a> · <a href="/ramadan-2027/dallas/">Dallas</a> · <a href="/ramadan-2027/detroit/">Detroit</a></li>
+  <li>Also see: <a href="/muslim-marriage-app-uk/">Muslim marriage app UK</a> and <a href="/muslim-marriage-app-for-reverts/">Muslim marriage app for reverts</a>.</li>
+</ul>`,
+      faq: [
+        ["Who owns and operates Muslim Matching in the US?", "Muslim Matching is run by Boring Businesses, LLC, a small independent company registered in Delaware, USA, with no ads and no tracking brokers."],
+        ["Can I use Muslim Matching across US states or with Canada?", "Yes. You can browse by country and discuss relocation or hijra right in Stage 1 (deal breakers) before families meet."],
+        ["Is Muslim Matching available on iPhone in the US?", IOS_LIVE ? "Yes. US iPhone users can install Muslim Matching from the App Store, Android users from Google Play, and anyone can also use app.muslim-matching.com." : "While our App Store review finishes, US iPhone users can open the full app directly in Safari at app.muslim-matching.com, and Android users can install directly from Google Play."],
+      ],
+      ctaSub,
+    },
+    {
+      path: "/muslim-marriage-app-with-wali/",
+      crumb: "Muslim marriage app with a walī",
+      faqHeading: "Questions about the walī step in Muslim Matching",
+      spot: "money_wali",
+      eyebrow: "Walī Built In · No Talking Stage",
+      title: "Muslim Marriage App With a Wali: How It Works Before Nikah",
+      desc: "How a Muslim marriage app with a wali works: no photos, no private chat, five written stages on deal breakers, then the brother receives her wali's number.",
+      h1: "A Muslim marriage app with a walī built into the process",
+      lead: "Involving her walī should not mean handing a father's phone number to 30 strangers who know nothing about each other, and it should not mean waiting a year after secret chats. Muslim Matching sits right in the middle.",
+      img1: "game-wali",
+      alt1: "The walī handoff step in Muslim Matching where the brother receives her walī's number after stage 5",
+      img2: "game-answer",
+      alt2: "Answering three written marriage questions picked by a match in Muslim Matching",
+      introAnswer: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a Muslim marriage app with her walī built into the final step of every match. Instead of open chat or calling her father cold, both people first complete five written question stages (deal breakers, worldview, marriage views, lifestyle, next steps) with no photos and a 24-hour move clock; when both say yes after stage 5, the brother receives her walī's phone number and the process continues with family off the app. Updated ${UPDATED_HUMAN}.</p>`,
+      sections: `
+<h2>Why the timing of the walī step matters</h2>
+<p>Practising Muslims usually run into two flawed extremes: photo-and-chat apps where matches ghost the second a sister mentions her <a href="/blog/what-is-a-wali/">walī</a>, or raw contact lists that push a brother to call her father before they even know if they agree on prayer, children or living arrangements. Muslim Matching solves the gap between "matched" and "calling the walī" so the first family call is a confirmation, not a blind interrogation.</p>
+<ul>
+  <li><strong>No photos and no private chat:</strong> protects modesty and prevents emotional attachment before her walī is involved.</li>
+  <li><strong>Each person picks 3 questions for the other:</strong> in each round you choose three questions from gender-specific banks (or write your own) for your match to answer, and you never answer your own questions, cutting out generic copy-paste replies.</li>
+  <li><strong>Her number is never shared:</strong> only her walī's name and phone number are revealed, only to the brother, and only after both confirm yes at the end of stage 5.</li>
+</ul>
+
+<h2>Exact step-by-step path to her walī</h2>
+<p class="!mt-2 !mb-1 !text-xs !text-ink/60 sm:hidden">Swipe sideways to see all columns →</p>
+<div class="cmp-wrap" tabindex="0" role="region" aria-label="Step-by-step path to her wali on Muslim Matching">
+  <table class="cmp cmp-3">
+    <caption class="sr-only">Step-by-step path to her wali on Muslim Matching</caption>
+    <thead><tr><th scope="col">Step</th><th scope="col">What the sister does</th><th scope="col">What the brother does</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. Browse</th><td>Swipes eyeless profiles with deen, roots and bio first (5 free requests every 12 hours)</td><td>Swipes eyeless profiles with deen, roots and bio first (5 free requests every 12 hours)</td></tr>
+      <tr><th scope="row">2. Match</th><td>Mutual request unlocks full profiles (or invite link for someone met offline)</td><td>Mutual request unlocks full profiles</td></tr>
+      <tr><th scope="row">3. Five written stages</th><td>Picks 3 questions per round for him, answers his, rates answers privately</td><td>Picks 3 questions per round for her, answers hers, rates answers privately</td></tr>
+      <tr><th scope="row">4. Final decision</th><td>Reviews color-coded notes and confirms yes or ends match</td><td>Reviews notes and confirms yes or ends match</td></tr>
+      <tr><th scope="row">5. Walī handoff</th><td>Her walī is ready for a serious, pre-vetted call</td><td>Receives her walī's name and number; continues off the app</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Can you use Muslim Matching to vet someone you met offline?</h2>
+<p>Yes. Every member gets a private direct vetting invite link so you can take someone introduced through family, a masjid or a <a href="/glossary/rishta/">rishta</a> group through the exact same five written stages before setting up the full family meeting. Share our <a href="/for-walis/">guide for walīs and fathers</a> so her guardian sees exactly how the process protects her.</p>
+
+<h2>Who Muslim Matching is for, and who should pick another app</h2>
+<p>Muslim Matching is built for brothers who are genuinely ready to call a walī and sisters who refuse to trade modesty for a marriage search. Completing all five written stages on a mutual match and reaching her walī's number is free (Premium is optional for extra requests, more filters and seeing incoming requests).</p>
+<p>If you want an app where a walī reads along inside an open chat box, or where a man pays to call her walī on day one with zero written vetting, compare those options honestly on our <a href="/compare-muslim-marriage-apps/">Muslim marriage apps comparison</a>.</p>
+
+<h2>Related walī &amp; nikah guides</h2>
+<ul>
+  <li><a href="/for-walis/">Muslim Matching for walīs and parents</a> &amp; <a href="/for-sisters/">For sisters</a></li>
+  <li><a href="/blog/what-is-a-wali/">What is a walī in Islam?</a> &amp; <a href="/blog/first-meeting-for-marriage/">First meeting for marriage</a></li>
+  <li><a href="/glossary/khalwah/">Khalwah rules</a> · <a href="/glossary/khitbah/">Khitbah rules</a> · <a href="/glossary/qabul/">Ijab and qabul</a></li>
+  <li>Also see: <a href="/muslim-marriage-app-for-reverts/">for reverts</a> · <a href="/divorced-muslim-marriage-app/">divorced &amp; widowed</a> · <a href="/muslim-marriage-over-30/">singles over 30</a>.</li>
+</ul>`,
+      faq: [
+        ["Can a walī create an account on Muslim Matching for his daughter?", "Accounts belong to the single Muslim looking to marry (18+). The sister completes the five written stages herself, and her walī steps in at stage 5 when the brother receives his phone number to continue off the app."],
+        ["Does a brother ever see the sister's personal phone number?", "No. Phone numbers, links and off-app meet-up plans are blocked inside the written answers, and at stage 5 only her walī's name and phone number are shared."],
+        ["What if a revert sister does not have a Muslim father to act as walī?", `Many scholars explain that a trusted local imam or masjid leader may serve as her walī; confirm with a scholar or imam you trust. Read our dedicated guide on <a class="text-ultra underline" href="/muslim-marriage-app-for-reverts/">Muslim Matching for reverts and new Muslims</a>.`],
+      ],
+      ctaSub,
+    },
+  ];
+}
+
+export function moneyPages({ SITE, IOS_LIVE, APP_SCHEMA, ORG_SCHEMA, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand, IMG }) {
+  return buildPages(IOS_LIVE).map((p) => ({
+    path: p.path,
+    title: p.title,
+    description: p.desc,
+    priority: "0.9",
+    schema: [
+      ORG_SCHEMA,
+      APP_SCHEMA,
+      articleSchema(p.h1, p.path, UPDATED, p.desc),
+      faqSchema(p.faq),
+      breadcrumbSchema(p.crumb, p.path),
+    ],
+    body: `${pageHero({ eyebrow: p.eyebrow, h1: p.h1, lead: p.lead, spot: p.spot + "_hero" })}
+
+<section class="wrap mt-12 grid lg:grid-cols-[1.45fr_1fr] gap-12 items-start">
+  <div class="prose-page max-w-2xl min-w-0" data-reveal>
+    ${p.introAnswer}
+    ${p.sections}
+  </div>
+  <div class="mx-auto w-full max-w-[290px] space-y-6 lg:sticky lg:top-24" data-reveal="2">
+    <div class="phone">${IMG(p.img1, p.alt1)}</div>
+    <div class="phone hidden lg:block">${IMG(p.img2, p.alt2)}</div>
+  </div>
+</section>
+
+<div class="mt-20"></div>
+${faqBlock(p.faq, { heading: p.faqHeading })}
+${ctaBand(p.spot + "_footer", "Start vetting the halal way today", p.ctaSub)}`,
+  }));
+}
