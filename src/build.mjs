@@ -37,7 +37,7 @@ const qrSvg = (
 const pages = buildPages({ blogCards: readBlogCards(), qrSvg });
 
 // Cache-busting tag for the stylesheet: hash of the page sources.
-const cssv = createHash("sha1").update(readFileSync(join(ROOT, "src/pages.mjs")) + readFileSync(join(ROOT, "src/rivals.mjs")) + readFileSync(join(ROOT, "src/growth-pages.mjs")) + readFileSync(join(ROOT, "src/wave2-pages.mjs")) + readFileSync(join(ROOT, "src/money-pages.mjs")) + readFileSync(join(ROOT, "src/layout.mjs")) + readFileSync(join(ROOT, "src/site.css")) + readFileSync(join(ROOT, "src/reskin-blog.mjs")) + readFileSync(join(ROOT, "src/link-map.mjs"))).digest("hex").slice(0, 8);
+const cssv = createHash("sha1").update(readFileSync(join(ROOT, "src/pages.mjs")) + readFileSync(join(ROOT, "src/rivals.mjs")) + readFileSync(join(ROOT, "src/growth-pages.mjs")) + readFileSync(join(ROOT, "src/wave2-pages.mjs")) + readFileSync(join(ROOT, "src/money-pages.mjs")) + readFileSync(join(ROOT, "src/tools-pages.mjs")) + readFileSync(join(ROOT, "src/layout.mjs")) + readFileSync(join(ROOT, "src/site.css")) + readFileSync(join(ROOT, "src/reskin-blog.mjs")) + readFileSync(join(ROOT, "src/link-map.mjs"))).digest("hex").slice(0, 8);
 
 // lastmod: keep the date from the last sitemap when a page did not change, so Google
 // sees a real "changed on" date instead of today's date on every build.

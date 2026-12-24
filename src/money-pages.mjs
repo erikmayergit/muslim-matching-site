@@ -19,6 +19,9 @@ export const MONEY_PAGE_LINKS = [
   ["Muslim marriage over 30", "/muslim-marriage-over-30/"],
   ["Muslim marriage app UK", "/muslim-marriage-app-uk/"],
   ["Muslim marriage app USA", "/muslim-marriage-app-usa/"],
+  ["Muslim marriage app Canada", "/muslim-marriage-app-canada/"],
+  ["Muslim marriage app Australia", "/muslim-marriage-app-australia/"],
+  ["Muslim marriage app with no chat", "/muslim-marriage-app-no-chat/"],
   ["Muslim marriage app with a walī", "/muslim-marriage-app-with-wali/"],
 ];
 
@@ -140,10 +143,10 @@ function buildPages(IOS_LIVE) {
 
 <h2>Related guides for remarriage</h2>
 <ul>
-  <li><a href="/glossary/iddah/">Iddah waiting period rules in Islam</a></li>
+  <li><a href="/glossary/iddah/">Iddah waiting period rules in Islam</a> · <a href="/iddah-calculator/">Free iddah calculator</a></li>
   <li><a href="/glossary/talaq/">Talaq</a>, <a href="/glossary/khula/">khula</a> and <a href="/glossary/faskh/">faskh</a> explained simply</li>
-  <li><a href="/muslim-marriage-over-30/">Muslim marriage app for singles over 30</a></li>
-  <li><a href="/muslim-marriage-app-with-wali/">Muslim marriage app with a walī</a></li>
+  <li><a href="/muslim-marriage-over-30/">Muslim marriage app for singles over 30</a> · <a href="/muslim-marriage-app-no-chat/">Muslim marriage app with no chat</a></li>
+  <li><a href="/muslim-marriage-app-with-wali/">Muslim marriage app with a walī</a> · <a href="/nikah-readiness-quiz/">Nikah readiness quiz</a></li>
 </ul>`,
       faq: [
         ["Can a woman join Muslim Matching during her iddah period?", "In Islam, a woman may not contract a new nikah or receive explicit proposals during her iddah waiting period. Wait until your iddah is completely finished before actively searching for a spouse, and check with a trusted scholar if unsure."],
@@ -370,13 +373,181 @@ function buildPages(IOS_LIVE) {
 <ul>
   <li><a href="/for-walis/">Muslim Matching for walīs and parents</a> &amp; <a href="/for-sisters/">For sisters</a></li>
   <li><a href="/blog/what-is-a-wali/">What is a walī in Islam?</a> &amp; <a href="/blog/first-meeting-for-marriage/">First meeting for marriage</a></li>
-  <li><a href="/glossary/khalwah/">Khalwah rules</a> · <a href="/glossary/khitbah/">Khitbah rules</a> · <a href="/glossary/qabul/">Ijab and qabul</a></li>
-  <li>Also see: <a href="/muslim-marriage-app-for-reverts/">for reverts</a> · <a href="/divorced-muslim-marriage-app/">divorced &amp; widowed</a> · <a href="/muslim-marriage-over-30/">singles over 30</a>.</li>
+  <li><a href="/glossary/khalwah/">Khalwah rules</a> · <a href="/glossary/khitbah/">Khitbah rules</a> · <a href="/glossary/qabul/">Ijab and qabul</a> · <a href="/mahr-calculator/">Mahr calculator</a></li>
+  <li>Also see: <a href="/muslim-marriage-app-no-chat/">no-chat marriage app</a> · <a href="/muslim-marriage-app-canada/">Canada</a> · <a href="/muslim-marriage-app-australia/">Australia</a> · <a href="/nikah-readiness-quiz/">nikah readiness quiz</a>.</li>
 </ul>`,
       faq: [
         ["Can a walī create an account on Muslim Matching for his daughter?", "Accounts belong to the single Muslim looking to marry (18+). The sister completes the five written stages herself, and her walī steps in at stage 5 when the brother receives his phone number to continue off the app."],
         ["Does a brother ever see the sister's personal phone number?", "No. Phone numbers, links and off-app meet-up plans are blocked inside the written answers, and at stage 5 only her walī's name and phone number are shared."],
         ["What if a revert sister does not have a Muslim father to act as walī?", `Many scholars explain that a trusted local imam or masjid leader may serve as her walī; confirm with a scholar or imam you trust. Read our dedicated guide on <a class="text-ultra underline" href="/muslim-marriage-app-for-reverts/">Muslim Matching for reverts and new Muslims</a>.`],
+      ],
+      ctaSub,
+    },
+    {
+      path: "/muslim-marriage-app-canada/",
+      crumb: "Muslim marriage app Canada",
+      faqHeading: "Questions about the Canada Muslim marriage app",
+      spot: "money_canada",
+      eyebrow: "Canada · Halal Nikah",
+      title: "Muslim Marriage App Canada: Serious Nikah Without Chat",
+      desc: "Looking for a halal Muslim marriage app in Canada? Muslim Matching has no photos and no private chat: five written stages, then her wali's number.",
+      h1: "Muslim marriage app Canada: serious nikah without photos or chat",
+      lead: "Nearly 1.8 million Muslims live across Toronto, Montréal, Ottawa, Vancouver, Calgary and Edmonton. Muslim Matching gives Canadian Muslims a calm, modest written path to her walī with zero photo swiping or endless texting.",
+      img1: "01-browse",
+      alt1: "Browsing eyeless profiles on Muslim Matching with roots, languages and deen first",
+      img2: "game-wali",
+      alt2: "The walī handoff step in Muslim Matching after completing all five written stages",
+      introAnswer: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a Muslim marriage app available across Canada (Ontario, Quebec, Alberta, British Columbia and all provinces) on ${platforms}. It uses drawn eyeless avatars with no profile photos, has zero private chat or calls, runs five structured written question stages on a 24-hour clock, and shares her walī's phone number when both confirm yes. Updated ${UPDATED_HUMAN}.</p>`,
+      sections: `
+<h2>Why Canadian Muslims want a structured alternative to photo apps</h2>
+<p>According to the 2021 Statistics Canada Census, <strong>1,775,715 Muslims</strong> live in Canada (4.9% of the population), led by Greater Toronto (626,010), Montréal (365,670), Ottawa-Gatineau (114,780), Vancouver (110,645), Calgary (100,825) and Edmonton (86,120). Across both English-speaking and French-speaking Canadian Muslim communities, serious singles often struggle with photo privacy and months wasted in open chat. See our full <a href="/blog/muslim-population-canada/">Muslim population in Canada breakdown</a>.</p>
+<ul>
+  <li><strong>Available in English, French, Arabic &amp; Urdu:</strong> Muslim Matching runs in 8 languages with one-tap bio translation, making it easy for bilingual Canadian families across Ontario, Quebec and Alberta.</li>
+  <li><strong>Built for inter-city clarity:</strong> before two families arrange flights between Toronto, Calgary or Montréal, both sides answer five written stages on relocation, work, children, prayer and <a href="/mahr-calculator/">mahr</a>.</li>
+  <li><strong>No photos and no private chat:</strong> every profile uses an eyeless avatar and every written answer is checked before sending.</li>
+</ul>
+
+<h2>How Muslim Matching works for Canadian singles</h2>
+<p class="!mt-2 !mb-1 !text-xs !text-ink/60 sm:hidden">Swipe sideways to see all columns →</p>
+<div class="cmp-wrap" tabindex="0" role="region" aria-label="How Muslim Matching works in Canada">
+  <table class="cmp cmp-3">
+    <caption class="sr-only">How Muslim Matching works in Canada</caption>
+    <thead><tr><th scope="col">Step</th><th scope="col">What happens</th><th scope="col">Included free?</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Browse</th><td>Browse eyeless profiles showing country, deen, roots and languages (5 requests every 12 hours)</td><td>Yes (Premium adds 25/12h, more filters &amp; incoming requests)</td></tr>
+      <tr><th scope="row">5 written stages</th><td>Each side picks 3 questions per round for the other across deal breakers, worldview, marriage, lifestyle and next steps</td><td>Yes, on every mutual match</td></tr>
+      <tr><th scope="row">Walī handoff</th><td>If both confirm yes after stage 5, the brother receives her walī's number</td><td>Yes</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Honest note on Canadian member size (who should pick another app)</h2>
+<p>Muslim Matching is newer and smaller than giant photo-swipe apps. You are more likely to see nearby profiles in Toronto, Montréal, Ottawa and Calgary than in smaller Canadian towns, so many members run Muslim Matching alongside local masjid matchmakers or larger apps. Compare options transparently on our <a href="/compare-muslim-marriage-apps/">Muslim marriage apps comparison</a>.</p>
+
+<h2>Canadian Muslim resources &amp; tools</h2>
+<ul>
+  <li><a href="/blog/muslim-population-canada/">Muslim population in Canada (105 cities &amp; provinces)</a></li>
+  <li><a href="/ramadan-2027/toronto/">Ramadan 2027 Toronto</a> · <a href="/ramadan-2027/montreal/">Montreal</a> · <a href="/ramadan-2027/ottawa/">Ottawa</a> · <a href="/ramadan-2027/calgary/">Calgary</a> · <a href="/ramadan-2027/edmonton/">Edmonton</a></li>
+  <li>Free tools: <a href="/mahr-calculator/">Mahr calculator</a> · <a href="/nikah-readiness-quiz/">Nikah readiness quiz</a> · <a href="/blog/muslim-marriage-cv/">Marriage CV maker</a></li>
+  <li>Also see: <a href="/muslim-marriage-app-usa/">Muslim marriage app USA</a> and <a href="/muslim-marriage-app-uk/">Muslim marriage app UK</a>.</li>
+</ul>`,
+      faq: [
+        ["Does Muslim Matching support French for Muslims in Quebec and Montréal?", "Yes. Muslim Matching works in 8 languages including French, English, Arabic and Urdu, and member bios include one-tap translation."],
+        ["Can Canadian Muslims match with practising spouses in the US or UK?", "Yes. Profiles show country of residence and Stage 1 (Deal breakers) covers relocation and hijra upfront so both sides agree early."],
+        ["Is Muslim Matching free to use in Canada?", "Browsing, sending 5 requests every 12 hours, completing all five written stages on a mutual match and reaching her walī's number are free. Premium is optional."],
+      ],
+      ctaSub,
+    },
+    {
+      path: "/muslim-marriage-app-australia/",
+      crumb: "Muslim marriage app Australia",
+      faqHeading: "Questions about the Australia Muslim marriage app",
+      spot: "money_australia",
+      eyebrow: "Australia · Halal Nikah",
+      title: "Muslim Marriage App Australia: Halal Nikah Without Chat",
+      desc: "Looking for a halal Muslim marriage app in Australia? Muslim Matching skips photos and private chat: five written stages on deal breakers, then her wali.",
+      h1: "Muslim marriage app Australia: modest vetting without photo swiping",
+      lead: "Over 813,000 Muslims live across Sydney, Melbourne, Perth, Brisbane and Adelaide, mostly in close-knit communities where privacy matters. Muslim Matching keeps photos and private chat out of your marriage search.",
+      img1: "03-full-profile",
+      alt1: "Full Muslim Matching profile showing roots, prayer practice and life goals without a face photo",
+      img2: "game-ask",
+      alt2: "Choosing written marriage questions in Muslim Matching across five stages",
+      introAnswer: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a Muslim marriage app available across Australia (NSW, Victoria, WA, Queensland, South Australia and ACT) on ${platforms}. Every profile uses an eyeless avatar with zero face photos, there is no open chat or calling, matches complete five written question stages starting with deal breakers, and the brother receives her walī's number once both say yes. Updated ${UPDATED_HUMAN}.</p>`,
+      sections: `
+<h2>Why Australian Muslims care deeply about privacy &amp; structure</h2>
+<p>In the 2021 ABS Census, <strong>813,392 Muslims</strong> lived in Australia (3.2% of the country), with nearly three in four living in Sydney (329,566) and Melbourne (258,250), alongside growing communities in Perth (62,899), Brisbane (46,604) and Adelaide (38,597). Because Australian Muslim communities are tight-knit, many sisters avoid uploading photos on public apps. See our full <a href="/blog/muslim-population-australia/">Muslim population in Australia breakdown</a>.</p>
+<ul>
+  <li><strong>Zero profile photos:</strong> browse eyeless avatars built from real look facts, with no face pictures exposed to local circles.</li>
+  <li><strong>Clear written answers across interstate distances:</strong> whether you are vetting someone in Western Sydney, Northern Melbourne, Perth or Brisbane, both sides answer five written stages before families invest in travel.</li>
+  <li><strong>24-hour response clock:</strong> stops aimless texting and moves serious matches cleanly to her <a href="/blog/what-is-a-wali/">walī</a>.</li>
+</ul>
+
+<h2>How Muslim Matching works for Australian brothers and sisters</h2>
+<p class="!mt-2 !mb-1 !text-xs !text-ink/60 sm:hidden">Swipe sideways to see all columns →</p>
+<div class="cmp-wrap" tabindex="0" role="region" aria-label="How Muslim Matching works in Australia">
+  <table class="cmp cmp-3">
+    <caption class="sr-only">How Muslim Matching works in Australia</caption>
+    <thead><tr><th scope="col">Step</th><th scope="col">What happens</th><th scope="col">Included free?</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Browse</th><td>Browse eyeless profiles showing country, deen, roots and languages (5 requests every 12 hours)</td><td>Yes (Premium adds 25/12h, more filters &amp; incoming requests)</td></tr>
+      <tr><th scope="row">5 written stages</th><td>Each side picks 3 questions per round for the other on deal breakers, deen, roles, lifestyle and next steps</td><td>Yes, on every mutual match</td></tr>
+      <tr><th scope="row">Walī handoff</th><td>When both confirm yes after stage 5, the brother receives her walī's phone number</td><td>Yes</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Honest note on Australian member size (who should pick another app)</h2>
+<p>Muslim Matching is a new, smaller app compared with established global photo apps. Right now you will see fewer local Australian profiles than on a giant app, so we recommend running Muslim Matching alongside your local Sydney, Melbourne, Perth or Brisbane masjid networks. Compare options honestly on our <a href="/compare-muslim-marriage-apps/">Muslim marriage apps comparison</a>.</p>
+
+<h2>Australian Muslim guides &amp; tools</h2>
+<ul>
+  <li><a href="/blog/muslim-population-australia/">Muslim population in Australia (cities &amp; 202 council areas)</a></li>
+  <li><a href="/ramadan-2027/sydney/">Ramadan 2027 Sydney</a> · <a href="/ramadan-2027/melbourne/">Melbourne</a> · <a href="/ramadan-2027/perth/">Perth</a> · <a href="/ramadan-2027/brisbane/">Brisbane</a></li>
+  <li>Free tools: <a href="/mahr-calculator/">Mahr calculator</a> · <a href="/nikah-readiness-quiz/">Nikah readiness quiz</a> · <a href="/iddah-calculator/">Iddah calculator</a></li>
+  <li>Also see: <a href="/muslim-marriage-app-uk/">Muslim marriage app UK</a> and <a href="/muslim-marriage-app-canada/">Muslim marriage app Canada</a>.</li>
+</ul>`,
+      faq: [
+        ["Does Muslim Matching work across Sydney, Melbourne, Perth, Brisbane and Adelaide?", IOS_LIVE ? "Yes. Anyone 18+ across Australia can use Muslim Matching on iPhone, Android or in any browser at app.muslim-matching.com." : "Yes. Anyone 18+ across Australia can use Muslim Matching on Android or in any mobile or desktop browser at app.muslim-matching.com."],
+        ["Does Muslim Matching show my suburb or exact city in Australia?", "No. The app asks for country only and never tracks GPS location, protecting your privacy in close-knit local communities."],
+        ["Is Muslim Matching free to start in Australia?", "Yes. Browsing, 5 requests every 12 hours, all five written stages on a mutual match and reaching her walī's number are free. Premium is optional."],
+      ],
+      ctaSub,
+    },
+    {
+      path: "/muslim-marriage-app-no-chat/",
+      crumb: "Muslim marriage app with no chat",
+      faqHeading: "Questions about a Muslim marriage app with no chat",
+      spot: "money_nochat",
+      eyebrow: "No Open Chat · End the Talking Stage",
+      title: "Muslim Marriage App With No Chat: End the Talking Stage",
+      desc: "Done with months of halal-branded texting that goes nowhere? Muslim Matching has zero chat or calls: five written question stages, then her wali.",
+      h1: "A Muslim marriage app with no chat: end the talking stage for good",
+      lead: "Open chat is where serious Muslims lose months to emotional attachment, dry small talk and ghosting. Muslim Matching removes chat and calls completely so every match answers real marriage questions and reaches a clear decision.",
+      img1: "game-map",
+      alt1: "Five structured vetting stages replacing open chat in Muslim Matching",
+      img2: "game-notes",
+      alt2: "Color-coded written answer notes in Muslim Matching for reviewing compatibility",
+      introAnswer: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a Muslim marriage app built with zero private chat, zero voice notes and zero video calls. Instead of an open chat box, every match progresses through five written question stages (deal breakers, worldview, marriage views, lifestyle, next steps) on a 24-hour move clock, ending with her walī's phone number when both confirm yes. Updated ${UPDATED_HUMAN}.</p>`,
+      sections: `
+<h2>Why open chat ruins halal marriage searches</h2>
+<p>Most practising Muslims do not fail to get married because they cannot send messages. They burn out because open chat rewards daily texting ("how was your day?") while letting both sides avoid hard deal breakers for months, opening the door to <a href="/glossary/fitna/">fitna</a> and emotional <a href="/glossary/khalwah/">khalwah</a> before her <a href="/blog/what-is-a-wali/">walī</a> even knows the other person exists.</p>
+<ul>
+  <li><strong>No chat box exists in the product:</strong> you cannot drift into midnight messaging because there is no free-form chat feature to turn on.</li>
+  <li><strong>Each side picks 3 questions per round:</strong> you choose from gender-specific marriage question banks (or write your own) for your match to answer, and you never answer your own questions.</li>
+  <li><strong>Automated safety check on every reply:</strong> phone numbers, links, flirting and off-app meet-up plans are blocked before an answer is delivered.</li>
+  <li><strong>24-hour move clock:</strong> if someone stops engaging, the match closes automatically instead of dragging on for weeks.</li>
+</ul>
+
+<h2>Open chat apps vs Muslim Matching's 5 written stages</h2>
+<p class="!mt-2 !mb-1 !text-xs !text-ink/60 sm:hidden">Swipe sideways to see all columns →</p>
+<div class="cmp-wrap" tabindex="0" role="region" aria-label="Open chat apps compared with Muslim Matching's written stages">
+  <table class="cmp cmp-3">
+    <caption class="sr-only">Open chat apps compared with Muslim Matching's written stages</caption>
+    <thead><tr><th scope="col">Feature</th><th scope="col">Open-chat marriage apps</th><th scope="col">Muslim Matching (no chat)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Messaging</th><td>Unlimited private text, voice notes &amp; video calls</td><td>No chat, no voice notes, no calls: written Q&amp;A stages only</td></tr>
+      <tr><th scope="row">Deal breakers</th><td>Often avoided for weeks to keep chat polite</td><td>Forced into Stage 1 before anything else</td></tr>
+      <tr><th scope="row">Accountability</th><td>Easy to ghost or juggle 10 casual chats</td><td>24-hour clock per move; private rating notes</td></tr>
+      <tr><th scope="row">End point</th><td>Unclear; many chats fade out after months</td><td>Brother receives her walī's number after stage 5</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Who Muslim Matching is for, and who should pick another app</h2>
+<p>Muslim Matching is designed for practising brothers and sisters who want to decide fast and modestly without casual chatting, photo swiping or endless small talk. Browsing, five requests every 12 hours, all five written stages on a mutual match and reaching her walī's number are free; Premium is optional.</p>
+<p>If you prefer free-form back-and-forth messaging or want a large photo directory, pick a chat-based app instead. See our honest side-by-side <a href="/compare-muslim-marriage-apps/">comparison of 9 Muslim marriage apps</a>.</p>
+
+<h2>Tools &amp; guides to prepare before vetting</h2>
+<ul>
+  <li><a href="/nikah-readiness-quiz/">Take the 2-minute nikah readiness quiz</a> · <a href="/mahr-calculator/">Mahr calculator</a></li>
+  <li><a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a></li>
+  <li><a href="/muslim-marriage-app-no-photos/">Muslim marriage app without photos</a> · <a href="/muslim-marriage-app-with-wali/">Muslim marriage app with a walī</a></li>
+  <li><a href="/halal-dating/">What to do instead of halal dating</a> · <a href="/glossary/khalwah/">Khalwah in Islam</a></li>
+</ul>`,
+      faq: [
+        ["How do you actually get to know someone without private chat?", "Through five focused written stages: deal breakers, worldview, marriage views, lifestyle and next steps. Each round you pick 3 specific questions for the other person to answer, read their written replies, and rate them privately before deciding to involve her walī."],
+        ["Can we ask follow-up questions if an answer needs clarity?", "Yes. At the end of a round you can choose one more round of 3 questions inside the same stage before moving on to the next stage."],
+        ["What happens if someone tries to sneak their phone number or Instagram into an answer?", "Every written answer is checked before delivery; phone numbers, links, flirting and off-app meet-up plans are blocked automatically."],
       ],
       ctaSub,
     },

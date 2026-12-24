@@ -172,7 +172,7 @@ function buildWorldPopulationHub(helpers) {
     </div>
 
     <h2>Using this data to plan your marriage search</h2>
-    <p>Knowing where Muslim communities live helps when you are realistic about location, travel and <a href="/glossary/kafaah/">compatibility</a>. Explore our country app guides for the <a href="/muslim-marriage-app-uk/">UK</a> and <a href="/muslim-marriage-app-usa/">USA</a>, or pair our local data with our <a href="/blog/ramadan-2027/">Ramadan 2027 calendar</a>, <a href="/hijri-date-today/">Hijri date today</a>, <a href="/dua-for-marriage/">authentic duas for marriage</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>
+    <p>Knowing where Muslim communities live helps when you are realistic about location, travel and <a href="/glossary/kafaah/">compatibility</a>. Explore our country app guides for the <a href="/muslim-marriage-app-uk/">UK</a>, <a href="/muslim-marriage-app-usa/">USA</a>, <a href="/muslim-marriage-app-canada/">Canada</a> and <a href="/muslim-marriage-app-australia/">Australia</a>, or pair our local data with our <a href="/blog/ramadan-2027/">Ramadan 2027 calendar</a>, <a href="/hijri-date-today/">Hijri date today</a>, <a href="/dua-for-marriage/">authentic duas for marriage</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>
   </div>
 </section>
 
@@ -267,7 +267,7 @@ function buildDuaForMarriagePage(helpers) {
     <p>Making dua goes hand in hand with taking practical halal steps. While you ask Allah for a spouse:</p>
     <ol>
       <li><strong>Keep your search clean from <a href="/glossary/fitna/">fitna</a> and <a href="/glossary/khalwah/">khalwah</a>.</strong> Even during <a href="/glossary/khitbah/">khitbah</a> (engagement), do not ask Allah for barakah while disobeying Him in private chats.</li>
-      <li><strong>Prepare your real deal breakers.</strong> Read our <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a> and build a clear profile with our <a href="/blog/muslim-marriage-cv/">free marriage CV maker</a>.</li>
+      <li><strong>Prepare your real deal breakers.</strong> Read our <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>, take our <a href="/nikah-readiness-quiz/">nikah readiness quiz</a> and build a clear profile with our <a href="/blog/muslim-marriage-cv/">free marriage CV maker</a>.</li>
       <li><strong>Involve family and pray <a href="/blog/istikhara/">istikhāra</a></strong> once you have a real match in front of you. See <a href="/blog/how-to-find-a-muslim-husband/">how to find a Muslim husband</a>, <a href="/blog/how-to-find-a-muslim-wife/">how to find a Muslim wife</a>, and our <a href="/blog/nikah-dua/">guide to nikah ceremony duas</a>.</li>
     </ol>
   </div>
@@ -615,7 +615,7 @@ ${ayahCard("30:21")}
   <li><strong>Sadaq is NOT sadaqah:</strong> <em>sadaqah</em> is voluntary charity given to those in need; <em>sadaq</em> is the bride's lawful right in marriage.</li>
 </ul>
 <h2>Prompt and deferred sadaq</h2>
-<p>Couples can agree to pay the entire sadaq at the <a href="/blog/nikah-ceremony/">nikah ceremony</a> (prompt), or pay part at nikah and record the rest as deferred in the <a href="/blog/nikah-nama/">nikah nama</a>. Keeping the sadaq reasonable and within the groom's real ability follows the Sunnah of making marriage easy. Read our full guide to <a href="/blog/mahr-islam/">mahr in Islam</a> for examples and rules.</p>`,
+<p>Couples can agree to pay the entire sadaq at the <a href="/blog/nikah-ceremony/">nikah ceremony</a> (prompt), or pay part at nikah and record the rest as deferred in the <a href="/blog/nikah-nama/">nikah nama</a>. Plan your exact split with our free <a href="/mahr-calculator/">mahr calculator</a>, and read our full guide to <a href="/blog/mahr-islam/">mahr in Islam</a> for examples and rules.</p>`,
     faq: [
       ["Is there a fixed minimum or maximum for sadaq?", "Islam sets no fixed global amount. It must have real value and be freely agreed by the bride, while the Sunnah encourages ease and moderation rather than debt."],
       ["Does a wife return her sadaq if the husband divorces her?", `No. After a consummated marriage, a wife keeps her full sadaq if the husband pronounces <a class="text-ultra underline" href="/glossary/talaq/">talaq</a>. She only returns it in <a class="text-ultra underline" href="/glossary/khula/">khula</a> if she initiates separation.`],
