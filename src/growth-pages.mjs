@@ -15,6 +15,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { WAVE2_GLOSSARY_TERMS } from "./wave2-pages.mjs";
 import { WAVE6_GLOSSARY_TERMS } from "./wave6-glossary.mjs";
+import { WAVE9_GLOSSARY_TERMS } from "./wave9-glossary.mjs";
 
 const DIR = dirname(fileURLToPath(import.meta.url));
 const TIMES = JSON.parse(readFileSync(join(DIR, "ramadan-2027-times.json"), "utf8"));
@@ -31,7 +32,7 @@ const TZ_LABEL = {
   "America/Winnipeg": "Central Time (UTC-5, permanent)",
   "America/Phoenix": "Mountain Standard Time (MST)",
   "America/Denver": "Mountain Standard Time (MST)",
-  "America/Edmonton": "Mountain Standard Time (MST)",
+  "America/Edmonton": "Alberta Time (UTC-6, permanent)",
   "America/Los_Angeles": "Pacific Time (PST)",
   "America/Vancouver": "Pacific Time (UTC-7, permanent)",
   "Europe/London": "UK Time (GMT)",
@@ -236,12 +237,12 @@ export const CITY_GROUPS = [
       },
       {
         name: "Calgary", slug: "calgary", country: "Canada",
-        localNote: "Calgary's high northern latitude on Mountain Standard Time makes early February fasts relatively short, stretching by over an hour and forty minutes between Day 1 and Eid al-Fitr.",
+        localNote: "Following Alberta's move to permanent Alberta Time (UTC-6), Calgary's sunrise and iftar sit an hour later on the clock in early February, with total fasting hours stretching by over an hour and forty minutes between Day 1 and Eid al-Fitr.",
         communityHtml: `Explore our <a href="/muslim-marriage-app-canada/">Canada Muslim marriage app guide</a>, <a href="/blog/muslim-population-canada/">Muslims in Canada</a>, or <a href="/mahr-calculator/">free mahr calculator</a>.`,
       },
       {
         name: "Edmonton", slug: "edmonton", country: "Canada",
-        localNote: "As one of Canada's northernmost major Muslim communities, Edmonton sees rapid daylight growth across February and early March on Mountain Standard Time, finishing before clocks spring forward on 14 March.",
+        localNote: "As one of Canada's northernmost major Muslim communities on Alberta's permanent UTC-6 (Alberta Time), Edmonton sees rapid daylight growth across February and early March without a seasonal clock change.",
         communityHtml: `Explore our <a href="/muslim-marriage-app-canada/">Canada Muslim marriage app guide</a>, <a href="/blog/muslim-population-canada/">Muslims in Canada</a>, or <a href="/dua-for-marriage/">authentic duas for marriage</a>.`,
       },
       {
@@ -736,7 +737,12 @@ function buildRamadanCitiesHub(helpers) {
       <a href="/laylatul-qadr-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Laylatul Qadr 2027</a>
       <a href="/zakat-al-fitr-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Zakat al-Fitr 2027</a>
       <a href="/zakat-calculator/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Zakat calculator</a>
-      <a href="/eid-al-fitr-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Eid al-Fitr 2027 (30 cities)</a>
+      <a href="/eid-al-fitr-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Eid al-Fitr 2027 (50 cities)</a>
+      <a href="/eid-al-fitr-2027-sunnah-checklist/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Eid Sunnah checklist</a>
+      <a href="/quran-khatam-calculator/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Qur'an Khatam tracker</a>
+      <a href="/fidyah-and-kaffarah-calculator/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Fidyah &amp; Kaffarah</a>
+      <a href="/ramadan-2027-last-10-nights/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Last 10 nights 2027</a>
+      <a href="/ramadan-2027-fasting-rules/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Fasting rules</a>
       <a href="/eid-al-adha-2027-prayer-times/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Eid al-Adha 2027</a>
       <a href="/hijri-date-today/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Hijri date today</a>
     </div>
@@ -1425,6 +1431,7 @@ function buildGlossaryHub(helpers) {
     ...GLOSSARY_TERMS.map((t) => ({ term: t.term, arabic: t.arabic, href: t.path, desc: t.short })),
     ...WAVE2_GLOSSARY_TERMS.map((t) => ({ term: t.term, arabic: t.arabic, href: t.path, desc: t.short })),
     ...WAVE6_GLOSSARY_TERMS.map((t) => ({ term: t.term, arabic: t.arabic, href: t.path, desc: t.short })),
+    ...WAVE9_GLOSSARY_TERMS.map((t) => ({ term: t.term, arabic: t.arabic, href: t.path, desc: t.short })),
     ...EXISTING_GLOSSARY_LINKS.map(([term, arabic, href, desc]) => ({ term, arabic, href, desc })),
   ].sort((a, b) => a.term.localeCompare(b.term));
 
@@ -1473,8 +1480,8 @@ function buildGlossaryHub(helpers) {
     <ul>
       <li><a href="/nikah-checklist/">Interactive nikah checklist</a>, <a href="/nikah-question-generator/">halal marriage question generator</a> and <a href="/wali-intro-template/">walī intro template</a>.</li>
       <li><a href="/nikah-nama-conditions-builder/">Nikah nama conditions builder</a>, <a href="/nikah-speech-template/">nikah speech builder</a>, <a href="/nikah-budget-calculator/">nikah budget calculator</a>, <a href="/islamic-marriage-compatibility-quiz/">deal-breaker check</a> and <a href="/mahram-checker/">interactive Islamic mahram checker</a>.</li>
-      <li><a href="/zakat-calculator/">Zakat calculator</a>, <a href="/missed-fasts-calculator/">missed fasts (Qada) tracker</a>, <a href="/ramadan-2027-countdown/">Ramadan 2027 countdown</a>, <a href="/suhoor-and-iftar-duas/">suhoor &amp; iftar duas</a>, <a href="/zakat-al-fitr-2027/">Zakat al-Fitr 2027</a>, <a href="/laylatul-qadr-2027/">Laylatul Qadr 2027</a>, <a href="/taraweeh-2027/">Taraweeh 2027</a>, <a href="/eid-al-fitr-2027/">Eid al-Fitr 2027</a> and <a href="/eid-al-adha-2027-prayer-times/">Eid al-Adha 2027</a>.</li>
-      <li><a href="/rights-of-husband-and-wife-in-islam/">Rights of husband &amp; wife</a>, <a href="/muslim-marriage-red-flags/">9 marriage red flags</a>, <a href="/halal-engagement-rules-in-islam/">halal engagement rules</a>, <a href="/how-to-involve-parents-in-muslim-marriage/">involving parents</a>, <a href="/marrying-a-divorced-muslim/">marrying a divorced Muslim</a>, <a href="/long-distance-muslim-marriage-vetting/">long-distance vetting</a>, <a href="/muslim-marriage-biodata-examples/">biodata examples</a>, <a href="/shawwal-marriage-in-islam/">Shawwal marriage</a>, <a href="/revert-muslim-nikah-guide/">revert nikah guide</a> and legal nikah guides (<a href="/blog/is-a-nikah-legally-binding-in-uk/">UK</a>, <a href="/is-a-nikah-legally-binding-in-usa/">USA</a>, <a href="/is-a-nikah-legally-binding-in-canada/">Canada</a>, <a href="/is-a-nikah-legally-binding-in-australia/">Australia</a>, <a href="/is-a-nikah-legally-binding-in-europe/">Europe</a>).</li>
+      <li><a href="/zakat-calculator/">Zakat calculator</a>, <a href="/fidyah-and-kaffarah-calculator/">Fidyah &amp; Kaffarah calculator</a>, <a href="/quran-khatam-calculator/">Qur'an Khatam tracker</a>, <a href="/missed-fasts-calculator/">missed fasts (Qada) tracker</a>, <a href="/ramadan-2027-countdown/">Ramadan 2027 countdown</a>, <a href="/ramadan-2027-last-10-nights/">Last 10 nights 2027</a>, <a href="/ramadan-2027-fasting-rules/">Ramadan fasting rules</a>, <a href="/suhoor-and-iftar-duas/">suhoor &amp; iftar duas</a>, <a href="/zakat-al-fitr-2027/">Zakat al-Fitr 2027</a>, <a href="/laylatul-qadr-2027/">Laylatul Qadr 2027</a>, <a href="/taraweeh-2027/">Taraweeh 2027</a>, <a href="/eid-al-fitr-2027/">Eid al-Fitr 2027 (50 cities)</a>, <a href="/eid-al-fitr-2027-sunnah-checklist/">Eid Sunnah checklist</a> and <a href="/eid-al-adha-2027-prayer-times/">Eid al-Adha 2027</a>.</li>
+      <li><a href="/rights-of-husband-and-wife-in-islam/">Rights of husband &amp; wife</a>, <a href="/living-with-in-laws-in-islam/">living with in-laws</a>, <a href="/islamic-marriage-finances-guide/">Islamic marriage finances</a>, <a href="/islamic-premarital-checklist/">pre-nikah checklist</a>, <a href="/remarriage-for-muslim-women/">remarriage for Muslim women</a>, <a href="/walimah-rules-in-islam/">walimah rules</a>, <a href="/nikah-witnesses-rules-in-islam/">nikah witnesses</a>, <a href="/muslim-marriage-questions-for-wali/">25 questions for a walī</a>, <a href="/questions-to-ask-her-wali/">how to talk to her walī</a>, <a href="/istikhara-decision-journal/">istikhāra decision worksheet</a>, <a href="/muslim-marriage-red-flags/">9 marriage red flags</a>, <a href="/halal-engagement-rules-in-islam/">halal engagement rules</a>, <a href="/how-to-involve-parents-in-muslim-marriage/">involving parents</a>, <a href="/marrying-a-divorced-muslim/">marrying a divorced Muslim</a>, <a href="/long-distance-muslim-marriage-vetting/">long-distance vetting</a>, <a href="/muslim-marriage-biodata-examples/">biodata examples</a>, <a href="/shawwal-marriage-in-islam/">Shawwal marriage</a>, <a href="/revert-muslim-nikah-guide/">revert nikah guide</a> and legal nikah guides (<a href="/blog/is-a-nikah-legally-binding-in-uk/">UK</a>, <a href="/is-a-nikah-legally-binding-in-usa/">USA</a>, <a href="/is-a-nikah-legally-binding-in-canada/">Canada</a>, <a href="/is-a-nikah-legally-binding-in-australia/">Australia</a>, <a href="/is-a-nikah-legally-binding-in-europe/">Europe</a>).</li>
       <li><a href="/mahr-calculator/">Mahr calculator &amp; nikah nama split planner</a>, <a href="/nikah-readiness-quiz/">nikah readiness quiz</a> and <a href="/iddah-calculator/">iddah calculator</a>.</li>
       <li><a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a> and <a href="/blog/muslim-marriage-cv/">free Muslim marriage CV maker</a>.</li>
       <li><a href="/hijri-date-today/">Live Hijri date today and Islamic calendar 2027</a> and <a href="/ramadan-2027/">Ramadan 2027 timetables for ${ALL_CITIES.length} cities</a>.</li>
@@ -1528,7 +1535,7 @@ function buildGlossaryTermPage(t, helpers) {
     <h2>Related terms and guides</h2>
     <ul>
       ${t.related.map(([h, label]) => `<li><a href="${h}">${label}</a></li>`).join("\n      ")}
-      <li><a href="/glossary/">See all 34 terms in the Islamic marriage glossary</a></li>
+      <li><a href="/glossary/">See all 44 terms in the Islamic marriage glossary</a></li>
     </ul>
   </div>
 </section>

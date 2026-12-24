@@ -686,7 +686,7 @@ function buildWave2GlossaryTerm(t, helpers) {
     <h2>Related terms and guides</h2>
     <ul>
       ${t.related.map(([h, label]) => `<li><a href="${h}">${label}</a></li>`).join("\n      ")}
-      <li><a href="/glossary/">See all 34 terms in the Islamic marriage glossary</a></li>
+      <li><a href="/glossary/">See all 44 terms in the Islamic marriage glossary</a></li>
     </ul>
   </div>
 </section>

@@ -1,4 +1,4 @@
-// Wave 7 & Wave 8 Compounding Engine: Eid al-Fitr 2027 Hub + 30 Major City Prayer-Window Guides (31 pages)
+// Wave 7, Wave 8 & Wave 9 Compounding Engine: Eid al-Fitr 2027 Hub + 50 Major City Prayer-Window Guides (51 pages)
 // All Fajr & Sunrise times read dynamically from verified src/ramadan-2027-times.json (AlAdhan, Feb-Mar 2027).
 // Eid prayer window begins ~15 minutes after sunrise (once the sun rises a spear's length above the horizon)
 // and extends until just before solar zenith (Dhuhr). Exact jama'ah times are set by each local masjid.
@@ -14,8 +14,8 @@ import { fileURLToPath } from "node:url";
 
 const DIR = dirname(fileURLToPath(import.meta.url));
 const TIMES = JSON.parse(readFileSync(join(DIR, "ramadan-2027-times.json"), "utf8"));
-const UPDATED = "2026-12-24";
-const UPDATED_HUMAN = "24 December 2026";
+const UPDATED = "2026-12-25";
+const UPDATED_HUMAN = "25 December 2026";
 
 function addMins(hhmm, delta) {
   const [h, m] = hhmm.split(":").map(Number);
@@ -174,6 +174,107 @@ export const EID_CITIES = [
     moneyHref: "/muslim-marriage-app/", moneyLabel: "Muslim Matching marriage app",
     localNote: "Malaysia's Keeper of the Rulers' Seal announces Hari Raya Aidilfitri (Eid al-Fitr) officially on the evening of 29 Ramadan. Masjids across Kuala Lumpur typically begin Solat Sunat Aidilfitri around 08:00 to 08:30 MYT after 07:22 sunrise.",
   },
+  // ── Wave 9 Expansion: +20 Verified Eid al-Fitr 2027 Cities (30 -> 50 Milestone) ──
+  {
+    name: "Luton", slug: "luton", country: "UK", tzLabel: "UK Time (GMT)",
+    moneyHref: "/muslim-marriage-app-uk/", moneyLabel: "UK Muslim marriage app guide",
+    localNote: "Across Luton (including Bury Park and Central Mosque), masjids announce Tuesday 9 March or Wednesday 10 March after 29 Ramadan sighting on GMT, with 9 March sunrise at 06:30 opening the earliest Eid prayer window around 06:45.",
+  },
+  {
+    name: "Sheffield", slug: "sheffield", country: "UK", tzLabel: "UK Time (GMT)",
+    moneyHref: "/muslim-marriage-app-uk/", moneyLabel: "UK Muslim marriage app guide",
+    localNote: "Sheffield's major mosques and South Yorkshire Islamic centres run consecutive morning Eid prayers on GMT (9 March sunrise 06:36, earliest window around 06:51) before Britain's late-March clock change.",
+  },
+  {
+    name: "Cardiff", slug: "cardiff", country: "UK", tzLabel: "UK Time (GMT)",
+    moneyHref: "/muslim-marriage-app-uk/", moneyLabel: "UK Muslim marriage app guide",
+    localNote: "Across Cardiff and South Wales, Dar Ul-Isra, Noor El-Islam and community park venues run morning Eid prayers on GMT, with 9 March sunrise at 06:41 opening the earliest window around 06:56.",
+  },
+  {
+    name: "Edinburgh", slug: "edinburgh", country: "UK", tzLabel: "UK Time (GMT)",
+    moneyHref: "/muslim-marriage-app-uk/", moneyLabel: "UK Muslim marriage app guide",
+    localNote: "Edinburgh Central Mosque and local Scottish centres host multiple morning Eid jama'ahs on GMT (9 March sunrise 06:45, earliest prayer window around 07:00).",
+  },
+  {
+    name: "Nottingham", slug: "nottingham", country: "UK", tzLabel: "UK Time (GMT)",
+    moneyHref: "/muslim-marriage-app-uk/", moneyLabel: "UK Muslim marriage app guide",
+    localNote: "Nottingham's mosques and East Midlands Islamic centres schedule staggered morning Eid prayers on GMT, with 9 March sunrise at 06:34 opening the earliest Eid window around 06:49.",
+  },
+  {
+    name: "Boston", slug: "boston", country: "USA", tzLabel: "Eastern Time (EST)",
+    moneyHref: "/muslim-marriage-app-usa/", moneyLabel: "US Muslim marriage app guide",
+    localNote: "Greater Boston's ISBCC (Roxbury), Islamic Society of Boston (Cambridge) and suburban masjids run multiple Eid shifts on Eastern Standard Time (9 March sunrise 06:07, earliest window around 06:22) before the 14 March US clock change.",
+  },
+  {
+    name: "Minneapolis", slug: "minneapolis", country: "USA", tzLabel: "Central Time (CST)",
+    moneyHref: "/muslim-marriage-app-usa/", moneyLabel: "US Muslim marriage app guide",
+    localNote: "Minneapolis-St. Paul hosts large stadium and masjid Eid congregations across the Twin Cities on Central Standard Time, with 9 March sunrise at 06:37 opening the earliest prayer window around 06:52.",
+  },
+  {
+    name: "Seattle", slug: "seattle", country: "USA", tzLabel: "Pacific Time (PST)",
+    moneyHref: "/muslim-marriage-app-usa/", moneyLabel: "US Muslim marriage app guide",
+    localNote: "Across Seattle, Bellevue, Redmond and Tacoma, Pacific Northwest mosques hold indoor and convention-centre Eid prayers on Pacific Standard Time (9 March sunrise 06:34, earliest window around 06:49) before the 14 March clock change.",
+  },
+  {
+    name: "Miami", slug: "miami", country: "USA", tzLabel: "Eastern Time (EST)",
+    moneyHref: "/muslim-marriage-app-usa/", moneyLabel: "US Muslim marriage app guide",
+    localNote: "South Florida mosques across Miami, Broward and Palm Beach schedule morning Eid prayers on Eastern Standard Time, with 9 March sunrise at 06:36 opening the earliest Eid window around 06:51.",
+  },
+  {
+    name: "San Diego", slug: "san-diego", country: "USA", tzLabel: "Pacific Time (PST)",
+    moneyHref: "/muslim-marriage-app-usa/", moneyLabel: "US Muslim marriage app guide",
+    localNote: "San Diego's Islamic Center of San Diego and community park venues run early morning Eid prayers on Pacific Standard Time (9 March sunrise 06:07, earliest window around 06:22).",
+  },
+  {
+    name: "Calgary", slug: "calgary", country: "Canada", tzLabel: "Permanent Alberta Time (UTC-6)",
+    moneyHref: "/muslim-marriage-app-canada/", moneyLabel: "Canada Muslim marriage app guide",
+    localNote: "Following Alberta's permanent UTC-6 (Alberta Time), 9 March sunrise in Calgary falls at 08:04, opening the earliest Eid prayer window around 08:19 across major mosques and convention centres.",
+  },
+  {
+    name: "Vancouver", slug: "vancouver", country: "Canada", tzLabel: "Permanent Pacific Time (UTC-7)",
+    moneyHref: "/muslim-marriage-app-canada/", moneyLabel: "Canada Muslim marriage app guide",
+    localNote: "Following British Columbia's permanent Pacific Time (UTC-7), 9 March sunrise in Metro Vancouver falls at 07:39, opening the earliest Eid prayer window around 07:54 across Vancouver, Burnaby, Surrey and Richmond mosques.",
+  },
+  {
+    name: "Perth", slug: "perth", country: "Australia", tzLabel: "Australian Western Standard Time (AWST)",
+    moneyHref: "/muslim-marriage-app-australia/", moneyLabel: "Australia Muslim marriage app guide",
+    localNote: "Perth mosques and Western Australian Islamic councils confirm Eid al-Fitr after 29 Ramadan sunset, with 9 March sunrise at 06:12 on AWST opening the earliest Eid window around 06:27.",
+  },
+  {
+    name: "Brisbane", slug: "brisbane", country: "Australia", tzLabel: "Australian Eastern Standard Time (AEST)",
+    moneyHref: "/muslim-marriage-app-australia/", moneyLabel: "Australia Muslim marriage app guide",
+    localNote: "Across Brisbane, Kuraby and Logan, mosques hold early morning Eid prayers on AEST (no daylight saving in Queensland), with 9 March sunrise at 05:45 opening the earliest prayer window around 06:00.",
+  },
+  {
+    name: "Brussels", slug: "brussels", country: "Belgium", tzLabel: "Central European Time (CET)",
+    moneyHref: "/muslim-marriage-app-europe/", moneyLabel: "European Muslim marriage app guide",
+    localNote: "Brussels mosques (including the Great Mosque of Brussels and local community centres) hold morning Eid prayers on Central European Time prior to Europe's 28 March clock change, with 9 March sunrise at 07:10.",
+  },
+  {
+    name: "Vienna", slug: "vienna", country: "Austria", tzLabel: "Central European Time (CET)",
+    moneyHref: "/muslim-marriage-app-europe/", moneyLabel: "European Muslim marriage app guide",
+    localNote: "Vienna's Islamic Centre (Islamisches Zentrum Wien) and Austrian Muslim associations schedule morning Eid prayers on CET, with 9 March sunrise at 06:21 opening the earliest Eid window around 06:36.",
+  },
+  {
+    name: "Zurich", slug: "zurich", country: "Switzerland", tzLabel: "Central European Time (CET)",
+    moneyHref: "/muslim-marriage-app-europe/", moneyLabel: "European Muslim marriage app guide",
+    localNote: "Mosques across Zurich and neighbouring Swiss cantons hold early morning Eid prayers on Central European Time (9 March sunrise 06:52, earliest prayer window around 07:07).",
+  },
+  {
+    name: "Dublin", slug: "dublin", country: "Ireland", tzLabel: "Irish Time (GMT)",
+    moneyHref: "/muslim-marriage-app-europe/", moneyLabel: "European Muslim marriage app guide",
+    localNote: "The Islamic Cultural Centre of Ireland (Clonskeagh) and Dublin mosques run multiple morning Eid shifts on GMT, with 9 March sunrise at 06:55 opening the earliest Eid prayer window around 07:10.",
+  },
+  {
+    name: "Abu Dhabi", slug: "abu-dhabi", country: "UAE", tzLabel: "Gulf Standard Time (GST)",
+    moneyHref: "/muslim-marriage-app-middle-east/", moneyLabel: "Middle East Muslim marriage app guide",
+    localNote: "Across Abu Dhabi (including Sheikh Zayed Grand Mosque and neighbourhood musallas), the UAE General Authority of Islamic Affairs announces the unified Eid prayer time shortly after 06:38 sunrise (opening around 06:53 GST).",
+  },
+  {
+    name: "Singapore", slug: "singapore", country: "Singapore", tzLabel: "Singapore Time (SGT)",
+    moneyHref: "/muslim-marriage-app/", moneyLabel: "Muslim Matching marriage app",
+    localNote: "MUIS (Majlis Ugama Islam Singapura) confirms Hari Raya Puasa officially after 29 Ramadan calculations and sighting, scheduling multiple organized morning Eid prayer sessions across Singapore mosques after 07:12 sunrise on SGT.",
+  },
 ];
 
 function buildEidHub({ SITE, ORG_SCHEMA, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }) {
@@ -190,10 +291,13 @@ function buildEidHub({ SITE, ORG_SCHEMA, articleSchema, faqSchema, breadcrumbSch
 
   const EID_ALIAS = {
     "Türkiye": "turkey",
-    "UK": "united kingdom britain england scotland",
+    "UK": "united kingdom britain england scotland wales",
     "USA": "united states america us",
     "UAE": "united arab emirates",
     "Saudi Arabia": "ksa",
+    "Ireland": "eire",
+    "Switzerland": "schweiz suisse",
+    "Austria": "osterreich",
   };
   const cards = EID_CITIES.map((c) => {
     const d9 = TIMES[c.name].days["09-03-2027"];
@@ -219,6 +323,7 @@ function buildEidHub({ SITE, ORG_SCHEMA, articleSchema, faqSchema, breadcrumbSch
 <section class="wrap -mt-4">
   <div class="mx-auto max-w-5xl">
     <div class="mb-6 flex flex-wrap gap-2.5 text-sm">
+      <a href="/eid-al-fitr-2027-sunnah-checklist/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Eid morning Sunnah checklist</a>
       <a href="/blog/eid-al-fitr-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Full Eid al-Fitr 2027 guide</a>
       <a href="/zakat-al-fitr-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Zakat al-Fitr 2027 rules</a>
       <a href="/zakat-calculator/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Zakat calculator</a>
@@ -297,9 +402,10 @@ function buildEidCityPage(city, { SITE, ORG_SCHEMA, articleSchema, faqSchema, pa
   const win9 = addMins(d9[1], 15);
   const win10 = addMins(d10[1], 15);
 
+  const locLabel = city.name === city.country ? city.name : `${city.name}, ${city.country}`;
   const path = `/eid-al-fitr-2027/${city.slug}/`;
   const title = `Eid al-Fitr 2027 ${city.name}: Date & Prayer Window`;
-  const description = `Eid al-Fitr 2027 in ${city.name}, ${city.country}: expected Tue 9 Mar (or Wed 10 Mar). Sunrise ${d9[1]}, earliest Eid prayer window ${win9}, Zakat al-Fitr deadline.`;
+  const description = `Eid al-Fitr 2027 in ${locLabel}: expected Tue 9 Mar (or Wed 10 Mar). Sunrise ${d9[1]}, earliest Eid prayer window ${win9}, Zakat al-Fitr deadline.`;
 
   const siblings = EID_CITIES.filter((c) => c.slug !== city.slug);
 

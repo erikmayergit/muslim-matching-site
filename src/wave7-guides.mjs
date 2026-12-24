@@ -128,7 +128,7 @@ const GUIDES = [
   <li><strong>Best time to give:</strong> scholars encourage paying one to two days before Eid (or earlier in the last ten nights through a trusted charity distributing food on your behalf) so needy families have food in hand for Eid morning.</li>
 </ul>
 <h2>Don't confuse Zakat al-Fitr with annual Zakat al-Mal</h2>
-<p>Zakat al-Fitr is due per person at the end of Ramadan regardless of savings, whereas annual Zakat al-Mal (2.5%) applies to net wealth held above nisab for a full lunar year. Calculate your annual Zakat privately with our <a href="/zakat-calculator/">Zakat calculator</a>, and see <a href="/laylatul-qadr-2027/">Laylatul Qadr 2027 odd nights</a> and <a href="/eid-al-fitr-2027/">Eid al-Fitr 2027 prayer windows</a>.</p>`,
+<p>Zakat al-Fitr (<a href="/glossary/zakat-al-fitr/">Zakat al-Fitr glossary</a>) is due per person at the end of Ramadan regardless of savings, whereas annual Zakat al-Mal (2.5%) applies to net wealth held above nisab for a full lunar year. Calculate your annual Zakat privately with our <a href="/zakat-calculator/">Zakat calculator</a>, and see <a href="/laylatul-qadr-2027/">Laylatul Qadr 2027 odd nights</a> and <a href="/eid-al-fitr-2027/">Eid al-Fitr 2027 prayer windows</a>.</p>`,
     faq: [
       ["Can I pay Zakat al-Fitr in cash or must it be food?", "Classical scholars differ: the Shafi'i, Maliki and Hanbali schools emphasize giving staple food (or appointing a charity to buy and distribute food), while the Hanafi school permits paying the cash value directly. Follow your local scholar or masjid."],
       ["Do I pay Zakat al-Fitr for a newborn baby?", "Yes. If the baby is born before sunset on the final day of Ramadan, the parent pays Zakat al-Fitr on the child's behalf."],
@@ -167,7 +167,7 @@ const GUIDES = [
   <li><strong>Give small charity every single night:</strong> automating or giving a small sadaqah each of the ten nights guarantees you give on Laylatul Qadr, alongside checking your <a href="/zakat-calculator/">annual Zakat</a> and <a href="/zakat-al-fitr-2027/">Zakat al-Fitr</a>.</li>
   <li><strong>Make sincere dua for pardon and a righteous home:</strong> ask Allah for forgiveness, guidance and a righteous spouse, and see our verified <a href="/dua-for-marriage/">Qur'an duas for marriage</a>.</li>
 </ul>
-<p>Check exact maghrib and fajr times for your city on our <a href="/ramadan-2027/">100 Ramadan 2027 city timetables</a> and prepare for <a href="/eid-al-fitr-2027/">Eid al-Fitr 2027</a>.</p>`,
+<p>Check exact maghrib and fajr times for your city on our <a href="/ramadan-2027/">100 Ramadan 2027 city timetables</a>, read our <a href="/glossary/itikaf/">I'tikaf guide</a> and <a href="/ramadan-2027-last-10-nights/">Last 10 nights schedule</a>, and prepare for <a href="/eid-al-fitr-2027/">Eid al-Fitr 2027</a>.</p>`,
     faq: [
       ["Is Laylatul Qadr always the 27th night of Ramadan?", "No. While the 27th night is widely hopeful, authentic narrations instruct believers to seek Laylatul Qadr across the odd nights of the last ten nights (21st, 23rd, 25th, 27th and 29th), and worship consistently across all ten nights so you never miss it."],
       ["Does the 27th night start on Friday evening or Saturday evening in 2027?", "If 1 Ramadan is Monday 8 February 2027, Day 27 is Saturday 6 March, so the 27th night begins at sunset (maghrib) on Friday evening, 5 March 2027."],
@@ -194,7 +194,7 @@ const GUIDES = [
   <li><strong>Conclude with Witr prayer:</strong> finish your night prayer with 1 or 3 rak'at of Witr.</li>
 </ol>
 <h2>8 rak'at vs 20 rak'at: staying united in Ramadan</h2>
-<p>Classical Sunni scholarship recognizes both 8 rak'at (followed by 3 Witr) and 20 rak'at (followed by 3 Witr, practised in Makkah, Madinah and many masjids worldwide) as valid forms of night worship. Focus on khushu' (presence of heart), steady nightly consistency, and avoiding arguments at the masjid. Also plan ahead for <a href="/laylatul-qadr-2027/">Laylatul Qadr 2027</a> and <a href="/eid-al-fitr-2027/">Eid al-Fitr 2027</a>.</p>`,
+<p>Classical Sunni scholarship recognizes both 8 rak'at (followed by 3 Witr) and 20 rak'at (followed by 3 Witr, practised in Makkah, Madinah and many masjids worldwide) as valid forms of night worship. Focus on khushu' (presence of heart), steady nightly consistency, and avoiding arguments at the masjid. Also plan ahead for <a href="/laylatul-qadr-2027/">Laylatul Qadr 2027</a>, <a href="/glossary/itikaf/">I'tikaf</a> and <a href="/eid-al-fitr-2027/">Eid al-Fitr 2027</a>.</p>`,
     faq: [
       ["Is Taraweeh obligatory (fard) or Sunnah?", "Taraweeh is an emphasized Sunnah (Sunnah Mu'akkadah) for both men and women, not obligatory, yet it carries immense reward in Ramadan."],
       ["Can I pray Taraweeh late at night before suhoor instead of right after Isha?", "Yes. The time for Taraweeh runs from after Isha all the way until Fajr begins."],

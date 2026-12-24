@@ -114,14 +114,14 @@ ${pageHero({
     </div>
 
     <div class="prose-page mt-12 no-print">
-      <p class="!mt-0"><strong>Short answer:</strong> Making up missed Ramadan fasts (Qada) before the next Ramadan arrives (<a href="https://quran.com/2/184" rel="noopener">Qur'an 2:184</a>) is easiest during short winter days. Check exact local fajr and maghrib times on our <a href="/ramadan-2027/">100 Ramadan 2027 city timetables</a> and watch our live <a href="/ramadan-2027-countdown/">Ramadan 2027 countdown</a>. Updated ${UPDATED_HUMAN}.</p>
+      <p class="!mt-0"><strong>Short answer:</strong> Making up missed Ramadan fasts (<a href="/glossary/qada-fasts/">Qada</a>) before the next Ramadan arrives (<a href="https://quran.com/2/184" rel="noopener">Qur'an 2:184</a>) is easiest during short winter days; only those permanently unable to fast pay <a href="/glossary/fidyah/">Fidyah</a>. Check exact local fajr and maghrib times on our <a href="/ramadan-2027/">100 Ramadan 2027 city timetables</a> and watch our live <a href="/ramadan-2027-countdown/">Ramadan 2027 countdown</a>. Updated ${UPDATED_HUMAN}.</p>
 
       <h2>Ramadan 2027 preparation tools &amp; guides</h2>
       <ul>
         <li><a href="/ramadan-2027-countdown/">Live Ramadan 2027 countdown &amp; prep checklist</a> · <a href="/ramadan-2027/">100 Ramadan city timetables</a></li>
         <li><a href="/suhoor-and-iftar-duas/">Suhoor &amp; iftar duas and Sunnah etiquette</a> · <a href="/taraweeh-2027/">Taraweeh 2027 guide</a></li>
         <li><a href="/zakat-calculator/">Islamic Zakat calculator</a> · <a href="/zakat-al-fitr-2027/">Zakat al-Fitr 2027 rules</a></li>
-        <li><a href="/eid-al-fitr-2027/">Eid al-Fitr 2027 prayer windows (30 cities)</a> · <a href="/laylatul-qadr-2027/">Laylatul Qadr 2027</a></li>
+        <li><a href="/eid-al-fitr-2027/">Eid al-Fitr 2027 prayer windows (50 cities)</a> · <a href="/laylatul-qadr-2027/">Laylatul Qadr 2027</a> · <a href="/fidyah-and-kaffarah-calculator/">Fidyah &amp; Kaffarah calculator</a> · <a href="/quran-khatam-calculator/">Qur'an Khatam tracker</a></li>
       </ul>
     </div>
   </div>
