@@ -23,6 +23,7 @@ import { growthPages } from "./growth-pages.mjs";
 import { wave2Pages } from "./wave2-pages.mjs";
 import { moneyPages, MONEY_PAGE_LINKS } from "./money-pages.mjs";
 import { toolPages, TOOL_LINKS } from "./tools-pages.mjs";
+import { wave5ToolPages, WAVE5_TOOL_LINKS } from "./wave5-tools.mjs";
 import {
   SITE, BRAND, WEB_APP, APP_STORE_ID, IOS_LIVE, esc, storeButtons, faqBlock, faqSchema, ctaBand, pageHero,
   breadcrumbSchema, arrowIcon, appStoreUrl, playUrl, webAppUrl, sparkles, heroGlow,
@@ -798,7 +799,7 @@ ${ctaBand("legit_footer", "Have a look for yourself", "It's free on iPhone, Andr
 <h2>One page for each app</h2>
 <p>Prices, owner, photos, chat and the walī, next to ours: ${RIVAL_LINKS.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" · ")}. And the two biggest: <a href="/muzz-vs-salams/">Muzz vs Salams</a>.</p>
 <h2>Guides by situation and country</h2>
-<p>Looking for a specific fit? Read our dedicated guides: ${MONEY_PAGE_LINKS.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" · ")}. Free planning tools: ${TOOL_LINKS.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" · ")}.</p>
+<p>Looking for a specific fit? Read our dedicated guides: ${MONEY_PAGE_LINKS.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" · ")}. Free planning tools: ${[...TOOL_LINKS, ...WAVE5_TOOL_LINKS].map(([n, h]) => `<a href="${h}">${n}</a>`).join(" · ")}.</p>
 <h2>How we checked</h2>
 <p>We read each app's own website, help pages or store page on ${CHECKED}. Where we found nothing, we say so. We didn't test the other apps as members. You can also read <a href="/is-muslim-matching-legit/">who runs Muslim Matching</a>. Apps change, so check the source before you pay.</p>
 <p>Do you work on one of these apps and see a mistake? Write to <a href="mailto:support@muslim-matching.com">support@muslim-matching.com</a> and we'll correct it.</p></div>
@@ -813,6 +814,7 @@ ${ctaBand("compare_footer", "Want to try the one without photos?", "It's free on
   pages.push(...wave2Pages({ SITE, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }));
   pages.push(...moneyPages({ SITE, IOS_LIVE, APP_SCHEMA, ORG_SCHEMA, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand, IMG }));
   pages.push(...toolPages({ SITE, ORG_SCHEMA, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }));
+  pages.push(...wave5ToolPages({ SITE, ORG_SCHEMA, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }));
 
   // KEYWORD PAGES
   const kw = (o) =>
@@ -854,8 +856,8 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
   <li><strong>The walī at the end.</strong> When you're both sure, the brother gets her walī's number.</li>
 </ul>
 <h2>Who it's for</h2>
-<p>It's for Muslims aged 18 or older who want to get married, born Muslim or revert. It works in 8 languages, on iPhone, Android and the web. If you only want to browse and chat to see where it goes, this app isn't the right fit. See dedicated guides for <a href="/muslim-marriage-app-for-reverts/">reverts</a>, <a href="/divorced-muslim-marriage-app/">divorced and widowed Muslims</a>, <a href="/muslim-marriage-over-30/">singles over 30</a>, <a href="/muslim-marriage-app-uk/">UK Muslims</a>, <a href="/muslim-marriage-app-usa/">US Muslims</a>, <a href="/muslim-marriage-app-canada/">Canadian Muslims</a>, <a href="/muslim-marriage-app-australia/">Australian Muslims</a>, <a href="/muslim-marriage-app-no-chat/">no-chat vetting</a> and <a href="/muslim-marriage-app-with-wali/">how the walī step works</a>.</p>
-<p>Read first: <a href="/blog/how-to-get-married-in-islam/">how to get married in Islam</a> and <a href="/blog/nikah-rules-in-islam/">what a nikah needs</a>.</p>`,
+<p>It's for Muslims aged 18 or older who want to get married, born Muslim or revert. It works in 8 languages, on iPhone, Android and the web. If you only want to browse and chat to see where it goes, this app isn't the right fit. See dedicated guides for <a href="/muslim-marriage-app-for-reverts/">reverts</a>, <a href="/divorced-muslim-marriage-app/">divorced and widowed Muslims</a>, <a href="/muslim-marriage-over-30/">singles over 30</a>, <a href="/muslim-marriage-app-for-practising-muslims/">practising Muslims</a>, <a href="/muslim-marriage-app-for-hijabi-niqabi/">hijabi &amp; niqabi sisters</a>, <a href="/muslim-marriage-app-professionals/">Muslim professionals</a>, <a href="/muslim-marriage-app-uk/">UK</a>, <a href="/muslim-marriage-app-usa/">USA</a>, <a href="/muslim-marriage-app-canada/">Canada</a>, <a href="/muslim-marriage-app-australia/">Australia</a>, <a href="/muslim-marriage-app-europe/">Europe</a>, <a href="/muslim-marriage-app-no-chat/">no-chat vetting</a> and <a href="/muslim-marriage-app-with-wali/">how the walī step works</a>.</p>
+<p>Read first: <a href="/blog/how-to-get-married-in-islam/">how to get married in Islam</a>, <a href="/blog/nikah-rules-in-islam/">what a nikah needs</a>, our <a href="/nikah-checklist/">interactive nikah checklist</a> and our <a href="/nikah-question-generator/">halal marriage question generator</a>.</p>`,
     faqHeading: "About Muslim marriage apps",
     faq: [
       ["Are Muslim marriage apps halal?", "It depends on how the app works, and not on what it calls itself. Photos, private chat and no walī are the problem. An app with no photos, no chat and the walī built in is a different thing."],
@@ -885,7 +887,7 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
   <li><strong>Next steps:</strong> how the walī gets involved, nikah conditions, the wedding, the timing.</li>
 </ul>
 <p>We put the deal breakers first. If you disagree on polygyny, it's better to know that before anything else.</p>
-<p>More on the nikah itself: <a href="/blog/what-is-nikah/">what a nikah is</a>, <a href="/blog/nikah-ceremony/">the ceremony step by step</a>, <a href="/blog/mahr-islam/">mahr in Islam</a>, our <a href="/mahr-calculator/">mahr calculator</a>, our <a href="/nikah-readiness-quiz/">nikah readiness quiz</a>, and <a href="/muslim-marriage-app-with-wali/">how a Muslim marriage app with a walī works</a>.</p>`,
+<p>More on the nikah itself: <a href="/blog/what-is-nikah/">what a nikah is</a>, <a href="/blog/nikah-ceremony/">the ceremony step by step</a>, <a href="/blog/mahr-islam/">mahr in Islam</a>, our <a href="/mahr-calculator/">mahr calculator</a>, our <a href="/nikah-checklist/">nikah checklist</a>, our <a href="/nikah-question-generator/">marriage question generator</a>, our <a href="/wali-intro-template/">walī intro template</a>, our <a href="/nikah-readiness-quiz/">nikah readiness quiz</a>, <a href="/muslim-marriage-app-for-practising-muslims/">app for practising Muslims</a>, and <a href="/muslim-marriage-app-with-wali/">how a Muslim marriage app with a walī works</a>.</p>`,
     faqHeading: "About the nikah app",
     faq: [
       ["Does the app do the nikah?", "No. The app helps two people get to a clear yes or no, and then brings in the walī. The nikah happens with the walī, the witnesses and the families, as it always has."],
@@ -915,7 +917,7 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
   <li>Ask the questions that decide a marriage, in writing, in turns. Nobody sees an answer until both are in.</li>
   <li>When you're both sure, bring in her walī. Then it's the family.</li>
 </ul>
-<p>Read more: <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>, <a href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a>, <a href="/glossary/fitna/">what fitna means in Islam</a>, <a href="/muslim-marriage-app-no-chat/">Muslim marriage app with no chat</a>, <a href="/muslim-marriage-app-for-reverts/">Muslim marriage app for reverts</a>, <a href="/muslim-marriage-over-30/">Muslim marriage over 30</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>`,
+<p>Read more: <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>, <a href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a>, <a href="/glossary/fitna/">what fitna means in Islam</a>, <a href="/muslim-marriage-app-no-chat/">Muslim marriage app with no chat</a>, <a href="/muslim-marriage-app-for-practising-muslims/">practising Muslims</a>, <a href="/muslim-marriage-app-for-hijabi-niqabi/">hijabi &amp; niqabi sisters</a>, <a href="/muslim-marriage-app-professionals/">Muslim professionals</a>, <a href="/muslim-marriage-app-for-reverts/">reverts</a>, <a href="/muslim-marriage-over-30/">over 30</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>`,
     faqHeading: "About halal dating",
     faq: [
       ["Is dating allowed in Islam?", `Dating the way most apps mean it, private meetings and closeness before marriage, isn't. Getting to know a possible spouse for marriage, modestly and with the family involved, is. Read <a class="text-ultra underline" href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a>`],
@@ -942,7 +944,7 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
 <p>Living with the in-laws, polygyny, hijra, how many children and when, money, schooling and the mahr. You go through them in five stages, in writing. So when the families meet, the answers are already there.</p>
 <h2>In the language you're at home in</h2>
 <p>English, Arabic, Urdu, Turkish, Indonesian, French, Spanish and German.</p>
-<p>Read more: <a href="/glossary/rishta/">what rishta means</a>, <a href="/blog/nikah-nama/">the nikah nama</a>, <a href="/blog/matchmaking-muslim/">Muslim matchmaking</a>, <a href="/divorced-muslim-marriage-app/">divorced &amp; widowed Muslim marriage</a>, <a href="/muslim-marriage-app-uk/">UK</a>, <a href="/muslim-marriage-app-usa/">USA</a>, <a href="/muslim-marriage-app-canada/">Canada</a>, <a href="/muslim-marriage-app-australia/">Australia</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>`,
+<p>Read more: <a href="/glossary/rishta/">what rishta means</a>, <a href="/blog/nikah-nama/">the nikah nama</a>, <a href="/blog/matchmaking-muslim/">Muslim matchmaking</a>, <a href="/divorced-muslim-marriage-app/">divorced &amp; widowed Muslim marriage</a>, <a href="/muslim-marriage-app-professionals/">Muslim professionals</a>, <a href="/muslim-marriage-app-for-hijabi-niqabi/">hijabi &amp; niqabi sisters</a>, <a href="/muslim-marriage-app-uk/">UK</a>, <a href="/muslim-marriage-app-usa/">USA</a>, <a href="/muslim-marriage-app-canada/">Canada</a>, <a href="/muslim-marriage-app-australia/">Australia</a>, <a href="/muslim-marriage-app-europe/">Europe</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>`,
     faqHeading: "About Muslim matrimony",
     faq: [
       ["Can parents make the profile for their son or daughter?", "The profile belongs to the person getting married, who must be 18 or older. The family comes in at the walī step."],
