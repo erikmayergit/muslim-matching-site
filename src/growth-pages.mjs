@@ -729,12 +729,15 @@ function buildRamadanCitiesHub(helpers) {
   <div class="mx-auto max-w-5xl">
     <div class="mb-6 flex flex-wrap gap-3 text-sm">
       <a href="/blog/ramadan-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Main Ramadan 2027 guide</a>
+      <a href="/ramadan-2027-countdown/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Ramadan countdown</a>
+      <a href="/missed-fasts-calculator/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Missed fasts (Qada)</a>
+      <a href="/suhoor-and-iftar-duas/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Suhoor &amp; iftar duas</a>
       <a href="/taraweeh-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Taraweeh 2027</a>
       <a href="/laylatul-qadr-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Laylatul Qadr 2027</a>
       <a href="/zakat-al-fitr-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Zakat al-Fitr 2027</a>
       <a href="/zakat-calculator/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Zakat calculator</a>
-      <a href="/eid-al-fitr-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Eid al-Fitr 2027 by city</a>
-      <a href="/blog/eid-al-adha-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Eid al-Adha 2027</a>
+      <a href="/eid-al-fitr-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Eid al-Fitr 2027 (30 cities)</a>
+      <a href="/eid-al-adha-2027-prayer-times/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Eid al-Adha 2027</a>
       <a href="/hijri-date-today/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Hijri date today</a>
     </div>
     <div class="mb-8">
@@ -1149,7 +1152,7 @@ function buildHijriPage(helpers) {
     </div>
 
     <h2>Planning a nikah in 2027?</h2>
-    <p>Many families use the Islamic calendar to choose a wedding date, especially in Shawwal between the two Eids. If you are preparing for marriage, see our <a href="/blog/nikah-invitation-wording/">free nikah invitation wording maker</a> (which adds the Hijri date automatically), browse our <a href="/glossary/">Islamic marriage glossary</a>, or read <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.</p>
+    <p>Many families use the Islamic calendar to choose a wedding date, especially in <a href="/shawwal-marriage-in-islam/">Shawwal between the two Eids</a>. Check our <a href="/ramadan-2027-countdown/">Ramadan 2027 countdown</a>, <a href="/eid-al-fitr-2027/">Eid al-Fitr 2027 prayer windows</a>, <a href="/eid-al-adha-2027-prayer-times/">Eid al-Adha 2027 prayer &amp; Qurbani guide</a>, <a href="/blog/nikah-invitation-wording/">free nikah invitation wording maker</a>, <a href="/glossary/">Islamic marriage glossary</a>, or <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.</p>
   </div>
 </section>
 
@@ -1469,9 +1472,9 @@ function buildGlossaryHub(helpers) {
     <h2>Tools to use alongside these guides</h2>
     <ul>
       <li><a href="/nikah-checklist/">Interactive nikah checklist</a>, <a href="/nikah-question-generator/">halal marriage question generator</a> and <a href="/wali-intro-template/">walī intro template</a>.</li>
-      <li><a href="/nikah-nama-conditions-builder/">Nikah nama conditions builder</a>, <a href="/nikah-budget-calculator/">nikah budget calculator</a>, <a href="/islamic-marriage-compatibility-quiz/">deal-breaker check</a> and <a href="/mahram-checker/">interactive Islamic mahram checker</a>.</li>
-      <li><a href="/zakat-calculator/">Zakat calculator</a>, <a href="/zakat-al-fitr-2027/">Zakat al-Fitr 2027</a>, <a href="/laylatul-qadr-2027/">Laylatul Qadr 2027</a>, <a href="/taraweeh-2027/">Taraweeh 2027</a> and <a href="/eid-al-fitr-2027/">Eid al-Fitr 2027 by city</a>.</li>
-      <li><a href="/revert-muslim-nikah-guide/">Revert Muslim nikah guide</a> and legal nikah guides (<a href="/blog/is-a-nikah-legally-binding-in-uk/">UK</a>, <a href="/is-a-nikah-legally-binding-in-usa/">USA</a>, <a href="/is-a-nikah-legally-binding-in-canada/">Canada</a>, <a href="/is-a-nikah-legally-binding-in-australia/">Australia</a>).</li>
+      <li><a href="/nikah-nama-conditions-builder/">Nikah nama conditions builder</a>, <a href="/nikah-speech-template/">nikah speech builder</a>, <a href="/nikah-budget-calculator/">nikah budget calculator</a>, <a href="/islamic-marriage-compatibility-quiz/">deal-breaker check</a> and <a href="/mahram-checker/">interactive Islamic mahram checker</a>.</li>
+      <li><a href="/zakat-calculator/">Zakat calculator</a>, <a href="/missed-fasts-calculator/">missed fasts (Qada) tracker</a>, <a href="/ramadan-2027-countdown/">Ramadan 2027 countdown</a>, <a href="/suhoor-and-iftar-duas/">suhoor &amp; iftar duas</a>, <a href="/zakat-al-fitr-2027/">Zakat al-Fitr 2027</a>, <a href="/laylatul-qadr-2027/">Laylatul Qadr 2027</a>, <a href="/taraweeh-2027/">Taraweeh 2027</a>, <a href="/eid-al-fitr-2027/">Eid al-Fitr 2027</a> and <a href="/eid-al-adha-2027-prayer-times/">Eid al-Adha 2027</a>.</li>
+      <li><a href="/rights-of-husband-and-wife-in-islam/">Rights of husband &amp; wife</a>, <a href="/muslim-marriage-red-flags/">9 marriage red flags</a>, <a href="/halal-engagement-rules-in-islam/">halal engagement rules</a>, <a href="/how-to-involve-parents-in-muslim-marriage/">involving parents</a>, <a href="/marrying-a-divorced-muslim/">marrying a divorced Muslim</a>, <a href="/long-distance-muslim-marriage-vetting/">long-distance vetting</a>, <a href="/muslim-marriage-biodata-examples/">biodata examples</a>, <a href="/shawwal-marriage-in-islam/">Shawwal marriage</a>, <a href="/revert-muslim-nikah-guide/">revert nikah guide</a> and legal nikah guides (<a href="/blog/is-a-nikah-legally-binding-in-uk/">UK</a>, <a href="/is-a-nikah-legally-binding-in-usa/">USA</a>, <a href="/is-a-nikah-legally-binding-in-canada/">Canada</a>, <a href="/is-a-nikah-legally-binding-in-australia/">Australia</a>, <a href="/is-a-nikah-legally-binding-in-europe/">Europe</a>).</li>
       <li><a href="/mahr-calculator/">Mahr calculator &amp; nikah nama split planner</a>, <a href="/nikah-readiness-quiz/">nikah readiness quiz</a> and <a href="/iddah-calculator/">iddah calculator</a>.</li>
       <li><a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a> and <a href="/blog/muslim-marriage-cv/">free Muslim marriage CV maker</a>.</li>
       <li><a href="/hijri-date-today/">Live Hijri date today and Islamic calendar 2027</a> and <a href="/ramadan-2027/">Ramadan 2027 timetables for ${ALL_CITIES.length} cities</a>.</li>

@@ -154,7 +154,7 @@ function buildPages(IOS_LIVE) {
 
 <h2>Related guides for remarriage</h2>
 <ul>
-  <li><a href="/muslim-marriage-app-for-single-parents/">Muslim marriage app for single parents</a> · <a href="/iddah-calculator/">Free iddah calculator</a></li>
+  <li><a href="/muslim-marriage-app-for-single-parents/">Muslim marriage app for single parents</a> · <a href="/marrying-a-divorced-muslim/">Marrying a divorced Muslim</a> · <a href="/iddah-calculator/">Free iddah calculator</a></li>
   <li><a href="/glossary/iddah/">Iddah waiting period rules in Islam</a> · <a href="/glossary/talaq/">Talaq</a>, <a href="/glossary/khula/">khula</a> and <a href="/glossary/faskh/">faskh</a></li>
   <li><a href="/muslim-marriage-over-30/">Muslim marriage app for singles over 30</a> · <a href="/muslim-marriage-app-no-chat/">Muslim marriage app with no chat</a></li>
   <li><a href="/muslim-marriage-app-with-wali/">Muslim marriage app with a walī</a> · <a href="/nikah-readiness-quiz/">Nikah readiness quiz</a></li>
@@ -902,7 +902,7 @@ function buildPages(IOS_LIVE) {
 <h2>Tools &amp; guides for remarriage with children</h2>
 <ul>
   <li><a href="/islamic-marriage-compatibility-quiz/">12 marriage deal-breaker check</a> · <a href="/nikah-nama-conditions-builder/">Nikah nama conditions builder</a></li>
-  <li><a href="/iddah-calculator/">Islamic iddah waiting-period calculator</a> · <a href="/glossary/khula/">Khula</a> · <a href="/glossary/talaq/">Talaq</a></li>
+  <li><a href="/iddah-calculator/">Islamic iddah waiting-period calculator</a> · <a href="/marrying-a-divorced-muslim/">Marrying a divorced Muslim</a> · <a href="/glossary/khula/">Khula</a> · <a href="/glossary/talaq/">Talaq</a></li>
   <li><a href="/muslim-marriage-over-30/">Muslim marriage over 30</a> · <a href="/muslim-marriage-app-with-wali/">Muslim marriage app with a walī</a></li>
   <li><a href="/wali-intro-template/">Walī introduction message builder</a> · <a href="/nikah-checklist/">Interactive nikah checklist</a></li>
 </ul>`,

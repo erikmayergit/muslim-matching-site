@@ -39,7 +39,7 @@ const GUIDES = [
 <ul>
   <li><a href="/muslim-marriage-app-usa/">Muslim marriage app USA</a> · <a href="/nikah-checklist/">Interactive nikah checklist</a></li>
   <li><a href="/nikah-nama-conditions-builder/">Nikah nama conditions builder</a> · <a href="/nikah-budget-calculator/">Nikah &amp; walimah budget calculator</a></li>
-  <li>Other countries: <a href="/blog/is-a-nikah-legally-binding-in-uk/">UK</a> · <a href="/is-a-nikah-legally-binding-in-canada/">Canada</a> · <a href="/is-a-nikah-legally-binding-in-australia/">Australia</a></li>
+  <li>Other countries: <a href="/blog/is-a-nikah-legally-binding-in-uk/">UK</a> · <a href="/is-a-nikah-legally-binding-in-canada/">Canada</a> · <a href="/is-a-nikah-legally-binding-in-australia/">Australia</a> · <a href="/is-a-nikah-legally-binding-in-europe/">Europe</a></li>
 </ul>`,
     faq: [
       ["Can my imam sign our US marriage license during the nikah?", "Yes, if your imam is legally authorized to solemnize marriages in your state and you bring a valid, unexpired marriage license issued by your county clerk."],
@@ -70,7 +70,7 @@ const GUIDES = [
 <ul>
   <li><a href="/muslim-marriage-app-canada/">Muslim marriage app Canada</a> · <a href="/blog/muslim-population-canada/">Muslims in Canada census data</a></li>
   <li><a href="/nikah-checklist/">Interactive nikah checklist</a> · <a href="/mahr-calculator/">Mahr calculator (CAD supported)</a></li>
-  <li>Other countries: <a href="/blog/is-a-nikah-legally-binding-in-uk/">UK</a> · <a href="/is-a-nikah-legally-binding-in-usa/">USA</a> · <a href="/is-a-nikah-legally-binding-in-australia/">Australia</a></li>
+  <li>Other countries: <a href="/blog/is-a-nikah-legally-binding-in-uk/">UK</a> · <a href="/is-a-nikah-legally-binding-in-usa/">USA</a> · <a href="/is-a-nikah-legally-binding-in-australia/">Australia</a> · <a href="/is-a-nikah-legally-binding-in-europe/">Europe</a></li>
 </ul>`,
     faq: [
       ["Can a licensed imam in Ontario, BC or Alberta legally marry us during the nikah?", "Yes. If the imam is registered as a religious officiant with your province and you present a valid provincial marriage licence, the nikah and civil registration can happen together."],
@@ -101,7 +101,7 @@ const GUIDES = [
 <ul>
   <li><a href="/muslim-marriage-app-australia/">Muslim marriage app Australia</a> · <a href="/blog/muslim-population-australia/">Muslims in Australia census data</a></li>
   <li><a href="/eid-al-fitr-2027/sydney/">Eid al-Fitr 2027 in Sydney</a> · <a href="/mahr-calculator/">Mahr calculator (AUD supported)</a></li>
-  <li>Other countries: <a href="/blog/is-a-nikah-legally-binding-in-uk/">UK</a> · <a href="/is-a-nikah-legally-binding-in-usa/">USA</a> · <a href="/is-a-nikah-legally-binding-in-canada/">Canada</a></li>
+  <li>Other countries: <a href="/blog/is-a-nikah-legally-binding-in-uk/">UK</a> · <a href="/is-a-nikah-legally-binding-in-usa/">USA</a> · <a href="/is-a-nikah-legally-binding-in-canada/">Canada</a> · <a href="/is-a-nikah-legally-binding-in-europe/">Europe</a></li>
 </ul>`,
     faq: [
       ["How early must we submit the NOIM before our nikah in Australia?", "Australian law requires lodging the Notice of Intended Marriage (NOIM) with your authorized celebrant at least one full month before the ceremony."],
