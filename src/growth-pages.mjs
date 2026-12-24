@@ -1,6 +1,6 @@
 // Wave 1 SEO growth engines for muslim-matching.com (23 Dec 2026):
 // 1. Live Hijri Date Today & Islamic Calendar 2027 (/hijri-date-today/)
-// 2. Ramadan 2027 City Hub (/ramadan-2027/) + 78 city timetable pages (/ramadan-2027/<city>/)
+// 2. Ramadan 2027 City Hub (/ramadan-2027/) + 100 city timetable pages (/ramadan-2027/<city>/)
 // 3. Islamic Marriage Glossary hub (/glossary/) + 4 zero-difficulty missing term pages
 //    (/glossary/fitna/, /glossary/rishta/, /glossary/iddah/, /glossary/khula/)
 //
@@ -14,6 +14,7 @@ import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { WAVE2_GLOSSARY_TERMS } from "./wave2-pages.mjs";
+import { WAVE6_GLOSSARY_TERMS } from "./wave6-glossary.mjs";
 
 const DIR = dirname(fileURLToPath(import.meta.url));
 const TIMES = JSON.parse(readFileSync(join(DIR, "ramadan-2027-times.json"), "utf8"));
@@ -23,7 +24,9 @@ const UPDATED_HUMAN = "24 December 2026";
 const TZ_LABEL = {
   "America/New_York": "Eastern Time (EST)",
   "America/Detroit": "Eastern Time (EST)",
+  "America/Indiana/Indianapolis": "Eastern Time (EST)",
   "America/Toronto": "Eastern Time (EST)",
+  "America/Halifax": "Atlantic Standard Time (AST)",
   "America/Chicago": "Central Time (CST)",
   "America/Winnipeg": "Central Time (UTC-5, permanent)",
   "America/Phoenix": "Mountain Standard Time (MST)",
@@ -40,13 +43,19 @@ const TZ_LABEL = {
   "Europe/Stockholm": "Central European Time (CET)",
   "Europe/Vienna": "Central European Time (CET)",
   "Europe/Zurich": "Central European Time (CET)",
+  "Europe/Rome": "Central European Time (CET)",
   "Europe/Istanbul": "Turkey Time (TRT)",
   "Asia/Dubai": "Gulf Standard Time (GST)",
+  "Asia/Muscat": "Gulf Standard Time (GST)",
   "Asia/Riyadh": "Arabia Standard Time (AST)",
   "Asia/Qatar": "Arabia Standard Time (AST)",
+  "Asia/Bahrain": "Arabia Standard Time (AST)",
   "Asia/Kuwait": "Arabia Standard Time (AST)",
+  "Asia/Amman": "Arabia Standard Time (AST)",
   "Africa/Cairo": "Eastern European Time (EET)",
+  "Africa/Lagos": "West Africa Time (WAT)",
   "Asia/Karachi": "Pakistan Standard Time (PKT)",
+  "Asia/Dhaka": "Bangladesh Standard Time (BST)",
   "Asia/Jakarta": "Western Indonesia Time (WIB)",
   "Asia/Kuala_Lumpur": "Malaysia Time (MYT)",
   "Asia/Singapore": "Singapore Time (SGT)",
@@ -179,6 +188,31 @@ export const CITY_GROUPS = [
         localNote: "Across Raleigh, Durham and Chapel Hill, mosques announce Ramadan via FCNA calculation or local sighting. Sitting slightly east of Charlotte on EST, iftar arrives about ten minutes earlier each evening.",
         communityHtml: `Explore our <a href="/muslim-marriage-app-usa/">US Muslim marriage app guide</a>, <a href="/blog/muslim-population-usa/">Muslims in the USA</a>, or <a href="/nikah-question-generator/">halal marriage question generator</a>.`,
       },
+      {
+        name: "San Jose", slug: "san-jose", country: "USA",
+        localNote: "Across Silicon Valley and South Bay mosques, Ramadan 2027 falls entirely on Pacific Standard Time before the 14 March clock change, with fasts rising from eleven hours forty-nine minutes on Day 1 to nearly thirteen hours by Day 30.",
+        communityHtml: `Explore our <a href="/muslim-marriage-app-usa/">US Muslim marriage app guide</a>, <a href="/muslim-marriage-app-professionals/">Muslim professionals guide</a>, or <a href="/nikah-nama-conditions-builder/">nikah nama conditions builder</a>.`,
+      },
+      {
+        name: "Tampa", slug: "tampa", country: "USA",
+        localNote: "Tampa's Gulf Coast latitude keeps February fasts comfortable and steady on Eastern Standard Time, starting at twelve hours nine minutes (iftar at 6:16 PM) and lengthening by forty-four minutes across the month.",
+        communityHtml: `Explore our <a href="/muslim-marriage-app-usa/">US Muslim marriage app guide</a>, <a href="/blog/muslim-population-florida/">Muslims in Florida</a>, or <a href="/mahram-checker/">Islamic mahram checker</a>.`,
+      },
+      {
+        name: "Baltimore", slug: "baltimore", country: "USA",
+        localNote: "Located just north-east of Washington DC on Eastern Standard Time, Baltimore's suhoor and iftar sit roughly two minutes ahead of DC each day before clocks spring forward on 14 March.",
+        communityHtml: `Explore our <a href="/muslim-marriage-app-usa/">US Muslim marriage app guide</a>, <a href="/blog/muslim-population-usa/">Muslims in the USA</a>, or <a href="/nikah-checklist/">interactive nikah checklist</a>.`,
+      },
+      {
+        name: "Indianapolis", slug: "indianapolis", country: "USA",
+        localNote: "Sitting near the far western edge of Eastern Standard Time, Indianapolis sees fajr near 6:30 AM and sunset past 6:12 PM on Day 1, roughly fifty minutes later on the clock than New York.",
+        communityHtml: `Explore our <a href="/muslim-marriage-app-usa/">US Muslim marriage app guide</a>, <a href="/blog/muslim-population-usa/">Muslims in the USA</a>, or <a href="/wali-intro-template/">walī introduction template</a>.`,
+      },
+      {
+        name: "St Louis", slug: "st-louis", country: "USA",
+        localNote: "St Louis stays on Central Standard Time through all 30 days of Ramadan 2027, with fasts growing by sixty-seven minutes from eleven hours forty-six minutes on Day 1 to nearly thirteen hours by Eid.",
+        communityHtml: `Explore our <a href="/muslim-marriage-app-usa/">US Muslim marriage app guide</a>, <a href="/blog/muslim-population-usa/">Muslims in the USA</a>, or <a href="/glossary/">Islamic marriage glossary</a>.`,
+      },
     ],
   },
   {
@@ -219,6 +253,16 @@ export const CITY_GROUPS = [
         name: "Winnipeg", slug: "winnipeg", country: "Canada",
         localNote: "Under Manitoba's permanent Central Daylight Time (UTC-5), Winnipeg's suhoor ends after 7:15 AM and sunset falls at 6:35 PM on Day 1, with fasts lengthening by about an hour and forty-two minutes through Ramadan 2027.",
         communityHtml: `Explore our <a href="/muslim-marriage-app-canada/">Canada Muslim marriage app guide</a>, <a href="/blog/muslim-population-canada/">Muslims in Canada</a>, or <a href="/wali-intro-template/">walī introduction template</a>.`,
+      },
+      {
+        name: "Mississauga", slug: "mississauga", country: "Canada",
+        localNote: "Home to one of Canada's largest Muslim communities just west of Toronto on Eastern Standard Time, Mississauga's suhoor and iftar sit roughly one minute after Toronto across all 30 days of Ramadan 2027.",
+        communityHtml: `Explore our <a href="/muslim-marriage-app-canada/">Canada Muslim marriage app guide</a>, <a href="/blog/muslim-population-canada/">Muslims in Canada</a>, or <a href="/nikah-nama-conditions-builder/">nikah nama conditions builder</a>.`,
+      },
+      {
+        name: "Halifax", slug: "halifax", country: "Canada",
+        localNote: "On Canada's Atlantic coast (Atlantic Standard Time), Halifax starts Ramadan 2027 at eleven hours thirty minutes on Day 1 and adds roughly an hour and twenty-four minutes before Eid al-Fitr.",
+        communityHtml: `Explore our <a href="/muslim-marriage-app-canada/">Canada Muslim marriage app guide</a>, <a href="/blog/muslim-population-canada/">Muslims in Canada</a>, or <a href="/mahram-checker/">Islamic mahram checker</a>.`,
       },
     ],
   },
@@ -311,6 +355,26 @@ export const CITY_GROUPS = [
         localNote: "At Scotland's northern latitude on GMT, Edinburgh starts Ramadan 2027 with crisp eleven-hour-fourteen-minute fasts that expand by just over two hours before Eid, arriving four minutes earlier on the clock than Glasgow.",
         communityHtml: `Explore our <a href="/muslim-marriage-app-uk/">UK Muslim marriage app guide</a>, <a href="/blog/muslim-population-uk/">Muslims in the UK</a>, or <a href="/muslim-marriage-app-for-practising-muslims/">app for practising Muslims</a>.`,
       },
+      {
+        name: "Liverpool", slug: "liverpool", country: "UK",
+        localNote: "Sitting just west of Manchester on GMT, Liverpool's fajr and maghrib fall roughly three minutes after Manchester each day, with fasting length expanding by almost two hours across Ramadan 2027.",
+        communityHtml: `Explore our <a href="/muslim-marriage-app-uk/">UK Muslim marriage app guide</a>, <a href="/blog/single-muslims-uk/">single Muslims in the UK</a>, or <a href="/nikah-nama-conditions-builder/">nikah nama conditions builder</a>.`,
+      },
+      {
+        name: "Southampton", slug: "southampton", country: "UK",
+        localNote: "On England's south coast on GMT, Southampton enjoys slightly milder winter fasts that start at eleven hours thirty minutes on Day 1 and lengthen by an hour and forty-six minutes before Eid.",
+        communityHtml: `Explore our <a href="/muslim-marriage-app-uk/">UK Muslim marriage app guide</a>, <a href="/blog/muslim-population-uk/">Muslims in the UK</a>, or <a href="/mahram-checker/">Islamic mahram checker</a>.`,
+      },
+      {
+        name: "Oxford", slug: "oxford", country: "UK",
+        localNote: "Oxford's suhoor and iftar sit roughly four to five minutes after London on GMT throughout February and early March, finishing well before British Summer Time begins on 28 March.",
+        communityHtml: `Explore our <a href="/muslim-marriage-app-uk/">UK Muslim marriage app guide</a>, <a href="/muslim-marriage-app-professionals/">Muslim professionals guide</a>, or <a href="/nikah-checklist/">interactive nikah checklist</a>.`,
+      },
+      {
+        name: "Cambridge", slug: "cambridge", country: "UK",
+        localNote: "Sitting slightly north-east of London on GMT, Cambridge breaks its fast roughly two to three minutes earlier than London each evening across Ramadan 2027.",
+        communityHtml: `Explore our <a href="/muslim-marriage-app-uk/">UK Muslim marriage app guide</a>, <a href="/muslim-marriage-app-professionals/">Muslim professionals guide</a>, or <a href="/nikah-question-generator/">halal marriage question generator</a>.`,
+      },
     ],
   },
   {
@@ -378,10 +442,30 @@ export const CITY_GROUPS = [
         localNote: "Zurich stays on Central European Time throughout Ramadan 2027 before late-March daylight saving, with fasts growing from eleven hours forty minutes on Day 1 to just over thirteen hours by Day 30.",
         communityHtml: `Explore our <a href="/muslim-marriage-app-europe/">European Muslim marriage app guide</a>, explore our <a href="/muslim-marriage-app-professionals/">Muslim professionals guide</a>, or try our <a href="/wali-intro-template/">walī intro template</a>.`,
       },
+      {
+        name: "Lyon", slug: "lyon", country: "France",
+        localNote: "Sitting south-east of Paris on Central European Time, Lyon starts Ramadan 2027 at eleven hours forty-three minutes (sunset at 5:56 PM) and lengthens by roughly an hour and twenty-nine minutes by Day 30.",
+        communityHtml: `Explore our <a href="/muslim-marriage-app-europe/">European Muslim marriage app guide</a>, try our <a href="/nikah-nama-conditions-builder/">nikah nama conditions builder</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
+      },
+      {
+        name: "Marseille", slug: "marseille", country: "France",
+        localNote: "On France's Mediterranean coast on Central European Time, Marseille's milder winter fasts run from eleven hours forty-nine minutes on Day 1 to thirteen hours ten minutes by Day 30.",
+        communityHtml: `Explore our <a href="/muslim-marriage-app-europe/">European Muslim marriage app guide</a>, try our <a href="/mahram-checker/">Islamic mahram checker</a>, or read <a href="/dua-for-marriage/">authentic duas for marriage</a>.`,
+      },
+      {
+        name: "Rotterdam", slug: "rotterdam", country: "Netherlands",
+        localNote: "Rotterdam sits just south-west of Amsterdam on Central European Time, placing fajr and maghrib two to three minutes after Amsterdam while fasts grow by nearly an hour and fifty-one minutes across Ramadan 2027.",
+        communityHtml: `Explore our <a href="/muslim-marriage-app-europe/">European Muslim marriage app guide</a>, try our <a href="/nikah-checklist/">interactive nikah checklist</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
+      },
+      {
+        name: "Milan", slug: "milan", country: "Italy",
+        localNote: "Milan stays on Central European Time throughout Ramadan 2027 before Italy's late-March clock change, with fasts expanding from eleven hours forty-five minutes on Day 1 to thirteen hours twelve minutes by Day 30.",
+        communityHtml: `Explore our <a href="/muslim-marriage-app-europe/">European Muslim marriage app guide</a>, try our <a href="/nikah-question-generator/">halal marriage question generator</a>, or read <a href="/glossary/">our Islamic marriage glossary</a>.`,
+      },
     ],
   },
   {
-    region: "Middle East and Asia",
+    region: "Middle East, Asia and Africa",
     note: "Times use the standard regional calculation method for each country. Saudi Arabia's Umm al-Qura calendar places 1 Ramadan on Monday 8 February 2027, while South and Southeast Asian authorities confirm the start after local moon sighting on 29 Sha'ban.",
     cities: [
       {
@@ -448,6 +532,41 @@ export const CITY_GROUPS = [
         name: "Kuwait City", slug: "kuwait-city", country: "Kuwait",
         localNote: "Kuwait City follows Kuwait's official calculation method on Arabia Standard Time (UTC+3), with pleasant winter weather and fasts lengthening modestly from twelve hours twenty minutes to just over thirteen hours.",
         communityHtml: `Read our <a href="/muslim-marriage-app-for-practising-muslims/">app for practising Muslims</a>, try our <a href="/nikah-checklist/">interactive nikah checklist</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
+      },
+      {
+        name: "Madinah", slug: "madinah", country: "Saudi Arabia",
+        localNote: "Al-Madinah al-Munawwarah follows Saudi Arabia's Umm al-Qura calendar on Arabia Standard Time (UTC+3), with mild winter fasts ranging from twelve hours thirty-one minutes on Day 1 to thirteen hours nine minutes by Day 30.",
+        communityHtml: `Plan ahead with our <a href="/blog/eid-al-adha-2027/">Hajj and Eid al-Adha 2027 guide</a>, read <a href="/dua-for-marriage/">authentic duas for marriage</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
+      },
+      {
+        name: "Amman", slug: "amman", country: "Jordan",
+        localNote: "Amman follows Jordan's Ministry of Awqaf method on permanent UTC+3 time, placing Day 1 suhoor near 6:02 AM and iftar around 6:21 PM with fasts lengthening by fifty-two minutes across the month.",
+        communityHtml: `Explore our <a href="/muslim-population-world/">world Muslim population hub</a>, try our <a href="/nikah-nama-conditions-builder/">nikah nama conditions builder</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
+      },
+      {
+        name: "Muscat", slug: "muscat", country: "Oman",
+        localNote: "Muscat observes Gulf Standard Time (UTC+4) along Oman's eastern coast, so fajr and maghrib arrive roughly ten to fourteen minutes earlier on the clock than in Dubai each day.",
+        communityHtml: `Read our <a href="/muslim-marriage-app-with-wali/">walī-led marriage app guide</a>, try our <a href="/mahram-checker/">Islamic mahram checker</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
+      },
+      {
+        name: "Manama", slug: "manama", country: "Bahrain",
+        localNote: "Manama observes Arabia Standard Time (UTC+3), with comfortable winter evenings and fasts staying steady between twelve hours thirty-two minutes on Day 1 and thirteen hours thirteen minutes by Eid.",
+        communityHtml: `Read our <a href="/muslim-marriage-app-professionals/">Muslim professionals guide</a>, try our <a href="/mahr-calculator/">mahr calculator</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
+      },
+      {
+        name: "Dhaka", slug: "dhaka", country: "Bangladesh",
+        localNote: "Bangladesh's National Moon Sighting Committee confirms Ramadan start after local sighting on 29 Sha'ban. Fasts in Dhaka stay steady near twelve and a half to thirteen hours on Bangladesh Standard Time.",
+        communityHtml: `Explore our <a href="/muslim-population-world/">world Muslim population hub</a>, see <a href="/glossary/rukhsati/">nikah vs rukhsati explained</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
+      },
+      {
+        name: "Islamabad", slug: "islamabad", country: "Pakistan",
+        localNote: "Pakistan's Central Ruet-e-Hilal Committee announces the official Ramadan start after local sighting. Islamabad's fasts run from twelve hours ten minutes on Day 1 to thirteen hours six minutes by Day 30.",
+        communityHtml: `See <a href="/glossary/rishta/">how rishta works in Islam</a>, <a href="/glossary/rukhsati/">rukhsati vs nikah</a>, or try our <a href="/nikah-checklist/">interactive nikah checklist</a>.`,
+      },
+      {
+        name: "Lagos", slug: "lagos", country: "Nigeria",
+        localNote: "Close to the equator on West Africa Time (UTC+1), Lagos sees remarkably consistent fasts of roughly thirteen hours and four to eleven minutes every single day across Ramadan 2027. Follow the Nigerian Supreme Council for Islamic Affairs for confirmed moon sighting.",
+        communityHtml: `Explore our <a href="/muslim-population-world/">world Muslim population hub</a>, try our <a href="/mahram-checker/">Islamic mahram checker</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
       },
     ],
   },
@@ -552,11 +671,24 @@ function buildRamadanCitiesHub(helpers) {
     "UAE": "united arab emirates emirates",
     "UK": "united kingdom britain england scotland wales",
     "USA": "united states america us",
-    "Saudi Arabia": "ksa mecca",
+    "Saudi Arabia": "ksa",
     "New Zealand": "nz aotearoa oceania",
     "Switzerland": "swiss europe",
     "Austria": "europe",
     "Germany": "deutschland europe",
+    "Italy": "italia europe",
+    "Jordan": "middle east",
+    "Oman": "middle east gulf",
+    "Bahrain": "middle east gulf",
+    "Bangladesh": "south asia",
+    "Nigeria": "africa west africa",
+  };
+  const CITY_ALIAS = {
+    "St Louis": "saint louis",
+    "Milan": "milano",
+    "Madinah": "medina al-madinah",
+    "Makkah": "mecca",
+    "Dhaka": "dacca",
   };
 
   const groupsHtml = CITY_GROUPS.map((g) => {
@@ -566,7 +698,7 @@ function buildRamadanCitiesHub(helpers) {
         const [f1, , m1] = d.days["08-02-2027"];
         const [f29, , m29] = d.days["08-03-2027"];
         const dur1 = fmtDur(toMin(m1) - toMin(f1));
-        const extra = ALIAS[c.country] ? " " + ALIAS[c.country] : "";
+        const extra = (ALIAS[c.country] ? " " + ALIAS[c.country] : "") + (CITY_ALIAS[c.name] ? " " + CITY_ALIAS[c.name] : "");
         return `<a href="/ramadan-2027/${c.slug}/" data-city="${(c.name + " " + c.country + " " + g.region + extra).toLowerCase()}" class="card p-5 block hover:border-ultra transition-colors group">
           <div class="flex items-baseline justify-between gap-2">
             <h3 class="font-display text-xl font-bold text-ink group-hover:text-ultra transition-colors">${c.name}</h3>
@@ -617,7 +749,7 @@ function buildRamadanCitiesHub(helpers) {
   if(!q) return;
   var groups=[].slice.call(document.querySelectorAll("[data-region-group]"));
   var cards=[].slice.call(document.querySelectorAll("[data-city]"));
-  var norm=function(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim();};
+  var norm=function(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[.'’-]+/g," ").replace(/\\s+/g," ").trim();};
   q.addEventListener("input",function(){
     var v=norm(q.value), shown=0;
     cards.forEach(function(c){
@@ -1214,6 +1346,7 @@ const GLOSSARY_TERMS = [
     ],
     related: [
       ["/glossary/khula/", "Khula in Islam"],
+      ["/glossary/muhallil/", "Nikah halala (muhallil) explained"],
       ["/glossary/fitna/", "Fitna meaning"],
       ["/glossary/rishta/", "Rishta meaning"],
       ["/blog/muslim-marriage-rules/", "Muslim marriage rules"],
@@ -1256,6 +1389,7 @@ const GLOSSARY_TERMS = [
     ],
     related: [
       ["/glossary/iddah/", "Iddah in Islam"],
+      ["/glossary/muhallil/", "Nikah halala (muhallil) explained"],
       ["/glossary/fitna/", "Fitna meaning"],
       ["/glossary/rishta/", "Rishta meaning"],
       ["/blog/mahr-islam/", "Mahr in Islam"],
@@ -1278,16 +1412,17 @@ const EXISTING_GLOSSARY_LINKS = [
 ];
 
 function buildGlossaryHub(helpers) {
-  const { SITE, articleSchema, breadcrumbSchema, pageHero, ctaBand } = helpers;
+  const { SITE, ORG_SCHEMA, articleSchema, breadcrumbSchema, pageHero, ctaBand } = helpers;
   const path = "/glossary/";
-  const title = "Islamic Marriage Glossary: Nikah, Mahr, Wali & More";
-  const description = "Plain-English guide to 24 key Islamic marriage terms: nikah, mahr, wali, talaq, khula, faskh, qiwamah, nafaqah, khalwah, fitna, rishta and iddah.";
-
   const allCards = [
     ...GLOSSARY_TERMS.map((t) => ({ term: t.term, arabic: t.arabic, href: t.path, desc: t.short })),
     ...WAVE2_GLOSSARY_TERMS.map((t) => ({ term: t.term, arabic: t.arabic, href: t.path, desc: t.short })),
+    ...WAVE6_GLOSSARY_TERMS.map((t) => ({ term: t.term, arabic: t.arabic, href: t.path, desc: t.short })),
     ...EXISTING_GLOSSARY_LINKS.map(([term, arabic, href, desc]) => ({ term, arabic, href, desc })),
   ].sort((a, b) => a.term.localeCompare(b.term));
+
+  const title = "Islamic Marriage Glossary: Nikah, Mahr, Wali & More";
+  const description = `Plain-English guide to ${allCards.length} key Islamic marriage terms: nikah, mahr, wali, nazrah, haya, sakinah, talaq, khula, qiwamah, nafaqah and iddah.`;
 
   const definedTermSet = {
     "@type": "DefinedTermSet",
@@ -1304,9 +1439,9 @@ function buildGlossaryHub(helpers) {
   };
 
   const body = `${pageHero({
-    eyebrow: "Glossary",
+    eyebrow: `Glossary · ${allCards.length} Terms`,
     h1: "Islamic marriage terms, explained simply",
-    lead: "24 key words you hear during a Muslim marriage search, from nikah, mahr and wali to talaq, khula, qiwamah, khalwah, fitna and rishta. Plain English, no jargon.",
+    lead: `${allCards.length} key words you hear during a Muslim marriage search, from nikah, mahr and wali to nazrah, haya, sakinah, talaq, khula, qiwamah, khalwah and rishta. Plain English, no jargon.`,
     spot: "",
   })}
 
@@ -1329,11 +1464,11 @@ function buildGlossaryHub(helpers) {
   <div class="prose-page mx-auto max-w-3xl mt-16">
     <h2>Tools to use alongside these guides</h2>
     <ul>
-      <li><a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a> (with a filterable question picker).</li>
+      <li><a href="/nikah-checklist/">Interactive nikah checklist</a>, <a href="/nikah-question-generator/">halal marriage question generator</a> and <a href="/wali-intro-template/">walī intro template</a>.</li>
+      <li><a href="/nikah-nama-conditions-builder/">Nikah nama conditions builder</a> and <a href="/mahram-checker/">interactive Islamic mahram checker</a>.</li>
       <li><a href="/mahr-calculator/">Mahr calculator &amp; nikah nama split planner</a>, <a href="/nikah-readiness-quiz/">nikah readiness quiz</a> and <a href="/iddah-calculator/">iddah calculator</a>.</li>
-      <li><a href="/blog/muslim-marriage-cv/">Free Muslim marriage CV / biodata maker</a> (runs in your browser, nothing uploaded).</li>
-      <li><a href="/blog/nikah-invitation-wording/">Free nikah invitation wording maker</a> (adds the Hijri date automatically).</li>
-      <li><a href="/hijri-date-today/">Live Hijri date today and Islamic calendar 2027</a> and <a href="/ramadan-2027/">Ramadan 2027 timetables by city</a>.</li>
+      <li><a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a> and <a href="/blog/muslim-marriage-cv/">free Muslim marriage CV maker</a>.</li>
+      <li><a href="/hijri-date-today/">Live Hijri date today and Islamic calendar 2027</a> and <a href="/ramadan-2027/">Ramadan 2027 timetables for ${ALL_CITIES.length} cities</a>.</li>
       <li><a href="/dua-for-marriage/">Authentic duas for marriage in Islam</a> and our <a href="/muslim-population-world/">world Muslim population data hub</a>.</li>
     </ul>
   </div>
@@ -1347,7 +1482,7 @@ ${ctaBand("glossary_footer", "Put these principles into practice", "Muslim Match
     title,
     description,
     priority: "0.8",
-    schema: [articleSchema(title, path, "2026-12-24"), definedTermSet, breadcrumbSchema("Glossary", path)],
+    schema: [ORG_SCHEMA, articleSchema(title, path, "2026-12-24", description), definedTermSet, breadcrumbSchema("Glossary", path)],
     body,
   };
 }
@@ -1384,7 +1519,7 @@ function buildGlossaryTermPage(t, helpers) {
     <h2>Related terms and guides</h2>
     <ul>
       ${t.related.map(([h, label]) => `<li><a href="${h}">${label}</a></li>`).join("\n      ")}
-      <li><a href="/glossary/">See all 24 terms in the Islamic marriage glossary</a></li>
+      <li><a href="/glossary/">See all 34 terms in the Islamic marriage glossary</a></li>
     </ul>
   </div>
 </section>

@@ -118,6 +118,8 @@ export function footer() {
       ["Nikah checklist", "/nikah-checklist/"],
       ["Marriage question generator", "/nikah-question-generator/"],
       ["Walī intro template", "/wali-intro-template/"],
+      ["Nikah nama conditions builder", "/nikah-nama-conditions-builder/"],
+      ["Mahram checker", "/mahram-checker/"],
       ["Islamic marriage glossary", "/glossary/"],
       ["Dua for marriage", "/dua-for-marriage/"],
       ["World Muslim population", "/muslim-population-world/"],

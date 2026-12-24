@@ -89,7 +89,7 @@ function buildPages(IOS_LIVE) {
   <li><a href="/blog/how-to-get-married-in-islam/">How to get married in Islam, step by step</a></li>
   <li><a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a></li>
   <li><a href="/dua-for-marriage/">Authentic Qur'an duas for marriage and best times</a></li>
-  <li><a href="/glossary/">Islamic marriage glossary (24 terms explained in plain English)</a></li>
+  <li><a href="/glossary/">Islamic marriage glossary (34 terms explained in plain English)</a></li>
   <li>Also see: <a href="/muslim-marriage-app-with-wali/">Muslim marriage app with a walī</a> and <a href="/divorced-muslim-marriage-app/">divorced &amp; widowed Muslim marriage</a>.</li>
 </ul>`,
       faq: [

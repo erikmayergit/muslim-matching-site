@@ -325,6 +325,7 @@ export const WAVE2_GLOSSARY_TERMS = [
       ["/glossary/iddah/", "Iddah in Islam"],
       ["/glossary/khula/", "Khula in Islam"],
       ["/glossary/faskh/", "Faskh in Islam"],
+      ["/glossary/muhallil/", "Nikah halala (muhallil) explained"],
       ["/glossary/nafaqah/", "Nafaqah in Islam"],
       ["/blog/mahr-islam/", "Mahr in Islam"],
     ],
@@ -358,6 +359,9 @@ export const WAVE2_GLOSSARY_TERMS = [
     ],
     related: [
       ["/glossary/fitna/", "Fitna meaning"],
+      ["/glossary/haya/", "Haya (modesty) in Islam"],
+      ["/glossary/nazrah/", "Nazrah (halal viewing)"],
+      ["/mahram-checker/", "Interactive Islamic mahram checker"],
       ["/glossary/khitbah/", "Khitbah in Islam"],
       ["/blog/mahram/", "Who is a mahram?"],
       ["/blog/what-is-a-wali/", "What is a walī?"],
@@ -394,6 +398,7 @@ export const WAVE2_GLOSSARY_TERMS = [
       ["/glossary/talaq/", "Talaq in Islam"],
       ["/glossary/khula/", "Khula in Islam"],
       ["/glossary/iddah/", "Iddah in Islam"],
+      ["/glossary/muhallil/", "Nikah halala (muhallil) explained"],
       ["/glossary/nafaqah/", "Nafaqah in Islam"],
       ["/blog/muslim-marriage-contract/", "Muslim marriage contract"],
     ],
@@ -429,6 +434,10 @@ export const WAVE2_GLOSSARY_TERMS = [
     related: [
       ["/glossary/sadaq/", "Sadaq (mahr) in Islam"],
       ["/glossary/khitbah/", "Khitbah in Islam"],
+      ["/glossary/rukhsati/", "Rukhsati vs nikah"],
+      ["/glossary/shighar/", "Nikah al-shighar"],
+      ["/glossary/misyar/", "Nikah misyar"],
+      ["/glossary/nikah-mutah/", "Nikah mut'ah"],
       ["/blog/nikah-ceremony/", "Nikah ceremony step by step"],
       ["/blog/how-to-recite-nikah/", "How to recite nikah"],
       ["/blog/nikah-nama/", "Nikah nama certificate"],
@@ -464,6 +473,8 @@ export const WAVE2_GLOSSARY_TERMS = [
     related: [
       ["/glossary/nafaqah/", "Nafaqah in Islam"],
       ["/glossary/mawaddah/", "Mawaddah and rahmah"],
+      ["/glossary/sakinah/", "Sakinah (tranquility) in marriage"],
+      ["/glossary/rahmah/", "Rahmah (mercy) in marriage"],
       ["/glossary/kafaah/", "Kafa'ah (compatibility)"],
       ["/blog/muslim-marriage-rules/", "Muslim marriage rules"],
       ["/blog/questions-to-ask-before-marriage-islam/", "100 marriage questions"],
@@ -500,6 +511,8 @@ export const WAVE2_GLOSSARY_TERMS = [
       ["/glossary/qiwamah/", "Qiwamah in Islam"],
       ["/glossary/sadaq/", "Sadaq (mahr) in Islam"],
       ["/glossary/talaq/", "Talaq in Islam"],
+      ["/glossary/misyar/", "Nikah misyar"],
+      ["/glossary/nikah-mutah/", "Nikah mut'ah"],
       ["/glossary/faskh/", "Faskh in Islam"],
       ["/blog/mahr-islam/", "Mahr in Islam"],
     ],
@@ -528,6 +541,8 @@ ${ayahCard("30:21")}
     ],
     related: [
       ["/glossary/qiwamah/", "Qiwamah in Islam"],
+      ["/glossary/sakinah/", "Sakinah (tranquility) in marriage"],
+      ["/glossary/rahmah/", "Rahmah (mercy) in marriage"],
       ["/glossary/kafaah/", "Kafa'ah (compatibility)"],
       ["/dua-for-marriage/", "Dua for marriage in Islam"],
       ["/blog/love-verses-in-the-quran/", "Love verses in the Qur'an"],
@@ -562,6 +577,9 @@ ${ayahCard("30:21")}
     ],
     related: [
       ["/glossary/khalwah/", "Khalwah in Islam"],
+      ["/glossary/nazrah/", "Nazrah (halal viewing)"],
+      ["/glossary/istisharah/", "Istisharah (seeking counsel)"],
+      ["/glossary/haya/", "Haya (modesty) in Islam"],
       ["/glossary/qabul/", "Ijab and qabul"],
       ["/glossary/rishta/", "Rishta meaning"],
       ["/glossary/fitna/", "Fitna meaning"],
@@ -593,6 +611,8 @@ ${ayahCard("30:21")}
     related: [
       ["/glossary/qiwamah/", "Qiwamah in Islam"],
       ["/glossary/mawaddah/", "Mawaddah and rahmah"],
+      ["/glossary/istisharah/", "Istisharah (seeking counsel)"],
+      ["/glossary/rukhsati/", "Rukhsati vs nikah"],
       ["/glossary/rishta/", "Rishta meaning"],
       ["/muslim-population-world/", "World Muslim population"],
       ["/blog/muslim-marriage-rules/", "Muslim marriage rules"],
@@ -623,6 +643,9 @@ ${ayahCard("30:21")}
     ],
     related: [
       ["/glossary/qabul/", "Ijab and qabul"],
+      ["/glossary/shighar/", "Nikah al-shighar"],
+      ["/glossary/misyar/", "Nikah misyar"],
+      ["/glossary/nikah-mutah/", "Nikah mut'ah"],
       ["/glossary/nafaqah/", "Nafaqah in Islam"],
       ["/glossary/talaq/", "Talaq in Islam"],
       ["/blog/mahr-islam/", "Mahr in Islam"],
@@ -663,7 +686,7 @@ function buildWave2GlossaryTerm(t, helpers) {
     <h2>Related terms and guides</h2>
     <ul>
       ${t.related.map(([h, label]) => `<li><a href="${h}">${label}</a></li>`).join("\n      ")}
-      <li><a href="/glossary/">See all 24 terms in the Islamic marriage glossary</a></li>
+      <li><a href="/glossary/">See all 34 terms in the Islamic marriage glossary</a></li>
     </ul>
   </div>
 </section>
