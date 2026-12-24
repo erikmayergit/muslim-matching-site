@@ -476,12 +476,12 @@ export const CITY_GROUPS = [
       {
         name: "Riyadh", slug: "riyadh", country: "Saudi Arabia",
         localNote: "Because Riyadh sits east of Makkah within Arabia Standard Time, both fajr and maghrib occur roughly twenty-five to thirty minutes earlier than in Makkah each day.",
-        communityHtml: `Read our full <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+        communityHtml: `Explore our <a href="/muslim-marriage-app-middle-east/">Middle East &amp; GCC marriage app guide</a>, try our <a href="/zakat-calculator/">Zakat calculator</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
       },
       {
         name: "Dubai", slug: "dubai", country: "UAE",
         localNote: "Dubai observes Gulf Standard Time (UTC+4), with comfortable winter fasting weather in February and steady daylight hours that shift by less than forty minutes across the whole month.",
-        communityHtml: `Read our full <a href="/blog/ramadan-2027/">Ramadan 2027 guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or see <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`,
+        communityHtml: `Explore our <a href="/muslim-marriage-app-middle-east/">Middle East Muslim marriage app guide</a>, check <a href="/eid-al-fitr-2027/dubai/">Eid al-Fitr 2027 in Dubai</a>, or use our <a href="/zakat-calculator/">Zakat calculator</a>.`,
       },
       {
         name: "Karachi", slug: "karachi", country: "Pakistan",
@@ -511,7 +511,7 @@ export const CITY_GROUPS = [
       {
         name: "Doha", slug: "doha", country: "Qatar",
         localNote: "Doha follows Qatar's official prayer calculation method on Arabia Standard Time (UTC+3). Mild February weather makes winter fasting comfortable, with maghrib around 5:23 PM on Day 1.",
-        communityHtml: `Read our <a href="/muslim-marriage-app-with-wali/">walī-led Muslim marriage app guide</a>, browse our <a href="/glossary/">Islamic marriage glossary</a>, or take our <a href="/nikah-readiness-quiz/">nikah readiness quiz</a>.`,
+        communityHtml: `Explore our <a href="/muslim-marriage-app-middle-east/">Middle East &amp; GCC marriage app guide</a>, read our <a href="/muslim-marriage-app-with-wali/">walī-led marriage guide</a>, or take our <a href="/nikah-readiness-quiz/">nikah readiness quiz</a>.`,
       },
       {
         name: "Singapore", slug: "singapore", country: "Singapore",
@@ -728,10 +728,14 @@ function buildRamadanCitiesHub(helpers) {
 <section class="wrap -mt-4">
   <div class="mx-auto max-w-5xl">
     <div class="mb-6 flex flex-wrap gap-3 text-sm">
-      <a href="/blog/ramadan-2027/" class="btn-store !min-h-0 !py-2.5 !px-4 !text-xs">Main Ramadan 2027 guide</a>
-      <a href="/blog/eid-al-fitr-2027/" class="btn-store !min-h-0 !py-2.5 !px-4 !text-xs">Eid al-Fitr 2027</a>
-      <a href="/blog/eid-al-adha-2027/" class="btn-store !min-h-0 !py-2.5 !px-4 !text-xs">Eid al-Adha 2027</a>
-      <a href="/hijri-date-today/" class="btn-store !min-h-0 !py-2.5 !px-4 !text-xs">Hijri date today</a>
+      <a href="/blog/ramadan-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Main Ramadan 2027 guide</a>
+      <a href="/taraweeh-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Taraweeh 2027</a>
+      <a href="/laylatul-qadr-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Laylatul Qadr 2027</a>
+      <a href="/zakat-al-fitr-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Zakat al-Fitr 2027</a>
+      <a href="/zakat-calculator/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Zakat calculator</a>
+      <a href="/eid-al-fitr-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Eid al-Fitr 2027 by city</a>
+      <a href="/blog/eid-al-adha-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Eid al-Adha 2027</a>
+      <a href="/hijri-date-today/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Hijri date today</a>
     </div>
     <div class="mb-8">
       <label for="rc-filter" class="block text-sm font-semibold text-ink">Find your city</label>
@@ -951,7 +955,7 @@ ${pageHero({
 
     <h2>Key Ramadan and Eid dates for ${city.name}</h2>
     <ul>
-      <li><strong>Expected first fast:</strong> Monday 8 February 2027 (first taraweeh Sunday night, 7 February).</li>
+      <li><strong>Expected first fast:</strong> Monday 8 February 2027 (first <a href="/taraweeh-2027/">taraweeh</a> Sunday night, 7 February).</li>
       <li><strong>Last ten nights begin:</strong> Saturday 27 February 2027 at sunset (maghrib at ${rows[19].maghrib}).</li>
       <li><strong>Night of the 27th:</strong> Friday 5 March 2027 at sunset (maghrib at ${rows[25].maghrib}).</li>
       <li><strong>Eid al-Fitr 2027:</strong> expected Tuesday 9 March or Wednesday 10 March 2027. See our <a href="/blog/eid-al-fitr-2027/">Eid al-Fitr 2027 guide</a>.</li>
@@ -1465,7 +1469,9 @@ function buildGlossaryHub(helpers) {
     <h2>Tools to use alongside these guides</h2>
     <ul>
       <li><a href="/nikah-checklist/">Interactive nikah checklist</a>, <a href="/nikah-question-generator/">halal marriage question generator</a> and <a href="/wali-intro-template/">walī intro template</a>.</li>
-      <li><a href="/nikah-nama-conditions-builder/">Nikah nama conditions builder</a> and <a href="/mahram-checker/">interactive Islamic mahram checker</a>.</li>
+      <li><a href="/nikah-nama-conditions-builder/">Nikah nama conditions builder</a>, <a href="/nikah-budget-calculator/">nikah budget calculator</a>, <a href="/islamic-marriage-compatibility-quiz/">deal-breaker check</a> and <a href="/mahram-checker/">interactive Islamic mahram checker</a>.</li>
+      <li><a href="/zakat-calculator/">Zakat calculator</a>, <a href="/zakat-al-fitr-2027/">Zakat al-Fitr 2027</a>, <a href="/laylatul-qadr-2027/">Laylatul Qadr 2027</a>, <a href="/taraweeh-2027/">Taraweeh 2027</a> and <a href="/eid-al-fitr-2027/">Eid al-Fitr 2027 by city</a>.</li>
+      <li><a href="/revert-muslim-nikah-guide/">Revert Muslim nikah guide</a> and legal nikah guides (<a href="/blog/is-a-nikah-legally-binding-in-uk/">UK</a>, <a href="/is-a-nikah-legally-binding-in-usa/">USA</a>, <a href="/is-a-nikah-legally-binding-in-canada/">Canada</a>, <a href="/is-a-nikah-legally-binding-in-australia/">Australia</a>).</li>
       <li><a href="/mahr-calculator/">Mahr calculator &amp; nikah nama split planner</a>, <a href="/nikah-readiness-quiz/">nikah readiness quiz</a> and <a href="/iddah-calculator/">iddah calculator</a>.</li>
       <li><a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a> and <a href="/blog/muslim-marriage-cv/">free Muslim marriage CV maker</a>.</li>
       <li><a href="/hijri-date-today/">Live Hijri date today and Islamic calendar 2027</a> and <a href="/ramadan-2027/">Ramadan 2027 timetables for ${ALL_CITIES.length} cities</a>.</li>

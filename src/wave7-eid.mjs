@@ -1,0 +1,276 @@
+// Wave 7 Compounding Engine: Eid al-Fitr 2027 Hub + 12 Tier-1 City Prayer-Window Guides (13 pages)
+// All Fajr & Sunrise times read dynamically from verified src/ramadan-2027-times.json (AlAdhan, Feb-Mar 2027).
+// Eid prayer window begins ~15 minutes after sunrise (once the sun rises a spear's length above the horizon)
+// and extends until just before solar zenith (Dhuhr). Exact jama'ah times are set by each local masjid.
+//
+// Rules enforced:
+// - GL-007: zero Qur'an/hadith typed from memory; link to verified pages/sources.
+// - L-05 plain English, no em-dashes, no prices, no competitor names, ORG_SCHEMA on every page.
+// - Titles <= 65 chars, meta descriptions <= 155 chars, zero raw '&' in HTML text.
+
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const DIR = dirname(fileURLToPath(import.meta.url));
+const TIMES = JSON.parse(readFileSync(join(DIR, "ramadan-2027-times.json"), "utf8"));
+const UPDATED = "2026-12-24";
+const UPDATED_HUMAN = "24 December 2026";
+
+function addMins(hhmm, delta) {
+  const [h, m] = hhmm.split(":").map(Number);
+  const tot = h * 60 + m + delta;
+  return `${String(Math.floor(tot / 60) % 24).padStart(2, "0")}:${String(tot % 60).padStart(2, "0")}`;
+}
+
+export const EID_CITIES = [
+  {
+    name: "London", slug: "london", country: "UK", tzLabel: "UK Time (GMT)",
+    moneyHref: "/muslim-marriage-app-uk/", moneyLabel: "UK Muslim marriage app guide",
+    localNote: "Major London mosques (such as East London Mosque, London Central Mosque at Regent's Park and Wembley/park congregations) typically run multiple Eid jama'ahs between 7:00 AM and 10:00 AM on GMT. Confirm whether your local mosque observes Tuesday 9 March or Wednesday 10 March after Monday evening's crescent announcement.",
+  },
+  {
+    name: "Birmingham", slug: "birmingham", country: "UK", tzLabel: "UK Time (GMT)",
+    moneyHref: "/muslim-marriage-app-uk/", moneyLabel: "UK Muslim marriage app guide",
+    localNote: "Birmingham hosts some of Britain's largest outdoor Eid in the Park congregations alongside multiple early indoor jama'ahs at Green Lane Masjid, Birmingham Central Mosque and local masjids on GMT. Check your mosque's moon sighting announcement on Monday evening, 8 March 2027.",
+  },
+  {
+    name: "Manchester", slug: "manchester", country: "UK", tzLabel: "UK Time (GMT)",
+    moneyHref: "/muslim-marriage-app-uk/", moneyLabel: "UK Muslim marriage app guide",
+    localNote: "Across Manchester, Rusholme, Cheetham Hill and Salford, mosques announce the confirmed Eid day via local UK sighting committees or Saudi alignment, running back-to-back Eid prayers from around 7:15 AM through mid-morning on GMT.",
+  },
+  {
+    name: "New York", slug: "new-york", country: "USA", tzLabel: "Eastern Time (EST)",
+    moneyHref: "/muslim-marriage-app-usa/", moneyLabel: "US Muslim marriage app guide",
+    localNote: "New York City public schools are officially closed on Tuesday 9 March 2027 for Eid al-Fitr, matching the Fiqh Council of North America calendar. Because Ramadan finishes before the 14 March US daylight saving switch, Eid morning stays on Eastern Standard Time.",
+  },
+  {
+    name: "Chicago", slug: "chicago", country: "USA", tzLabel: "Central Time (CST)",
+    moneyHref: "/muslim-marriage-app-usa/", moneyLabel: "US Muslim marriage app guide",
+    localNote: "Greater Chicago mosques and suburban Islamic centres (including Bridgeview, Villa Park and Schaumburg) schedule multiple indoor and convention-hall Eid prayers on Central Standard Time, with most FCNA-aligned mosques marking Tuesday 9 March 2027.",
+  },
+  {
+    name: "Houston", slug: "houston", country: "USA", tzLabel: "Central Time (CST)",
+    moneyHref: "/muslim-marriage-app-usa/", moneyLabel: "US Muslim marriage app guide",
+    localNote: "Houston's Islamic Society of Greater Houston (ISGH) and local mosques typically organize large morning Eid gatherings across Greater Houston on Central Standard Time. Pay Zakat al-Fitr before heading to the Eid prayer.",
+  },
+  {
+    name: "Los Angeles", slug: "los-angeles", country: "USA", tzLabel: "Pacific Time (PST)",
+    moneyHref: "/muslim-marriage-app-usa/", moneyLabel: "US Muslim marriage app guide",
+    localNote: "Southern California mosques divide between FCNA calculation (Tuesday 9 March) and local sighting committees (which may announce Wednesday 10 March). All Eid prayers fall on Pacific Standard Time before the 14 March clock change.",
+  },
+  {
+    name: "Dallas", slug: "dallas", country: "USA", tzLabel: "Central Time (CST)",
+    moneyHref: "/muslim-marriage-app-usa/", moneyLabel: "US Muslim marriage app guide",
+    localNote: "Across Dallas, Plano, Richardson and Irving, major DFW masjids (such as EPIC, IANT and Valley Ranch) run several morning Eid shifts on Central Standard Time; verify your masjid's confirmed day on Monday evening, 8 March.",
+  },
+  {
+    name: "Toronto", slug: "toronto", country: "Canada", tzLabel: "Eastern Time (EST)",
+    moneyHref: "/muslim-marriage-app-canada/", moneyLabel: "Canada Muslim marriage app guide",
+    localNote: "Across Toronto, Mississauga, Brampton and Scarborough, mosques and Islamic centres run early and mid-morning Eid prayers on Eastern Standard Time before Canada's 14 March clock change. Confirm Tuesday 9 March vs Wednesday 10 March with your local masjid.",
+  },
+  {
+    name: "Sydney", slug: "sydney", country: "Australia", tzLabel: "Australian Eastern Daylight Time (AEDT)",
+    moneyHref: "/muslim-marriage-app-australia/", moneyLabel: "Australia Muslim marriage app guide",
+    localNote: "Australian National Imams Council (ANIC) and local sighting committees confirm Sydney's exact Eid day after 29 Ramadan sunset. Outdoor park congregations and major western Sydney mosques hold early morning prayers on AEDT.",
+  },
+  {
+    name: "Dubai", slug: "dubai", country: "UAE", tzLabel: "Gulf Standard Time (GST)",
+    moneyHref: "/muslim-marriage-app-middle-east/", moneyLabel: "Middle East Muslim marriage app guide",
+    localNote: "Dubai's Islamic Affairs and Charitable Activities Department (IACAD) sets the official unified Eid prayer time shortly after sunrise (around 15 to 20 minutes after shuruq) across all Dubai mosques and musallas on Gulf Standard Time.",
+  },
+  {
+    name: "Paris", slug: "paris", country: "France", tzLabel: "Central European Time (CET)",
+    moneyHref: "/muslim-marriage-app-europe/", moneyLabel: "European Muslim marriage app guide",
+    localNote: "Across Paris and Île-de-France, the Grande Mosquée de Paris and local Islamic councils confirm Eid al-Fitr (expected Tuesday 9 March 2027) on Central European Time before Europe's late-March daylight saving shift.",
+  },
+];
+
+function buildEidHub({ SITE, ORG_SCHEMA, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }) {
+  const path = "/eid-al-fitr-2027/";
+  const title = "Eid al-Fitr 2027 Prayer Windows & Dates by City";
+  const description = "Expected Eid al-Fitr 2027 date (Tue 9 Mar or Wed 10 Mar), earliest Eid prayer sunrise windows for 12 major cities, and Zakat al-Fitr deadline.";
+
+  const faq = [
+    ["When is Eid al-Fitr 2027 expected?", "Eid al-Fitr (1 Shawwal 1448 AH) is expected on Tuesday 9 March 2027 (if Ramadan is 29 days) or Wednesday 10 March 2027 (if Ramadan is 30 days), confirmed by crescent moon sighting on Monday evening, 8 March 2027."],
+    ["When does the Eid al-Fitr prayer window start and end?", "Under classical Sunni fiqh, the Eid prayer window opens roughly 15 to 20 minutes after local sunrise (once the sun rises a spear's length above the horizon) and closes just before solar zenith (Dhuhr). Each local masjid picks a fixed jama'ah time inside that window."],
+    ["When is the deadline to pay Zakat al-Fitr?", `Pay <a class="text-ultra underline" href="/zakat-al-fitr-2027/">Zakat al-Fitr (Fitrana)</a> before the Eid al-Fitr prayer begins so needy families receive it in time for Eid. Many mosques collect it in the last few days of Ramadan to distribute ahead of Eid morning.`],
+    ["Is fasting allowed on Eid al-Fitr?", "No. Fasting is prohibited on Eid al-Fitr (1 Shawwal) and Eid al-Adha. It is Sunnah to eat an odd number of dates before heading out to the Eid al-Fitr prayer."],
+  ];
+
+  const cards = EID_CITIES.map((c) => {
+    const d9 = TIMES[c.name].days["09-03-2027"];
+    const eidWin = addMins(d9[1], 15);
+    return `<a href="/eid-al-fitr-2027/${c.slug}/" class="card p-5 block hover:border-ultra transition-colors group">
+      <div class="flex items-baseline justify-between gap-2">
+        <h3 class="font-display text-xl font-bold text-ink group-hover:text-ultra transition-colors">${c.name}</h3>
+        <span class="text-xs text-ink/60">${c.country}</span>
+      </div>
+      <p class="mt-2 text-xs text-ink/65 tabular-nums">9 Mar Sunrise: <strong class="text-ink">${d9[1]}</strong> · Earliest Eid window: <strong class="text-ultra">${eidWin}</strong></p>
+      <p class="mt-1 text-xs text-ink/60 tabular-nums">Fajr: ${d9[0]} (${c.tzLabel})</p>
+    </a>`;
+  }).join("\n      ");
+
+  const body = `${pageHero({
+    eyebrow: "Eid al-Fitr 1448 AH · 12 Cities",
+    h1: "Eid al-Fitr 2027 dates &amp; prayer windows by city",
+    lead: "Expected date: Tuesday 9 March 2027 (or Wednesday 10 March depending on moon sighting). Pick your city for verified Fajr, sunrise and earliest Eid prayer times.",
+    spot: "",
+  })}
+
+<section class="wrap -mt-4">
+  <div class="mx-auto max-w-5xl">
+    <div class="mb-6 flex flex-wrap gap-2.5 text-sm">
+      <a href="/blog/eid-al-fitr-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Full Eid al-Fitr 2027 guide</a>
+      <a href="/zakat-al-fitr-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Zakat al-Fitr 2027 rules</a>
+      <a href="/zakat-calculator/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">Zakat calculator</a>
+      <a href="/ramadan-2027/" class="btn-store min-h-[44px] !py-2.5 !px-4 !text-xs">100 Ramadan city timetables</a>
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      ${cards}
+    </div>
+
+    <div class="prose-page mx-auto max-w-3xl mt-14">
+      <h2>Sunnah checklist for Eid al-Fitr morning</h2>
+      <ol>
+        <li><strong>Pay <a href="/zakat-al-fitr-2027/">Zakat al-Fitr</a> before Eid prayer:</strong> obligatory for every Muslim household member so the poor celebrate with dignity.</li>
+        <li><strong>Perform ghusl and wear your best clean, modest clothes:</strong> honouring the day of gratitude after Ramadan.</li>
+        <li><strong>Eat an odd number of dates before leaving for prayer:</strong> marking the end of the Ramadan fast.</li>
+        <li><strong>Recite the Eid takbirat aloud on the way to prayer</strong> and greet family and neighbours with <em>TaqabbalAllahu minna wa minkum</em>.</li>
+      </ol>
+      <p>Preparing for marriage in Shawwal 2027? The Prophet ﷺ married Aisha in Shawwal, making the months after Eid a blessed time for nikah. Explore our <a href="/nikah-checklist/">interactive nikah checklist</a>, <a href="/mahr-calculator/">mahr calculator</a> and <a href="/muslim-marriage-app/">Muslim Matching</a>. Updated ${UPDATED_HUMAN}.</p>
+    </div>
+  </div>
+</section>
+
+<div class="mt-16"></div>
+${faqBlock(faq, { heading: "Questions about Eid al-Fitr 2027" })}
+${ctaBand("eid_hub_footer", "Shawwal is a blessed month for nikah", "Muslim Matching helps practising Muslims vet for marriage in five written stages with no photos and no private chat.")}`;
+
+  return {
+    path,
+    title,
+    description,
+    priority: "0.8",
+    schema: [
+      ORG_SCHEMA,
+      articleSchema(title, path, UPDATED, description),
+      faqSchema(faq),
+      breadcrumbSchema("Eid al-Fitr 2027 by city", path),
+    ],
+    body,
+  };
+}
+
+function buildEidCityPage(city, { SITE, ORG_SCHEMA, articleSchema, faqSchema, pageHero, faqBlock, ctaBand }) {
+  const data = TIMES[city.name];
+  if (!data) throw new Error(`Missing times for Eid city ${city.name}`);
+  const d9 = data.days["09-03-2027"];
+  const d10 = data.days["10-03-2027"];
+  const win9 = addMins(d9[1], 15);
+  const win10 = addMins(d10[1], 15);
+
+  const path = `/eid-al-fitr-2027/${city.slug}/`;
+  const title = `Eid al-Fitr 2027 ${city.name}: Date & Prayer Window`;
+  const description = `Eid al-Fitr 2027 in ${city.name}, ${city.country}: expected Tue 9 Mar (or Wed 10 Mar). Sunrise ${d9[1]}, earliest Eid prayer window ${win9}, Zakat al-Fitr deadline.`;
+
+  const siblings = EID_CITIES.filter((c) => c.slug !== city.slug);
+
+  const faq = [
+    [`When is Eid al-Fitr 2027 in ${city.name}?`, `Eid al-Fitr in ${city.name} is expected on Tuesday 9 March 2027 (if Ramadan is 29 days) or Wednesday 10 March 2027 (if Ramadan is 30 days), confirmed by your local masjid or moon sighting council on Monday evening, 8 March.`],
+    [`What time can Eid prayer start in ${city.name}?`, `On Tuesday 9 March 2027, sunrise in ${city.name} is at ${d9[1]} (${city.tzLabel}), so the earliest permissible Eid prayer window opens around ${win9}. On Wednesday 10 March, sunrise is ${d10[1]} (earliest window around ${win10}). Always check your specific mosque's scheduled jama'ah time.`],
+    [`When is the Zakat al-Fitr deadline in ${city.name}?`, `Zakat al-Fitr (Fitrana) must be paid before the Eid al-Fitr prayer begins in ${city.name}. Pay through your local mosque or trusted charity a few days early so it reaches needy families before Eid morning.`],
+  ];
+
+  const crumb = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Muslim Matching", item: SITE + "/" },
+      { "@type": "ListItem", position: 2, name: "Eid al-Fitr 2027", item: SITE + "/eid-al-fitr-2027/" },
+      { "@type": "ListItem", position: 3, name: city.name, item: SITE + path },
+    ],
+  };
+
+  const body = `${pageHero({
+    eyebrow: `Eid al-Fitr 2027 · ${city.country}`,
+    h1: `Eid al-Fitr 2027 in ${city.name}`,
+    lead: `Expected date: Tuesday 9 March 2027 (or Wednesday 10 March after local moon sighting). Sunrise in ${city.name} is ${d9[1]}, opening the earliest Eid prayer window around ${win9} (${city.tzLabel}).`,
+    spot: "",
+  })}
+
+<section class="wrap -mt-6">
+  <div class="mx-auto max-w-3xl">
+    <div class="grid gap-3 sm:grid-cols-3">
+      <div class="card p-5 text-center">
+        <p class="text-xs font-semibold uppercase tracking-wide text-ink/60">Expected Eid Date</p>
+        <p class="mt-2 font-display text-2xl font-bold text-ultra">Tue 9 Mar 2027</p>
+        <p class="mt-1 text-xs text-ink/60">or Wed 10 Mar (moon sighting)</p>
+      </div>
+      <div class="card p-5 text-center">
+        <p class="text-xs font-semibold uppercase tracking-wide text-ink/60">9 Mar Sunrise</p>
+        <p class="mt-2 font-display text-2xl font-bold text-ink tabular-nums">${d9[1]}</p>
+        <p class="mt-1 text-xs text-ink/60">Fajr ${d9[0]} · ${city.tzLabel}</p>
+      </div>
+      <div class="card p-5 text-center">
+        <p class="text-xs font-semibold uppercase tracking-wide text-ink/60">Earliest Eid Window</p>
+        <p class="mt-2 font-display text-2xl font-bold text-ultra tabular-nums">${win9}</p>
+        <p class="mt-1 text-xs text-ink/60">~15 min after sunrise until Dhuhr</p>
+      </div>
+    </div>
+
+    <div class="prose-page mt-12">
+      <h2>Eid al-Fitr 2027 prayer window in ${city.name}</h2>
+      <p>Because mosques confirm 1 Shawwal 1448 AH after sunset on Monday 8 March 2027, both possible Eid morning windows for ${city.name} are shown below (times via AlAdhan, ${city.tzLabel}). Updated ${UPDATED_HUMAN}.</p>
+      <p class="!mt-2 !mb-1 !text-xs !text-ink/60 sm:hidden">Swipe sideways to see all columns →</p>
+      <div class="cmp-wrap" tabindex="0" role="region" aria-label="Eid al-Fitr 2027 morning times in ${city.name}">
+        <table class="cmp cmp-3">
+          <caption class="sr-only">Eid al-Fitr 2027 morning prayer window in ${city.name}</caption>
+          <thead><tr><th scope="col">Possible Eid Day</th><th scope="col">Fajr / Sunrise</th><th scope="col">Earliest Eid Prayer Window</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tuesday 9 March 2027</th><td>Fajr ${d9[0]} · Sunrise ${d9[1]}</td><td>From ~${win9} until before Dhuhr</td></tr>
+            <tr><th scope="row">Wednesday 10 March 2027</th><td>Fajr ${d10[0]} · Sunrise ${d10[1]}</td><td>From ~${win10} until before Dhuhr</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>${city.localNote}</p>
+
+      <h2>Before you leave for Eid prayer in ${city.name}</h2>
+      <ul>
+        <li><strong>Pay <a href="/zakat-al-fitr-2027/">Zakat al-Fitr (Fitrana)</a> before prayer:</strong> confirm your local ${city.name} mosque's 2027 per-person rate and pay for every household member.</li>
+        <li><strong>Check annual Zakat al-Mal:</strong> calculate your 2.5% Zakat privately with our <a href="/zakat-calculator/">Zakat calculator</a>.</li>
+        <li><strong>Review the last ten nights:</strong> see <a href="/laylatul-qadr-2027/">Laylatul Qadr 2027 odd nights</a> and your full <a href="/ramadan-2027/${city.slug}/">Ramadan 2027 ${city.name} timetable</a>.</li>
+        <li><strong>Planning for marriage in Shawwal?</strong> Read our <a href="${city.moneyHref}">${city.moneyLabel}</a> or browse our <a href="/nikah-checklist/">interactive nikah checklist</a>.</li>
+      </ul>
+
+      <h2>Other Eid al-Fitr 2027 city guides</h2>
+      <p><a href="/eid-al-fitr-2027/">All 12 Eid cities</a> · ${siblings.map((s) => `<a href="/eid-al-fitr-2027/${s.slug}/">${s.name}</a>`).join(" · ")}</p>
+    </div>
+  </div>
+</section>
+
+<div class="mt-16"></div>
+${faqBlock(faq, { heading: `Questions about Eid al-Fitr 2027 in ${city.name}` })}
+${ctaBand(`eid_${city.slug}_footer`, "Looking for a righteous spouse after Ramadan?", "Muslim Matching helps practising Muslims vet for marriage in five written stages with no photos and no private chat.")}`;
+
+  return {
+    path,
+    title,
+    description,
+    priority: "0.7",
+    schema: [
+      ORG_SCHEMA,
+      articleSchema(title, path, UPDATED, description),
+      faqSchema(faq),
+      crumb,
+    ],
+    body,
+  };
+}
+
+export function wave7EidPages(helpers) {
+  return [
+    buildEidHub(helpers),
+    ...EID_CITIES.map((c) => buildEidCityPage(c, helpers)),
+  ];
+}
