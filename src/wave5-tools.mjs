@@ -182,7 +182,7 @@ ${pageHero({
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about preparing for nikah" })}
-${ctaBand("nikah_checklist_footer", "Handle Step 1 cleanly with five written stages", "Muslim Matching puts deal breakers first with no photos and no private chat, then connects the brother to her walī when both confirm yes.")}
+${ctaBand("nikah_checklist_footer", "Check compatibility in writing before families meet", "Muslim Matching is the middle path: no photos, no open chat, five AI-checked written stages, and her walī enters only after both confirm yes.")}
 
 <script>
 (function(){
@@ -499,7 +499,7 @@ ${pageHero({
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about vetting a potential spouse" })}
-${ctaBand("question_gen_footer", "Run all 5 stages privately inside the app", "Pick 3 questions per round for your match to answer in writing, rate every reply privately, and unlock her walī's number only when both say yes.")}
+${ctaBand("question_gen_footer", "Run all five guided written stages inside the app", "Pick 3 questions per round for your match to answer in writing, checked by AI before delivery. Leave attraction and chemistry for in person with her walī.")}
 
 <script>
 (function(){
@@ -754,7 +754,7 @@ JazakAllahu khayran for your time,
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about contacting a walī" })}
-${ctaBand("wali_template_footer", "Reach the walī step without months of talking", "Muslim Matching walks both people through five written stages with no photos and no chat, then shares her walī's phone number when both are sure.")}
+${ctaBand("wali_template_footer", "Call her walī with compatibility already settled", "No photos, no open chat, five AI-checked written stages, and her walī's number is shared only after both confirm yes.")}
 
 <script>
 (function(){

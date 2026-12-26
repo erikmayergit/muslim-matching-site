@@ -135,7 +135,7 @@ Meals required: 30 | Per day: $12.00 | Total: $360.00</div>
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about Fidyah and Kaffarah in Islam" })}
-<div class="no-print">${ctaBand("fidyah_footer", "Prepare your heart and home for Ramadan 2027", "Muslim Matching helps practising Muslims find a serious spouse without photos or private chat, ending with her walī.")}</div>
+<div class="no-print">${ctaBand("fidyah_footer", "Looking for marriage? Check compatibility first.", "Muslim Matching is the middle path: no photos, no open chat, five AI-checked written stages, and her walī enters only after both confirm yes.")}</div>
 
 <script>
 (function(){
@@ -336,7 +336,7 @@ Completed Juz (0/30, 0%): None yet</div>
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about finishing the Qur'an in Ramadan" })}
-<div class="no-print">${ctaBand("khatam_footer", "Build a home grounded in the Qur'an", "Muslim Matching helps practising Muslims vet for marriage through five written stages with no photos and no private chat.")}</div>
+<div class="no-print">${ctaBand("khatam_footer", "Check compatibility first, leave attraction for in person with her walī", "Muslim Matching has no photos and no open chat. Five AI-checked written stages settle compatibility before her walī gets the call.")}</div>
 
 <script>
 (function(){
@@ -547,7 +547,7 @@ Foundation checks (0/6): open in your browser to fill and print your personal no
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about Istikhāra for marriage" })}
-<div class="no-print">${ctaBand("istikhara_footer", "Get clear written facts before deciding", "Muslim Matching walks both people through five structured written stages with no photos and no chat, then hands over to her walī.")}</div>
+<div class="no-print">${ctaBand("istikhara_footer", "Get clear written facts before deciding", "Muslim Matching walks matched users through five AI-checked written stages with no photos and no open chat, then hands over to her walī when both say yes.")}</div>
 
 <script>
 (function(){

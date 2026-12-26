@@ -2,7 +2,7 @@
 // so new and re-rendered blog posts come out the same as the reskinned ones.
 // Run: node src/export-cadence.mjs ~/cadence/supabase/functions/seo-publish/mm-shell.ts
 import { writeFileSync } from "node:fs";
-import { header, footer, CTA_SCRIPT, storeButtons, APP_STORE_ID, IOS_LIVE } from "./layout.mjs";
+import { header, footer, CTA_SCRIPT, storeButtons, APP_STORE_ID, IOS_LIVE, PLATFORM_FREE } from "./layout.mjs";
 import { GUIDE_MAP, fixArticleLinks } from "./link-map.mjs";
 import { BLOG_FONTS, BLOG_STYLE, BLOG_INDEX, groupedPostList, relatedBlock, postJsonLd } from "./blog-shared.mjs";
 
@@ -21,8 +21,8 @@ export const MM_POST_CTA = ${j(`<!-- mm:cta -->
 <aside class="mt-12 mx-auto" style="max-width:68ch">
   <div class="panel p-8 sm:p-10 text-center">
     <div class="eyebrow">Muslim Matching</div>
-    <h3 class="display text-2xl sm:text-3xl leading-tight mt-2">Ready to start looking for a spouse?</h3>
-    <p class="text-[15px] sm:text-base leading-relaxed mt-3 mx-auto text-muted" style="max-width:52ch">Muslim Matching has no photos, no chat and no calls. You ask each other real questions in writing over five stages, then the brother speaks to her walī. It is free on iPhone, Android and in your browser.</p>
+    <h3 class="display text-2xl sm:text-3xl leading-tight mt-2">Check compatibility first, before her walī gets the call</h3>
+    <p class="text-[15px] sm:text-base leading-relaxed mt-3 mx-auto text-muted" style="max-width:54ch">Muslim Matching is the middle path between photo dating apps and cold calls to a stranger's father. You never upload a photo, there is no open chat, AI checks every written message before delivery, and her walī's number is shared only after both say yes. ${PLATFORM_FREE}</p>
     <div class="mt-6">${storeButtons("blog_post_end", { center: true })}</div>
   </div>
 </aside>

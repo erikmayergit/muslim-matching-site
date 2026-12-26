@@ -156,7 +156,7 @@ ${pageHero({
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about calculating Zakat" })}
-<div class="no-print">${ctaBand("zakat_calc_footer", "Purify your wealth and prepare for a blessed home", "Muslim Matching helps practising Muslims vet for marriage through five written stages with no photos and no private chat.")}</div>
+<div class="no-print">${ctaBand("zakat_calc_footer", "Check compatibility first before bringing a match to her walī", "Muslim Matching is the middle path: no photos, no open chat, five AI-checked written stages, and attraction checked last in person with her family.")}</div>
 
 <script>
 (function(){
@@ -372,7 +372,7 @@ ${pageHero({
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about nikah &amp; walimah budgets" })}
-<div class="no-print">${ctaBand("nikah_budget_footer", "Find a spouse who values simplicity and deen", "Muslim Matching puts wedding expectations, mahr and finances in writing before families meet. Free to start.")}</div>
+<div class="no-print">${ctaBand("nikah_budget_footer", "Align on mahr, finances and lifestyle before families meet", "No photos, no open chat, five AI-checked written stages starting with deal breakers, and her walī enters only after both confirm yes.")}</div>
 
 <script>
 (function(){
@@ -542,7 +542,7 @@ ${pageHero({
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about marriage deal breakers" })}
-<div class="no-print">${ctaBand("compat_check_footer", "Test real compatibility in five written stages", "No photos, no private chat, 24-hour move clock, and her walī's number at stage 5. Free to start on Muslim Matching.")}</div>
+<div class="no-print">${ctaBand("compat_check_footer", "Check compatibility first. Leave attraction for in person, with her walī.", "No photos, no open chat, AI checks every written message before delivery on a 24-hour clock, and her walī's number unlocks only after both confirm yes.")}</div>
 
 <script>
 (function(){
