@@ -667,7 +667,7 @@ function buildWaliTemplate({ SITE, ORG_SCHEMA, articleSchema, faqSchema, breadcr
   const faq = [
     ["Should a brother call or text her walī first?", "A short, respectful message (SMS or WhatsApp) introducing yourself first and asking for a convenient 10-minute phone call is usually best. It lets her father or walī take the call calmly without being caught off guard at work or during family time."],
     ["What should a brother include in his first message to a walī?", "Keep it clear, humble and concise: full Islamic greeting (As-salamu alaykum), your name, where you live, how you and his daughter vetted for marriage (for example, through structured written questions with no photos or chat), and a respectful request for a brief call at his convenience."],
-    ["How does a revert sister approach a local imam to act as her walī?", `Introduce yourself to a trustworthy masjid imam or Islamic centre leader before a specific proposal is urgent. Explain that you are a revert sister seeking marriage the halal way and ask whether he or the masjid's marriage office can serve as your <a class="text-ultra underline" href="/blog/what-is-a-wali/">walī</a> and help vet serious brothers. See our <a class="text-ultra underline" href="/muslim-marriage-app-for-reverts/">reverts marriage guide</a>.`],
+    ["How does a revert sister approach a local imam to act as her walī?", `Introduce yourself to a trustworthy masjid imam or Islamic centre leader before a specific proposal is urgent. Explain that you are a revert sister seeking marriage the halal way and ask whether he or the masjid's marriage office can serve as your <a class="text-ultra underline" href="/blog/what-is-a-wali/">walī</a> and help vet practising brothers. See our <a class="text-ultra underline" href="/muslim-marriage-app-for-reverts/">reverts marriage guide</a>.`],
     ["Does this tool store names or messages?", "No. Everything is generated locally inside your browser and disappears when you close the tab. Nothing is sent to any server."],
   ];
 
@@ -683,7 +683,7 @@ JazakAllahu khayran for your time,
   const body = `${pageHero({
     eyebrow: "Free Browser Tool · Adab &amp; Respect",
     h1: "Walī introduction &amp; proposal message builder",
-    lead: "Draft a calm, respectful Islamic message to reach out to her father or walī, introduce a serious brother to your family, or ask your local masjid imam to serve as walī.",
+    lead: "Draft a calm, respectful Islamic message to reach out to her father or walī, introduce a vetted brother to your family, or ask your local masjid imam to serve as walī.",
     spot: "",
   })}
 
@@ -695,7 +695,7 @@ JazakAllahu khayran for your time,
           <label for="wt-scene" class="block text-sm font-semibold text-ink">Choose your situation</label>
           <select id="wt-scene" class="mt-1.5 w-full max-w-full min-h-[46px] rounded-xl border border-line2 bg-white px-3.5 py-2.5 text-base text-ink">
             <option value="brother-to-wali">Brother messaging her father / walī for the first time</option>
-            <option value="sister-to-wali">Sister introducing a serious brother to her father / walī</option>
+            <option value="sister-to-wali">Sister introducing a vetted brother to her father / walī</option>
             <option value="revert-to-imam">Revert sister approaching a local masjid imam to act as walī</option>
             <option value="brother-followup">Brother following up respectfully after the first family meeting</option>
           </select>
@@ -781,11 +781,11 @@ ${ctaBand("wali_template_footer", "Call her walī with compatibility already set
     }
     if(s==="sister-to-wali"){
       var greet2=recip?("As-salamu alaykum "+recip+","):"As-salamu alaykum Baba,";
-      return greet2+"\\n\\nI wanted to share something respectfully with you. I have been vetting a serious brother for marriage through structured written questions (no photos and no private chat), and we are aligned on deen, family expectations and timeline.\\n\\nBefore anything goes any further, I would love for him to speak directly with you so you can evaluate his character and family background. Are you comfortable if I share your phone number so he can message you to arrange a quick call "+win+"?\\n\\nJazakAllahu khayran,\\n"+sender;
+      return greet2+"\\n\\nI wanted to share something respectfully with you. I have been vetting a brother for marriage through structured written questions (no photos and no private chat), and we are aligned on deen, family expectations and timeline.\\n\\nBefore anything goes any further, I would love for him to speak directly with you so you can evaluate his character and family background. Are you comfortable if I share your phone number so he can message you to arrange a quick call "+win+"?\\n\\nJazakAllahu khayran,\\n"+sender;
     }
     if(s==="revert-to-imam"){
       var greet3=recip?("As-salamu alaykum "+recip+","):"As-salamu alaykum Imam,";
-      return greet3+"\\n\\nMy name is "+sender+fromCity+". I am a revert Muslim sister who is seeking marriage in a modest, halal way. Because I do not have a Muslim male guardian in my family, I wanted to introduce myself to you early and ask whether you or the masjid's marriage office would be willing to serve as my wali and help vet serious marriage proposals when the time comes.\\n\\nCould I schedule a brief meeting or call "+win+" to introduce myself properly?\\n\\nJazakAllahu khayran,\\n"+sender;
+      return greet3+"\\n\\nMy name is "+sender+fromCity+". I am a revert Muslim sister who is seeking marriage in a modest, halal way. Because I do not have a Muslim male guardian in my family, I wanted to introduce myself to you early and ask whether you or the masjid's marriage office would be willing to serve as my wali and help vet marriage proposals when the time comes.\\n\\nCould I schedule a brief meeting or call "+win+" to introduce myself properly?\\n\\nJazakAllahu khayran,\\n"+sender;
     }
     var greet4=recip?("As-salamu alaykum "+recip+","):"As-salamu alaykum,";
     return greet4+"\\n\\nJazakAllahu khayran to you and your family for welcoming me and taking the time to speak. I left the conversation with genuine respect for your family and would be grateful to continue getting to know your daughter in whatever modest, chaperoned manner you prefer.\\n\\nPlease take all the time you need for istikhara and family discussion, and let me know whenever you are comfortable speaking again "+win+". I am also glad to share references from my local masjid or community if helpful.\\n\\nJazakAllahu khayran,\\n"+sender;

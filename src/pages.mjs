@@ -184,7 +184,7 @@ const broke = `<section class="bg-ink text-white">
         <p class="mt-4 text-[15px] leading-relaxed text-ink/75">Compatibility comes first so nobody wastes months. Attraction and chemistry come last, in person, with her walī involved. No photos and no open chat. Matched users communicate only through guided written stages checked by AI before messages go out, and her walī enters only after both confirm yes.</p>
       </div>
     </div>
-    <p class="mt-12 text-[15px] text-white/60 max-w-2xl">The Prophet ﷺ said that when a person marries, they have completed half of the religion. That is why compatibility comes first and her walī enters before attraction is checked.</p>
+    <p class="mt-12 text-[15px] text-white/60 max-w-2xl">The Prophet ﷺ said that when a man marries, he has fulfilled half of the religion. That is why compatibility comes first and her walī enters before attraction is checked.</p>
     <p class="mt-2 text-xs text-white/35">Mishkat al-Masabih 3096, graded sound by al-Albani (Sahih al-Targhib 1916).</p>
   </div>
 </section>`;
@@ -470,7 +470,7 @@ ${ctaBand("how_footer", "Check compatibility first, before her walī gets the ca
       <li><strong>No cold calls from strangers.</strong> Your phone number never sits on a profile and never goes out on first interest.</li>
     </ul>
     <h2>How compatibility gets checked before your call</h2>
-    <p>Two people who mutually match move through five guided written stages in order: deal breakers, worldview, marriage views, lifestyle and next steps. In each round, your daughter picks 3 questions for the brother to answer in writing, and he picks 3 for her. Neither side answers their own questions, and AI checks every written submission before delivery.</p>
+    <p>Two people who mutually match move through five guided written stages in order: deal breakers, worldview, marriage views, lifestyle and next steps. In each round, your daughter picks 3 questions for the brother to answer in writing, and he picks 3 for her. Each person answers only the other's questions, and AI checks every written submission before delivery.</p>
     <p>The topics are the ones families actually care about: polygyny, hijra, living with in-laws, which scholars they follow, children, finances, schooling, the mahr, the wedding and the timing. Read our <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a> or try our <a href="/wali-intro-template/">walī introduction templates</a> and <a href="/tools/">free pre-marriage tools</a>.</p>
     <h2>Where you come in</h2>
     <p>Only after stage 5, when both confirm yes, does the brother receive your name and phone number. You speak to a man whose answers on the hard deal breakers are already settled, so you can ask him directly about any topic and arrange an in-person meeting to see if attraction and chemistry are there.</p>
@@ -478,7 +478,7 @@ ${ctaBand("how_footer", "Check compatibility first, before her walī gets the ca
   </div>
   <aside class="panel p-7 h-fit lg:sticky lg:top-24" data-reveal="2">
     <h2 class="display text-2xl">Share this with your daughter or son</h2>
-    <p class="mt-3 text-[15px] text-muted leading-relaxed">Send this page to your daughter, sister or son so they can check compatibility first before bringing someone to the family.</p>
+    <p class="mt-3 text-[15px] text-muted leading-relaxed">Share this page with your daughter, sister or son to help check compatibility first before bringing a prospect to the family.</p>
     <button type="button" data-share data-cta="share" data-spot="wali_aside" class="btn-primary mt-6 w-full">Share this page <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg></button>
     <p class="mt-5 text-xs font-semibold text-ink/45">Or start free</p>
     <div class="mt-2">${storeButtons("wali_aside")}</div>
@@ -568,7 +568,7 @@ ${ctaBand("brothers_footer", "Guard your gaze and check compatibility first", PL
     ["You never upload a photo", "Profiles show a drawn, eyeless figure instead of a face picture, so nobody can collect, screenshot or misuse photos of you."],
     ["No open chat, no calls", "There is no open messaging box and no audio or video calling, removing late-night texting and pressure to move off the app."],
     ["AI checks every message before delivery", "Automated rules and AI review every written question and answer before delivery, blocking flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive."],
-    ["Report or block immediately", "Report or block any profile at any time from the profile menu. When you report someone, they are blocked immediately."],
+    ["Report or block immediately", "Report or block any profile at any time from the profile menu. Reporting blocks the other person immediately."],
     ["18+ only, zero ads", "Only adults aged 18 or older can join. There are no ads and no tracking inside the app."],
     ["Her walī enters only after both say yes", "Nothing moves off the app until both complete all five stages and confirm yes, unlocking her walī's phone number for the brother."],
   ].map(([t, d], i) => `<div class="panel p-7" data-reveal="${(i % 3) + 1}"><h2 class="font-semibold text-[18px]">${t}</h2><p class="mt-2 text-[16px] leading-relaxed text-muted">${d}</p></div>`).join("\n  ")}
@@ -577,7 +577,7 @@ ${ctaBand("brothers_footer", "Guard your gaze and check compatibility first", PL
   <h2>Something not right?</h2>
   <p>Open the profile, tap the menu, and choose <strong>Report</strong> or <strong>Block</strong>. You can also write to <a href="mailto:support@muslim-matching.com">support@muslim-matching.com</a>, and we read every message.</p>
   <h2>What we do not check</h2>
-  <p>We do not check IDs and we do not run background checks, so we cannot confirm that what someone writes about themselves is true. Involve your family and her walī before any commitment, verify references offline, and never send money to a match. Read our <a href="/muslim-marriage-red-flags/">marriage red flags guide</a>, <a href="/is-muslim-matching-legit/">who runs Muslim Matching and what it costs</a>, and <a href="/for-walis/">our page for walīs and families</a>.</p>
+  <p>We do not check IDs and we do not run background checks, so we cannot confirm that what people write about themselves is true. Involve your family and her walī before any commitment, verify references offline, and never send money to a match. Read our <a href="/muslim-marriage-red-flags/">marriage red flags guide</a>, <a href="/is-muslim-matching-legit/">who runs Muslim Matching and what it costs</a>, and <a href="/for-walis/">our page for walīs and families</a>.</p>
   <p>For legal details, read our <a href="/child-safety">child protection standards</a> and our <a href="/privacy">privacy policy</a>.</p>
 </section>
 ${ctaBand("safety_footer", "Check compatibility first, before her walī gets the call", PLATFORM_FREE)}`,
@@ -1274,7 +1274,7 @@ ${linkDirectory("Vetting guides, glossary &amp; paths", [
     title: "Muslim Matrimony App: Beyond a Biodata | Muslim Matching",
     description: "A Muslim matrimony app for singles and families: deen, family and background first, no photos uploaded, five AI-checked written stages, then her wali.",
     h1: "A Muslim matrimony app that goes further than a biodata",
-    lead: "A biodata tells you how someone describes themselves. Five AI-checked written stages settle compatibility before families ever get on the phone.",
+    lead: "A biodata tells you how people describe themselves. Five AI-checked written stages settle compatibility before families ever get on the phone.",
     img: "03-full-profile",
     imgAlt: "A full profile with roots, ethnicity, languages, sect and salah",
     stepsHeading: "A rishta, step by step",

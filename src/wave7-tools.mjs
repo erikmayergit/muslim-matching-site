@@ -450,7 +450,7 @@ ${faqBlock(faq, { heading: "Questions about nikah &amp; walimah budgets" })}
 function buildCompatibilityCheck({ SITE, ORG_SCHEMA, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }) {
   const path = "/islamic-marriage-compatibility-quiz/";
   const title = "Islamic Marriage Compatibility Check: 12 Deal Breakers";
-  const description = "Map your 12 Islamic marriage deal breakers (children, living with in-laws, hijra, work, polygyny, riba & timeline) and export a clean snapshot.";
+  const description = "Map your 12 Islamic marriage deal breakers (children, living with in-laws, hijra, work, polygyny, riba & timeline) and export a private snapshot.";
 
   const faq = [
     ["How is this different from the nikah readiness quiz?", `Our <a class="text-ultra underline" href="/nikah-readiness-quiz/">nikah readiness quiz</a> checks whether you are personally prepared for marriage across five pillars. This compatibility check maps your 12 concrete Stage-1 deal-breaker positions so you can spot mismatches immediately.`],
@@ -502,7 +502,7 @@ function buildCompatibilityCheck({ SITE, ORG_SCHEMA, articleSchema, faqSchema, b
 ${pageHero({
   eyebrow: "Free Browser Tool · Stage-1 Snapshot",
   h1: "Islamic marriage deal-breaker check",
-  lead: "Lock in your real stance across the 12 core deal breakers that decide whether a Muslim marriage works, then copy or print your private snapshot to compare with a serious match or walī.",
+  lead: "Lock in your real stance across the 12 core deal breakers that decide whether a Muslim marriage works, then copy or print your private snapshot to compare with a vetted match or walī.",
   spot: "",
 })}
 
