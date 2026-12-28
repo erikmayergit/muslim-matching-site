@@ -36,14 +36,14 @@
 
   /* Home top */
   .hero { --gh: 150px; }
-  .hero-copy { padding-top: 100px; }
-  .hero-art { position: relative; height: 400px; margin: 6px auto 0; width: 100%; max-width: 420px; }
+  .hero-copy { padding-top: 96px; }
+  .hero-art { position: relative; height: 380px; margin: -6px auto 0; width: 100%; max-width: 420px; }
   .hero-sun { left: 0; bottom: calc(var(--gh) * .22); width: 250px; height: 250px; }
   .hero-couple { position: absolute; z-index: 2; left: 34px; bottom: calc(var(--gh) * .26); height: 300px; width: auto; max-width: none; }
   .hero-phone { position: absolute; right: 2px; top: 20px; width: 172px; transform: rotate(7deg); }
   @media (min-width: 640px) {
     .hero { --gh: 190px; }
-    .hero-copy { padding-top: 140px; }
+    .hero-copy { padding-top: 128px; }
     .hero-art { height: 500px; max-width: 540px; }
     .hero-sun { width: 330px; height: 330px; }
     .hero-couple { height: 390px; left: 44px; }
@@ -51,12 +51,15 @@
   }
   @media (min-width: 1024px) {
     .hero { --gh: 200px; }
-    .hero-copy { padding-top: 132px; padding-bottom: calc(var(--gh) + 28px); }
-    .hero-art { height: 660px; max-width: none; margin: 0; align-self: end; }
+    .hero-copy { padding-top: 124px; padding-bottom: calc(var(--gh) + 24px); }
+    .hero-art { height: 600px; max-width: none; margin: 0; align-self: end; }
     .hero-sun { width: 360px; height: 360px; left: -30px; bottom: calc(var(--gh) * .3); }
     .hero-couple { height: 430px; left: 0; }
-    .hero-phone { width: 262px; top: 36px; right: -8px; }
+    .hero-phone { width: 262px; top: 0; right: 6px; }
   }
+  /* Very large screens: the whole page grows, so it does not sit small in the middle. */
+  @media (min-width: 1800px) { html { zoom: 1.15; } }
+  @media (min-width: 2300px) { html { zoom: 1.4; } }
   .page-hero h1 span { color: rgba(255, 255, 255, .78); }
   /* Blocks that used to tuck under the old page top now start below the garden. */
   .page-hero + [class*="-mt-"], .page-hero + .wrap { margin-top: 2.5rem !important; }
