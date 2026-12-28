@@ -646,6 +646,142 @@ ${faqBlock(FAQ_NOPHOTO, { heading: "About marriage apps without photos" })}
 ${ctaBand("kw_nophoto_footer", "Start with who they are", "It's free on iPhone, Android and in your browser.")}`,
   });
 
+  // MORE PAGES LIKE NO-PHOTOS (28 Dec 2026): Erik, 28 Dec: "lets make more like this", about the
+  // no-photos page (5 clicks from 46 views, the best rate on the site). One app feature per page,
+  // plain words, facts only from the pages above. The app asks for no location (checked in the app code 28 Dec).
+  const CHECKED_28 = "28 December 2026";
+  const byline28 = `<p class="!mt-0 !text-sm">By the Muslim Matching team. Checked on ${CHECKED_28}.</p>`;
+  const FIVE_STAGES = `<ol>
+  <li><strong>Deal breakers.</strong> Polygyny, hijra, children, the in-laws, the mahr.</li>
+  <li><strong>Worldview.</strong> Which scholars you follow and how you practise.</li>
+  <li><strong>Marriage views.</strong> Who does what at home, raising children, divorce.</li>
+  <li><strong>Lifestyle.</strong> Money, schooling, family visits, travel.</li>
+  <li><strong>Next steps.</strong> The walī, the wedding and the timing.</li>
+</ol>`;
+  const MORE_LIKE = (skip) => `<p>More about how it works: ${[
+    ["/muslim-marriage-app-no-photos/", "an app without photos or chat"],
+    ["/free-muslim-marriage-app/", "what is free"],
+    ["/muslim-marriage-app-without-swiping/", "an app without swiping"],
+    ["/private-muslim-marriage-app/", "a private marriage app"],
+  ].filter(([p]) => p !== skip).map(([p, t]) => `<a href="${p}">${t}</a>`).join(", ")}.</p>`;
+
+  // 1. FREE
+  const FREE_PATH = "/free-muslim-marriage-app/";
+  const FAQ_FREE = [
+    ["Is there a free Muslim marriage app?", "Yes. On Muslim Matching you can browse, send 5 requests every 12 hours, do all five stages of questions and reach her walī without paying."],
+    ["What does Premium add?", `Premium shows you who sent you a request and lets you accept it. It also gives you 25 requests every 12 hours. ${PRICE_LINE}`],
+    ["Can sisters get Premium for free?", "Yes. Sisters who can't afford Premium can get it for free in the app."],
+    ["Are there ads?", "No. There are no ads, and we don't sell your data."],
+    ["Do I need a card to start?", "No. You can sign up and use the free part without a card. You only pay if you choose Premium."],
+  ];
+  pages.push({
+    path: FREE_PATH,
+    title: "Free Muslim Marriage App: What You Get Without Paying",
+    description: "Muslim Matching is a free Muslim marriage app. Browse, send 5 requests every 12 hours, do all five stages and reach her walī without paying.",
+    schema: [APP_SCHEMA, articleSchema("A free Muslim marriage app", FREE_PATH, "2026-12-28"), faqSchema(FAQ_FREE), breadcrumbSchema("Free Muslim marriage app", FREE_PATH)],
+    body: `${pageHero({ eyebrow: "Free to use", h1: "A free Muslim marriage app", lead: "On Muslim Matching you can go all the way from the first request to her walī's number without paying. Premium is there if you want more, but you don't need it to get married.", spot: "kw_free_hero" })}
+<section class="wrap mt-16 grid lg:grid-cols-[1.4fr_1fr] gap-12 items-start">
+  <div class="prose-page max-w-2xl min-w-0" data-reveal>${byline28}
+<h2>What is free</h2>
+<ul>
+  <li>Making a profile and browsing everyone.</li>
+  <li>Sending 5 requests every 12 hours.</li>
+  <li>All five stages of questions with every match.</li>
+  <li>The last step: when you're both sure, the brother gets her walī's number.</li>
+</ul>
+<h2>What Premium adds</h2>
+<p>Premium shows you who sent you a request and lets you accept it. It also gives you 25 requests every 12 hours instead of 5.</p>
+${table(["Premium plan", "US price"], PLANS.map(([n, p]) => ({ name: n, cells: [p] })), "Premium prices in the US")}
+<p>Other countries have their own prices, and you see yours before you pay. Premium renews until you cancel. Sisters who can't afford Premium can get it for free in the app.</p>
+<h2>How a match works</h2>
+<p>There are no photos, no chat and no calls. When you both say yes to each other's profile, you answer five stages of questions in writing:</p>
+${FIVE_STAGES}
+<h2>Free, but not for everyone</h2>
+<p>There's no chat and nobody has a photo. If you want either, another app will suit you better. We're also new and small, so in some cities you'll find only a few people. Here is <a href="/is-muslim-matching-legit/">who runs Muslim Matching</a>.</p>
+${MORE_LIKE(FREE_PATH)}</div>
+  <div class="mx-auto w-full max-w-[290px] lg:sticky lg:top-24" data-reveal="2"><div class="phone">${IMG("01-browse", "Browsing profiles on Muslim Matching for free, with avatars instead of photos")}</div></div>
+</section>
+<div class="mt-20"></div>
+${faqBlock(FAQ_FREE, { heading: "About a free Muslim marriage app" })}
+${ctaBand("kw_free_footer", "Start for free", "On iPhone, Android and in your browser.")}`,
+  });
+
+  // 2. WITHOUT SWIPING
+  const SWIPE_PATH = "/muslim-marriage-app-without-swiping/";
+  const FAQ_SWIPE = [
+    ["Is there a Muslim marriage app without swiping?", "Yes. On Muslim Matching you read a profile and send a request. There's no swiping and no photos to judge in a second."],
+    ["How many requests can I send?", "5 every 12 hours for free, or 25 with Premium. The limit makes you choose with care."],
+    ["What happens after a match?", "You answer five stages of questions in writing. When you're both sure, the brother gets her walī's number."],
+    ["Is there chat after a match?", "No. There's no chat and no calls. Every answer is checked before it's sent."],
+  ];
+  pages.push({
+    path: SWIPE_PATH,
+    title: "Muslim Marriage App Without Swiping | Muslim Matching",
+    description: "A Muslim marriage app without swiping: read who someone is, send one of 5 requests, answer five stages of questions, then he calls her walī.",
+    schema: [APP_SCHEMA, articleSchema("A Muslim marriage app without swiping", SWIPE_PATH, "2026-12-28"), faqSchema(FAQ_SWIPE), breadcrumbSchema("App without swiping", SWIPE_PATH)],
+    body: `${pageHero({ eyebrow: "No swiping", h1: "A Muslim marriage app without swiping", lead: "Swiping turns people into faces you judge in a second. On Muslim Matching you read who someone is, and you only get 5 requests every 12 hours, so you choose with care.", spot: "kw_swipe_hero" })}
+<section class="wrap mt-16 grid lg:grid-cols-[1.4fr_1fr] gap-12 items-start">
+  <div class="prose-page max-w-2xl min-w-0" data-reveal>${byline28}
+<h2>What you do instead of swiping</h2>
+<p>Every profile has an avatar, not a photo. You read how the person practises, their family and background, where they live and what they're looking for. If it fits, you send a request.</p>
+<p>You get 5 requests every 12 hours for free. That's few on purpose. It makes you read before you ask.</p>
+<h2>After you both say yes</h2>
+<p>There's no chat. You answer five stages of questions in writing:</p>
+${FIVE_STAGES}
+<p>You write your own answer before you can see theirs. When you're both sure, the brother gets her walī's number, and the families take it from there.</p>
+<h2>Swiping apps and Muslim Matching</h2>
+${table(["", "Swiping apps", "Muslim Matching"], [
+  { name: "How you choose", cells: ["A photo, in a second", "Their deen, family and goals"] },
+  { name: "How many you can ask", cells: ["Often no limit", "5 every 12 hours, or 25 with Premium"] },
+  { name: "After a match", cells: ["Private chat", "Five stages of written questions"] },
+  { name: "Where it ends", cells: ["Up to you", "Her walī"] },
+], "Swiping apps and Muslim Matching")}
+<h2>Who it doesn't suit</h2>
+<p>If you want to see many faces fast, this isn't the app for you. We're also new and small, so in some cities you'll find only a few people.</p>
+${MORE_LIKE(SWIPE_PATH)}</div>
+  <div class="mx-auto w-full max-w-[290px] lg:sticky lg:top-24" data-reveal="2"><div class="phone">${IMG("03-full-profile", "A full profile on Muslim Matching: deen, roots and goals instead of a photo to swipe")}</div></div>
+</section>
+<div class="mt-20"></div>
+${faqBlock(FAQ_SWIPE, { heading: "About marriage apps without swiping" })}
+${ctaBand("kw_swipe_footer", "Read first, then ask", "It's free on iPhone, Android and in your browser.")}`,
+  });
+
+  // 3. PRIVATE
+  const PRIV_PATH = "/private-muslim-marriage-app/";
+  const FAQ_PRIV = [
+    ["Is there a private Muslim marriage app?", "Yes. On Muslim Matching nobody has a photo, so people from your masjid or work can't recognise your face. There's no chat, and the app asks for your country, not your city."],
+    ["Can people I know find me?", "They can't see your face. They see an avatar and what you write. Leave out details that would give you away, like your job title or your street."],
+    ["Does the app track where I am?", "No. It asks for your country only and doesn't use your location."],
+    ["Who sees my phone number?", "Nobody, until the end. When you're both sure, the brother gets her walī's number. Numbers and links in answers get blocked."],
+    ["What happens to my data?", "Our database is in Ireland. We don't sell your data and there are no ads. You can delete your account in the settings at any time."],
+  ];
+  pages.push({
+    path: PRIV_PATH,
+    title: "Private Muslim Marriage App: No Photos, No Chat | Muslim Matching",
+    description: "A private Muslim marriage app: no photo for people you know to spot, no chat, country only. When you're both sure, he calls her walī.",
+    schema: [APP_SCHEMA, articleSchema("A private Muslim marriage app", PRIV_PATH, "2026-12-28"), faqSchema(FAQ_PRIV), breadcrumbSchema("Private Muslim marriage app", PRIV_PATH)],
+    body: `${pageHero({ eyebrow: "Private", h1: "A private Muslim marriage app", lead: "Worried someone from your masjid, your work or your family will see you on a marriage app? On Muslim Matching nobody has a photo, there's no chat, and the app asks for your country, not your city.", spot: "kw_private_hero" })}
+<section class="wrap mt-16 grid lg:grid-cols-[1.4fr_1fr] gap-12 items-start">
+  <div class="prose-page max-w-2xl min-w-0" data-reveal>${byline28}
+<h2>Nobody sees your face</h2>
+<p>Every profile has an avatar, which is a drawn figure. There's no photo of you on the app, so there's nothing to recognise, save or share.</p>
+<h2>No city, no location</h2>
+<p>The app asks for your country only. It doesn't use your location. To stay private, leave out details that would give you away, like your job title or your street.</p>
+<h2>No chat, no numbers</h2>
+<p>There's no chat and no calls. Matches answer five stages of questions in writing. Each answer is checked before it's sent, and phone numbers, links, flirting and plans to meet get blocked. No check catches everything, so you can report or block someone at any time.</p>
+<p>Numbers only come at the end. When you're both sure, the brother gets her walī's number.</p>
+<h2>Your data</h2>
+<p>Our database is in Ireland. We don't sell your data and there are no ads. An AI model checks what you write before others see it. It gets only the text, not your account. You can delete your account in the settings at any time. Our <a href="/privacy">privacy policy</a> has the details.</p>
+<h2>What we can't promise</h2>
+<p>We don't check IDs, and what people write may not be true. Bring in your family and your walī before anyone agrees to a nikah. We're also new and small, so in some cities you'll find only a few people.</p>
+${MORE_LIKE(PRIV_PATH)}</div>
+  <div class="mx-auto w-full max-w-[290px] lg:sticky lg:top-24" data-reveal="2"><div class="phone">${IMG("05-safety", "Safety and privacy on Muslim Matching: no photos, no chat, report and block")}</div></div>
+</section>
+<div class="mt-20"></div>
+${faqBlock(FAQ_PRIV, { heading: "About a private Muslim marriage app" })}
+${ctaBand("kw_private_footer", "Look for a spouse in private", "It's free on iPhone, Android and in your browser.")}`,
+  });
+
   // IS IT LEGIT (19 Dec 2026): AI answers asked about our name mixed us up with other apps or did
   // not know us. Never name those apps here: only the comparison page may name other apps.
   const LEGIT_PATH = "/is-muslim-matching-legit/";
