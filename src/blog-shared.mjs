@@ -5,41 +5,41 @@
 // - the blog front page has a keyword title and posts grouped by topic.
 // The functions must not use anything outside themselves: they are copied to TypeScript as text.
 
-export const BLOG_FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />`;
+export const BLOG_FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />`;
 
 export const BLOG_STYLE = `<style>
-  .display{font-family:'Inter Tight',Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-0.03em;}
+  .display{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;letter-spacing:-0.035em;}
   .serif{font-family:'Amiri',Georgia,serif;}
   .mono{font-family:ui-monospace,Menlo,monospace;}
   @media (min-width:640px){ .post-title{max-width:20ch;} }
   .prose{max-width:68ch;}
   .prose>*:first-child{margin-top:0;}
-  .prose p{margin-top:1.2em;font-size:1.075rem;line-height:1.78;color:rgba(11,13,16,.68);}
-  .prose strong{color:#0B0D10;font-weight:600;}
+  .prose p{margin-top:1.2em;font-size:1.075rem;line-height:1.78;color:rgba(26,26,46,.68);}
+  .prose strong{color:#1A1A2E;font-weight:700;}
   .prose em{font-style:italic;}
-  .prose h2{font-family:'Inter Tight',Inter,sans-serif;font-weight:700;letter-spacing:-0.03em;font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;margin-top:1.9em;color:#0B0D10;}
-  .prose h3{font-weight:600;font-size:1.2rem;line-height:1.3;margin-top:1.5em;color:#0B0D10;}
-  .prose ul,.prose ol{margin-top:1.2em;padding-left:1.35em;color:rgba(11,13,16,.68);}
+  .prose h2{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;letter-spacing:-0.035em;font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;margin-top:1.9em;color:#1A1A2E;}
+  .prose h3{font-weight:700;font-size:1.2rem;line-height:1.3;margin-top:1.5em;color:#1A1A2E;}
+  .prose ul,.prose ol{margin-top:1.2em;padding-left:1.35em;color:rgba(26,26,46,.68);}
   .prose ul{list-style:disc;} .prose ol{list-style:decimal;}
   .prose li{margin-top:.5em;font-size:1.075rem;line-height:1.7;}
   .prose li::marker{color:#1E3FF5;}
   .prose a{color:#1E3FF5;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;}
   .prose a:hover{opacity:.8;}
-  .prose blockquote{margin:1.7em 0;padding:1em 1.25em;background:#F3F0E8;border-left:3px solid #E84A78;border-radius:0 1rem 1rem 0;}
-  .prose blockquote p{font-family:'Amiri',Georgia,serif;font-size:1.35rem;line-height:1.5;color:#0B0D10;margin-top:0;}
+  .prose blockquote{margin:1.7em 0;padding:1em 1.25em;background:#F4EFE3;border-left:3px solid #E84A78;border-radius:0 1rem 1rem 0;}
+  .prose blockquote p{font-family:'Amiri',Georgia,serif;font-size:1.35rem;line-height:1.5;color:#1A1A2E;margin-top:0;}
   .prose blockquote p+p{margin-top:.5em;}
-  .prose code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:#F3F0E8;padding:.12em .4em;border-radius:6px;color:#0B0D10;}
-  .prose pre{background:#0B0D10;color:#fff;padding:1.1em 1.3em;border-radius:1rem;overflow-x:auto;margin:1.5em 0;font-size:.86rem;}
+  .prose code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:#F4EFE3;padding:.12em .4em;border-radius:6px;color:#1A1A2E;}
+  .prose pre{background:#1A1A2E;color:#fff;padding:1.1em 1.3em;border-radius:1rem;overflow-x:auto;margin:1.5em 0;font-size:.86rem;}
   .prose pre code{background:none;padding:0;color:inherit;}
-  .prose hr{border:none;border-top:1px solid #E6E2D8;margin:2.4em 0;}
+  .prose hr{border:none;border-top:1px solid #EAE3D3;margin:2.4em 0;}
   .prose img{border-radius:18px;margin:1.8em 0;}
   .prose table{width:100%;margin-top:1.5em;border-collapse:collapse;font-size:.95rem;}
-  .prose th,.prose td{border-bottom:1px solid #E6E2D8;padding:.6em .5em;text-align:left;vertical-align:top;}
-  .hadith{background:#F3F0E8;border-left:3px solid #E84A78;border-radius:1rem;padding:1.25rem 1.4rem;margin:1.7em 0;}
-  .hadith .ar{font-family:'Amiri',Georgia,serif;direction:rtl;text-align:right;font-size:1.6rem;line-height:2.1;color:#0B0D10;}
-  .hadith .tr{font-style:italic;font-size:1.05rem;margin-top:.75rem;color:#0B0D10;}
-  .hadith .src{font-size:.75rem;letter-spacing:.04em;margin-top:.55rem;color:rgba(11,13,16,.55);}
-  .post-list > .post-card + .post-card,#post-list > .post-card + .post-card{border-top:1px solid #E6E2D8;}
+  .prose th,.prose td{border-bottom:1px solid #EAE3D3;padding:.6em .5em;text-align:left;vertical-align:top;}
+  .hadith{background:#F4EFE3;border-left:3px solid #E84A78;border-radius:1rem;padding:1.25rem 1.4rem;margin:1.7em 0;}
+  .hadith .ar{font-family:'Amiri',Georgia,serif;direction:rtl;text-align:right;font-size:1.6rem;line-height:2.1;color:#1A1A2E;}
+  .hadith .tr{font-style:italic;font-size:1.05rem;margin-top:.75rem;color:#1A1A2E;}
+  .hadith .src{font-size:.75rem;letter-spacing:.04em;margin-top:.55rem;color:rgba(26,26,46,.55);}
+  .post-list > .post-card + .post-card,#post-list > .post-card + .post-card{border-top:1px solid #EAE3D3;}
 </style>`;
 
 export const BLOG_INDEX = {

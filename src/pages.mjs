@@ -46,6 +46,9 @@ import {
 
 const IMG = (name, alt, cls = "", eager = false) =>
   `<img src="/assets/screens/${name}.webp" alt="${esc(alt)}" width="620" height="${name.startsWith("game-") ? 1344 : 1210}" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" class="block w-full h-auto ${cls}" />`;
+// Real app pages of 21 Dec 2026 (the captures behind the live store pictures), 660 x 1434.
+const GIMG = (name, alt, eager = false) =>
+  `<img src="/assets/garden/${name}.webp" alt="${esc(alt)}" width="660" height="1434" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" class="block w-full h-auto" />`;
 const PIECE = (name, alt) => `<img src="/assets/pieces/${name}.webp" alt="${esc(alt)}" loading="lazy" decoding="async" />`;
 
 const check = `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E3FF5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
@@ -102,19 +105,20 @@ const sectionHead = (eyebrow, title, sub) => `<div class="mx-auto max-w-3xl text
     ${sub ? `<p class="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-ink/55" style="text-wrap:pretty">${sub}</p>` : ""}
   </div>`;
 
-// A phone screen on a soft stage, clipped at the bottom, with an optional floating card.
-const phoneStage = (img, alt, piece, pieceAlt, { tilt = "0deg", card = "left-4 bottom-8 w-[62%]", cardTilt = "-3deg", h = "h-[420px] sm:h-[460px]" } = {}) => `<div class="stage ${h}">
-    <div class="absolute left-1/2 top-10 w-[230px] sm:w-[250px] -translate-x-1/2" style="transform:translateX(-50%) rotate(${tilt})"><div class="phone">${IMG(img, alt)}</div></div>
-    ${piece ? `<div class="float-card ${card}" style="transform:rotate(${cardTilt})">${PIECE(piece, pieceAlt)}</div>` : ""}
+// A phone on the store-picture colour with the garden under it, clipped at the bottom, with an optional floating card.
+// g = one of the 21 Dec app pages in assets/garden; s = which slice of the blue-to-rose colour (s1..s4).
+const phoneStage = (img, alt, piece, pieceAlt, { tilt = "0deg", card = "left-4 bottom-8 w-[62%]", cardTilt = "-3deg", h = "h-[440px] sm:h-[480px]", g = false, s = "s1", cardHtml = "" } = {}) => `<div class="stage ${s} ${h}">
+    <div class="absolute left-1/2 top-10 w-[230px] sm:w-[250px] -translate-x-1/2" style="transform:translateX(-50%) rotate(${tilt})"><div class="phone ${g ? "np" : ""}">${g ? GIMG(img, alt) : IMG(img, alt)}</div></div>
+    ${cardHtml ? `<div class="float-card ${card}" style="transform:rotate(${cardTilt})">${cardHtml}</div>` : piece ? `<div class="float-card ${card}" style="transform:rotate(${cardTilt})">${PIECE(piece, pieceAlt)}</div>` : ""}
   </div>`;
 
 const appWindow = (title, inner) => `<div class="window"><div class="window-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>${title}</span></div>${inner}</div>`;
 
 // One row: text on one side, picture on the other. Rows alternate the background.
-const row = ({ eyebrow, badge, meta, title, h = "h3", body = "", points, visual, flip = false, alt = false, id = "" }) => `<section ${id ? `id="${id}" ` : ""}class="py-20 sm:py-24 ${alt ? "bg-alt" : ""}">
+const row = ({ eyebrow, num, badge, meta, title, h = "h3", body = "", points, visual, flip = false, alt = false, id = "" }) => `<section ${id ? `id="${id}" ` : ""}class="py-14 sm:py-16 ${alt ? "bg-alt" : ""}">
   <div class="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
     <div class="min-w-0 ${flip ? "lg:order-2" : ""}" data-reveal>
-      <div class="flex flex-wrap items-center gap-2"><p class="eyebrow">${eyebrow}</p>${badge ? `<span class="badge">${badge}</span>` : ""}${meta ? `<span class="text-xs text-ink/45">${meta}</span>` : ""}</div>
+      <div class="flex flex-wrap items-center gap-3">${num ? `<span class="num" aria-hidden="true">${num}</span><span class="sr-only">${eyebrow}</span>` : `<p class="eyebrow">${eyebrow}</p>`}${badge ? `<span class="badge">${badge}</span>` : ""}${meta ? `<span class="text-xs text-ink/45">${meta}</span>` : ""}</div>
       <${h} class="h-row mt-4">${title}</${h}>
       ${body}
       ${points ? checks(points) : ""}
@@ -123,32 +127,29 @@ const row = ({ eyebrow, badge, meta, title, h = "h3", body = "", points, visual,
   </div>
 </section>`;
 
-const FAN = [
-  ["01-browse", "-8deg", "36px", "Browse screen with an avatar instead of a photo"],
-  ["game-ask", "-4deg", "12px", "Picking 3 questions to ask, from suggestions or your own"],
-  ["game-map", "0deg", "0px", "The five stages of the vetting, from deal breakers to nikah"],
-  ["game-rate", "4deg", "12px", "Reading her answer and rating it good, neutral or bad"],
-  ["game-wali", "8deg", "36px", "Both said yes: her walī's name and number"],
-];
 const appleSm = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.07 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.03.08 2.07-.52 2.71-1.28z"/></svg>`;
 const androidSm = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38l1.84 3.18A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>`;
 const globeSm = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`;
-const osIcon = (svg) => `<span class="flex h-7 w-7 items-center justify-center rounded-md border border-line bg-white text-ink/75">${svg}</span>`;
+const osIcon = (svg) => `<span class="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 text-white">${svg}</span>`;
 
-const hero = () => `<section id="top" class="relative overflow-hidden pt-8 sm:pt-24 pb-16">
-  ${heroGlow}
-  <div class="relative mx-auto max-w-4xl px-6 text-center">
-    <span class="chip">${checkSm} No photos · No open chat · AI-checked written vetting</span>
-    <h1 class="mt-5 sm:mt-6 font-display font-bold text-[2.15rem] leading-[1.06] sm:text-6xl lg:text-[4.15rem]" style="letter-spacing:-0.038em;text-wrap:balance">Check compatibility first. <span class="text-ultra">Leave attraction and chemistry for in person, with her walī.</span></h1>
-    <p class="mx-auto mt-5 sm:mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-ink/60" style="text-wrap:pretty">Muslim Matching is the middle path between photo dating apps and cold calls to a stranger's father. You never upload a photo and there is no open chat. Matched users ask and answer guided written questions checked by AI before delivery, and her walī's number is shared only after both say yes.</p>
-    <div class="mt-6 sm:mt-8">${storeButtons("hero", { center: true })}</div>
-    <p class="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-ink/45">${osIcon(appleSm)}${osIcon(androidSm)}${osIcon(globeSm)} ${PLATFORM_FREE} Mutual match through all five stages to her walī's number is free. 18+.</p>
-    <p class="mt-3 text-sm text-ink/55">Not ready to join yet? <a href="/tools/" class="font-semibold text-ultra hover:underline">Try our free pre-marriage tools &rarr;</a></p>
+// Home top, in the look of store picture 1 and 2: the colour, the couple in the sun on the garden path,
+// the app's stage map in a tilted phone. The words are the ones approved on 26 Dec.
+const hero = () => `<section id="top" class="hero grad garden-b under-nav">
+  <div class="wrap grid items-end gap-x-8 lg:grid-cols-[1.22fr_.78fr]">
+    <div class="hero-copy text-center lg:text-left">
+      <span class="pill !text-[11px] sm:!text-xs whitespace-nowrap">No photos · No open chat · AI-checked written vetting</span>
+      <h1 class="mt-5 font-display font-bold text-white text-[2.5rem] leading-[1] sm:text-7xl lg:text-[4rem] xl:text-[4.5rem]" style="letter-spacing:-0.04em">Check <em class="k">compatibility</em> first.<span class="mt-4 sm:mt-5 block text-[1.3rem] leading-[1.16] sm:text-4xl lg:text-[2.1rem]" style="letter-spacing:-0.03em;text-wrap:balance">Leave attraction and chemistry for in person, with her <em class="k">walī</em>.</span></h1>
+      <p class="mx-auto lg:mx-0 mt-5 sm:mt-6 max-w-xl text-[15px] sm:text-lg leading-relaxed text-white/85" style="text-wrap:pretty">Muslim Matching is the middle path between photo dating apps and cold calls to a stranger's father. You never upload a photo and there is no open chat. Matched users ask and answer guided written questions checked by AI before delivery, and her walī's number is shared only after both say yes.</p>
+      <div class="mt-7 sm:mt-8 on-brand"><div class="lg:hidden">${storeButtons("hero", { center: true })}</div><div class="hidden lg:block">${storeButtons("hero_d")}</div></div>
+      <p class="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-sm text-white/75">${osIcon(appleSm)}${osIcon(androidSm)}${osIcon(globeSm)} <span>${PLATFORM_FREE} All five stages to her walī's number are free. 18+.</span></p>
+      <p class="mt-3 text-sm text-white/75">Not ready to join yet? <a href="/tools/" class="font-bold text-white underline underline-offset-4 decoration-white/50 hover:decoration-white">Try our free pre-marriage tools &rarr;</a></p>
+    </div>
+    <div class="hero-art" data-reveal>
+      <div class="sun hero-sun" aria-hidden="true"></div>
+      <img class="hero-couple" src="/assets/garden/couple-walk.webp" alt="A drawn brother and sister, without faces, walking a garden path side by side" width="528" height="900" fetchpriority="high" decoding="async" />
+      <div class="hero-phone"><div class="phone np">${GIMG("map", "The five stages of the vetting in the app, drawn as a garden path from deal breakers to nikah", true)}</div></div>
+    </div>
   </div>
-  <div class="fan relative mx-auto mt-14 flex max-w-5xl items-start justify-center px-2" data-fan>
-    ${FAN.map(([img, r, y, alt], i) => `<div class="relative -mx-2 w-[30%] shrink-0 sm:-mx-1.5 sm:w-[19%] ${i === 0 || i === 4 ? "hidden sm:block" : ""} ${i === 2 ? "z-10" : ""}" style="--r:${r};--y:${y};transition-delay:${0.25 + Math.abs(i - 2) * 0.07}s"><div class="fan-card">${IMG(img, alt, "!pt-0", i === 2)}</div></div>`).join("\n    ")}
-  </div>
-  <p class="mt-8 text-center text-sm text-ink/40">Screens from the Muslim Matching app</p>
 </section>`;
 
 const FACTS = [
@@ -157,43 +158,55 @@ const FACTS = [
   ["1st", "compatibility", "Stage 1 puts deal breakers on the table immediately: polygyny, hijra, children, living with in-laws, work and home, and the mahr."],
   ["Last", "attraction &amp; walī", "Her walī's number is shared only after both say yes. Attraction and chemistry are checked in person with her family."],
 ];
-const facts = `<div class="mx-auto mt-2 mb-20 grid max-w-5xl grid-cols-2 gap-3 px-6 lg:grid-cols-4" data-reveal>
-  ${FACTS.map(([n, l, d]) => `<div class="card flex flex-col sm:flex-row items-start gap-2 sm:gap-3 p-4"><span class="font-display text-2xl font-bold leading-none text-ultra">${n}</span><div><p class="text-sm font-semibold">${l}</p><p class="mt-0.5 text-xs leading-relaxed text-ink/50">${d}</p></div></div>`).join("\n  ")}
+const facts = `<div class="wrap py-10 sm:py-14" data-reveal>
+  <div class="card grid grid-cols-2 lg:grid-cols-4 overflow-hidden">
+  ${FACTS.map(([n, l, d], i) => `<div class="p-4 sm:p-7 border-line ${i > 1 ? "border-t lg:border-t-0" : ""} ${i % 2 ? "border-l" : ""} ${i === 2 ? "lg:border-l" : ""}"><p class="font-display font-bold leading-none text-ultra text-4xl sm:text-5xl" style="letter-spacing:-0.04em">${n}</p><p class="mt-3 font-display font-bold text-lg tracking-tight">${l}</p><p class="mt-1.5 text-sm leading-relaxed text-ink/60">${d}</p></div>`).join("\n  ")}
+  </div>
 </div>`;
 
-const broke = `<section class="bg-ink text-white">
-  <div class="wrap py-24 sm:py-28">
+// The three paths (locked strategy, 25 Dec): two broken orders, then ours. The order lists under each
+// name are the manifesto's own steps in a few words.
+const xMark = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
+const okMark = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const order = (steps, ours = false) => `<ol class="order ${ours ? "ours" : ""}">${steps.map((t, i) => `<li${!ours && i === steps.length - 1 ? ' class="bad"' : ""}><span>${ours ? (i === steps.length - 1 ? okMark : i + 1) : i === steps.length - 1 ? xMark : i + 1}</span>${t}</li>`).join("")}</ol>`;
+const broke = `<section class="pt-6 pb-16 sm:pt-10 sm:pb-24">
+  <div class="wrap">
     <div class="max-w-3xl" data-reveal>
-      <p class="text-sm font-semibold" style="color:#8FA2FF">Why most searches break down</p>
-      <h2 class="h-sec mt-3 text-white">Practising Muslims are stuck between two broken options. We built the middle path.</h2>
+      <p class="eyebrow">Why most searches break down</p>
+      <h2 class="h-sec mt-4">Practising Muslims are stuck between two broken options. We built the <em class="k">middle path</em>.</h2>
     </div>
-    <div class="mt-12 grid gap-5 lg:grid-cols-3">
-      <div class="rounded-2xl p-7 border border-white/10 flex flex-col" style="background:rgba(255,255,255,.04)" data-reveal="1">
-        <p class="text-xs font-semibold uppercase tracking-wider text-white/45">Path 1 · Backwards order</p>
-        <h3 class="mt-3 font-display text-2xl font-bold tracking-tight text-white">Photo and chat apps, even with a chaperone</h3>
-        <p class="mt-4 text-[15px] leading-relaxed text-white/70">Dating-style apps run marriage backwards. They start with photos and open chat, so two people judge attraction first and burn months talking before deal breakers come up. Even when a walī sits in an open chat, a blank text box leaves most Muslims unsure what to ask or how to vet.</p>
+    <div class="mt-12 grid gap-5 lg:grid-cols-3 lg:items-stretch">
+      <div class="card p-7 flex flex-col" data-reveal="1">
+        <p class="text-xs font-bold uppercase tracking-wider text-rose">Path 1 · Backwards order</p>
+        <h3 class="mt-3 font-display text-2xl font-bold tracking-tight">Photo and chat apps, even with a chaperone</h3>
+        ${order(["Photos", "Open chat", "Months of talking", "Deal breakers come up late"])}
+        <p class="mt-5 text-[15px] leading-relaxed text-ink/65">Dating-style apps run marriage backwards. They start with photos and open chat, so two people judge attraction first and burn months talking before deal breakers come up. Even when a walī sits in an open chat, a blank text box leaves most Muslims unsure what to ask or how to vet.</p>
       </div>
-      <div class="rounded-2xl p-7 border border-white/10 flex flex-col" style="background:rgba(255,255,255,.04)" data-reveal="2">
-        <p class="text-xs font-semibold uppercase tracking-wider text-white/45">Path 2 · Skips vetting</p>
-        <h3 class="mt-3 font-display text-2xl font-bold tracking-tight text-white">Profile straight to her walī</h3>
-        <p class="mt-4 text-[15px] leading-relaxed text-white/70">Cutting out messaging completely creates a different wall. Neither side knows where the other stands, so two strangers end up on an awkward cold call from zero. Worse, a sister cannot hand her father's phone number to dozens of unvetted men.</p>
+      <div class="card p-7 flex flex-col" data-reveal="2">
+        <p class="text-xs font-bold uppercase tracking-wider text-rose">Path 2 · Skips vetting</p>
+        <h3 class="mt-3 font-display text-2xl font-bold tracking-tight">Profile straight to her walī</h3>
+        ${order(["A short profile", "Straight to her walī", "A cold call from zero"])}
+        <p class="mt-5 text-[15px] leading-relaxed text-ink/65">Cutting out messaging completely creates a different wall. Neither side knows where the other stands, so two strangers end up on an awkward cold call from zero. Worse, a sister cannot hand her father's phone number to dozens of unvetted men.</p>
       </div>
-      <div class="rounded-2xl p-7 bg-white text-ink flex flex-col border border-white" data-reveal="3">
-        <p class="text-xs font-semibold uppercase tracking-wider text-ultra">Path 3 · The middle path</p>
-        <h3 class="mt-3 font-display text-2xl font-bold tracking-tight text-ink">${BRAND}</h3>
-        <p class="mt-4 text-[15px] leading-relaxed text-ink/75">Compatibility comes first so nobody wastes months. Attraction and chemistry come last, in person, with her walī involved. No photos and no open chat. Matched users communicate only through guided written stages checked by AI before messages go out, and her walī enters only after both confirm yes.</p>
+      <div class="grad rounded-3xl p-7 flex flex-col lg:-my-4 lg:py-11" style="box-shadow:0 30px 60px -28px rgba(30,63,245,.7)" data-reveal="3">
+        <p><span class="pill">Path 3 · The middle path</span></p>
+        <h3 class="mt-4 flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight text-white"><img src="/assets/logo.png" alt="" width="34" height="34" class="h-[34px] w-auto rounded-lg bg-white p-0.5" />${BRAND}</h3>
+        ${order(["Deal breakers first", "Five guided written stages", "Both say yes", "Her walī steps in", "Attraction and chemistry, in person"], true)}
+        <p class="mt-5 text-[15px] leading-relaxed text-white/90">Compatibility comes first so nobody wastes months. Attraction and chemistry come last, in person, with her walī involved. No photos and no open chat. Matched users communicate only through guided written stages checked by AI before messages go out, and her walī enters only after both confirm yes.</p>
       </div>
     </div>
-    <p class="mt-12 text-[15px] text-white/60 max-w-2xl">The Prophet ﷺ said that when a man marries, he has fulfilled half of the religion. That is why compatibility comes first and her walī enters before attraction is checked.</p>
-    <p class="mt-2 text-xs text-white/35">Mishkat al-Masabih 3096, graded sound by al-Albani (Sahih al-Targhib 1916).</p>
+    <div class="mt-12 sm:mt-16 max-w-2xl border-l-4 border-sun pl-5" data-reveal>
+      <p class="text-[15px] sm:text-base leading-relaxed text-ink/70">The Prophet ﷺ said that when a man marries, he has fulfilled half of the religion. That is why compatibility comes first and her walī enters before attraction is checked.</p>
+      <p class="mt-2 text-xs text-ink/45">Mishkat al-Masabih 3096, graded sound by al-Albani (Sahih al-Targhib 1916).</p>
+    </div>
   </div>
 </section>`;
 
 const STORY = [
-  ["01-browse", "Browse", "Browse without photos", "You never upload a photo. Profiles show a drawn, eyeless figure built from real details (covering or beard, height, build, hair and skin), paired with deen, family, roots and background. Send up to 5 requests every 12 hours for free.", "following", "What she follows", "-3deg"],
-  ["03-full-profile", "Match", "When both send a request, it is a match", "No stranger can message you out of nowhere. When both people send each other a request, it is a match and full profiles open.", "values-build", "What she wants to build: worship Allah together, raise children on the Qur'an and Sunnah", "3deg"],
-  ["game-map", "Five stages", "Five guided written stages checked by AI", "You move through five stages in order: deal breakers, worldview, marriage views, lifestyle and next steps. In each round, you pick 3 questions for your match to answer in writing (from our list or your own), and your match picks 3 for you. You never answer your own questions. Rate each answer privately as good, neutral or bad on a 24-hour clock. Before any written message is delivered, AI checks it and blocks flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive.", null, null, "-3deg"],
-  ["game-wali", "The walī", "Her walī enters only after both say yes", "After stage 5, both sides review their notes and decide. Only when both say yes does the brother receive her walī's name and phone number. Compatibility is settled, and attraction and chemistry are checked in person with her family.", null, null, "3deg"],
+  ["browse", "Browse", "Browse without photos", "You never upload a photo. Profiles show a drawn, eyeless figure built from real details (covering or beard, height, build, hair and skin), paired with deen, family, roots and background. Send up to 5 requests every 12 hours for free.", "following", "What she follows", "-3deg", true],
+  ["02-matches", "Match", "When both send a request, it is a match", "No stranger can message you out of nowhere. When both people send each other a request, it is a match and full profiles open.", null, null, "3deg", false],
+  ["game-ask", "Five stages", "Five guided written stages checked by AI", "You move through five stages in order: deal breakers, worldview, marriage views, lifestyle and next steps. In each round, you pick 3 questions for your match to answer in writing (from our list or your own), and your match picks 3 for you. You never answer your own questions. Rate each answer privately as good, neutral or bad on a 24-hour clock. Before any written message is delivered, AI checks it and blocks flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive.", null, null, "-3deg", false],
+  ["wali", "The walī", "Her walī enters only after both say yes", "After stage 5, both sides review their notes and decide. Only when both say yes does the brother receive her walī's name and phone number. Compatibility is settled, and attraction and chemistry are checked in person with her family.", null, null, "3deg", true],
 ];
 const waliCard = `<div class="flex items-center gap-3"><span class="inline-flex w-10 h-10 rounded-full items-center justify-center text-white text-lg shrink-0" style="background:#1E3FF5">&#10003;</span><div><div class="font-semibold text-[15px]">Stage 5 done, you're both sure</div><div class="text-[13px] text-ink/50">Over to her walī</div></div></div>`;
 
@@ -202,56 +215,62 @@ const ctaRow = (spot, line) => `<div class="wrap py-14 text-center" data-reveal>
   <div class="mt-6">${storeButtons(spot, { center: true })}</div>
 </div>`;
 
-const story = (heading = "How it works, from the first profile to her walī", spot = "after_steps") => `<section id="how" class="pt-24 sm:pt-28">
+const story = (heading = "How it works, from the first profile to her walī", spot = "after_steps") => `<section id="how" class="pt-6 sm:pt-10 pb-4">
   <div class="wrap">${sectionHead("How it works", heading)}</div>
 </section>
-${STORY.map(([img, badge, t, d, piece, alt, r], i) =>
+${STORY.map(([img, badge, t, d, piece, alt, r, g], i) =>
   row({
     eyebrow: `Step ${i + 1}`,
+    num: i + 1,
     badge,
     title: t,
     body: `<p class="lead mt-5 max-w-lg">${d}</p>`,
     flip: i % 2 === 1,
-    alt: i % 2 === 1,
-    visual: phoneStage(img, t, piece, alt, { tilt: i % 2 ? "-2deg" : "2deg", cardTilt: r, card: i % 2 ? "right-4 bottom-8 w-[64%]" : "left-4 bottom-8 w-[64%]" }),
-  }),
+    alt: false,
+    visual: phoneStage(img, t, piece, alt, { g, s: "s" + (i + 1), tilt: i % 2 ? "-3deg" : "3deg", cardTilt: r, card: i % 2 ? "right-4 bottom-8 w-[64%]" : "left-4 bottom-8 w-[64%]" }),
+  }).replace('class="py-14 sm:py-16 "', 'class="py-8 sm:py-10"'),
 ).join("\n")}
 ${ctaRow(spot, "Ready to start? It's free.")}`;
 
 // The round board: what actually gets asked.
-const rounds = `<section class="py-24 sm:py-28">
-  <div class="wrap">
-    ${sectionHead("The five stages", "What you ask each other in the five stages", "Questions most people only ask after months of texting come up in stage 1, so compatibility is settled before attachment or a cold call to her walī.")}
-    <div class="mx-auto mt-10 grid max-w-4xl gap-3 sm:grid-cols-2" data-reveal>
-      ${["You move through the five stages in order, starting with deal breakers.", "In each round, you pick 3 questions for your match (from our list or your own), and your match picks 3 for you. You never answer your own.", "AI checks every written message before delivery and blocks flirting, contact details, links and plans to meet.", "Rate each answer privately as good, neutral or bad on a 24-hour clock."].map((t) => `<div class="flex items-start gap-3 text-sm text-ink/70">${checkLi}<span>${t}</span></div>`).join("")}
+const checkSun = checkLi.replace('stroke="#1E3FF5"', 'stroke="#FFDB6E"');
+const rounds = `<section class="grad garden-b mt-10" style="--gh:150px">
+  <div class="wrap pt-20 sm:pt-24 pb-[210px]">
+    <div class="mx-auto max-w-3xl text-center" data-reveal>
+      <p class="eyebrow">The five stages</p>
+      <h2 class="h-sec mt-4 text-white">What you ask each other in <em class="k">5 stages</em> before nikah</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-white/85" style="text-wrap:pretty">Questions most people only ask after months of texting come up in stage 1, so compatibility is settled before attachment or a cold call to her walī.</p>
+    </div>
+    <div class="mx-auto mt-10 grid max-w-4xl gap-x-8 gap-y-3 sm:grid-cols-2" data-reveal>
+      ${["You move through the five stages in order, starting with deal breakers.", "In each round, you pick 3 questions for your match (from our list or your own), and your match picks 3 for you. You never answer your own.", "AI checks every written message before delivery and blocks flirting, contact details, links and plans to meet.", "Rate each answer privately as good, neutral or bad on a 24-hour clock."].map((t) => `<div class="flex items-start gap-3 text-[15px] text-white/90">${checkSun}<span>${t}</span></div>`).join("")}
     </div>
     <ol class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      ${ROUNDS.map(([name, topics], i) => `<li class="card p-6" data-reveal="${(i % 3) + 1}">
-        <div class="flex items-center justify-between gap-3">
-          <p class="text-xs font-medium text-ink/45">Stage ${i + 1}</p>
-        </div>
-        <h3 class="mt-2 font-display text-2xl font-bold tracking-tight">${name}</h3>
-        <div class="mt-4 h-px bg-line"></div>
-        <ul class="mt-4 flex flex-wrap gap-2">${topics.map((q) => `<li class="rounded-md border border-line bg-sunk px-2.5 py-1 text-xs font-medium text-ink/70">${q}</li>`).join("")}<li class="rounded-md border border-dashed border-line2 px-2.5 py-1 text-xs text-ink/45">+ your own question</li></ul>
+      ${ROUNDS.map(([name, topics], i) => `<li class="rounded-3xl bg-white p-6 text-ink" style="box-shadow:0 18px 34px -12px rgba(10,10,42,.45)" data-reveal="${(i % 3) + 1}">
+        <div class="flex items-center gap-3"><span class="num" aria-hidden="true">${i + 1}</span><div><p class="text-xs font-semibold text-ink/50">Stage ${i + 1}</p><h3 class="font-display text-2xl font-bold tracking-tight leading-none mt-0.5">${name}</h3></div></div>
+        <ul class="mt-5 flex flex-wrap gap-2">${topics.map((q) => `<li class="rounded-full bg-sunk border border-line px-3 py-1 text-xs font-semibold text-ink/75">${q}</li>`).join("")}<li class="rounded-full border border-dashed border-line2 px-3 py-1 text-xs font-medium text-ink/50">+ your own question</li></ul>
       </li>`).join("\n      ")}
+      <li class="rounded-3xl p-6 flex items-center gap-4" style="background:#FFDB6E;color:#1A1A2E;box-shadow:0 18px 34px -12px rgba(10,10,42,.45)" data-reveal="3">
+        <img src="/assets/logo.png" alt="" width="56" height="56" class="h-14 w-auto rounded-2xl bg-white p-1.5" />
+        <div><h3 class="font-display text-2xl font-bold tracking-tight leading-none">Then her walī</h3><p class="mt-1.5 text-sm font-semibold" style="color:rgba(26,26,46,.7)">Both say yes, and the brother gets her walī's number. Nikah, in sha Allah.</p></div>
+      </li>
     </ol>
   </div>
 </section>
 ${ctaRow("after_rounds", "Pick your first 3 questions in the app.")}`;
 
-const sides = `<section class="bg-alt py-24 sm:py-28">
+const sides = `<section class="bg-alt py-16 sm:py-20">
   <div class="wrap">
     ${sectionHead("For sisters and brothers", "How the middle path works on each side")}
     <div class="mt-12 grid gap-5 lg:grid-cols-2">
       <div class="card p-7 sm:p-8 flex flex-col" data-reveal>
-        <p class="text-sm font-semibold text-ultra">For sisters</p>
-        <h3 class="mt-2 font-display text-2xl font-bold tracking-tight">You never upload a photo. Your walī never gets flooded with strangers.</h3>
+        <p><span class="inline-flex rounded-full px-3 py-1 text-[13px] font-bold text-white" style="background:#E84A78">For sisters</span></p>
+        <h3 class="mt-4 font-display text-2xl sm:text-[1.7rem] font-bold tracking-tight leading-tight">You never upload a photo. Your walī never gets flooded with strangers.</h3>
         ${checks(["You never upload a photo. Your profile shows a drawn, eyeless figure with your covering.", "There is no open chat to manage. Before any written message reaches you, AI checks it and blocks flirting, phone numbers, social handles, links and plans to meet.", "Your phone number is never shared. Your walī's number is shared only with a brother you confirmed yes to after stage 5.", "You check compatibility first on your own terms, and bring a brother to your walī only when attraction and chemistry are the last things left to check."], "text-[15px] text-ink/70")}
         <div class="mt-auto pt-7"><a href="/for-sisters/" class="btn-ghost">More for sisters ${arrowIcon}</a></div>
       </div>
       <div class="card p-7 sm:p-8 flex flex-col" data-reveal>
-        <p class="text-sm font-semibold text-ultra">For brothers</p>
-        <h3 class="mt-2 font-display text-2xl font-bold tracking-tight">Stop getting written off from a photo or stuck guessing in an awkward cold call</h3>
+        <p><span class="inline-flex rounded-full px-3 py-1 text-[13px] font-bold text-white bg-ultra">For brothers</span></p>
+        <h3 class="mt-4 font-display text-2xl sm:text-[1.7rem] font-bold tracking-tight leading-tight">Stop getting written off from a photo or stuck guessing in an awkward cold call</h3>
         ${checks(["Guard your gaze from the first screen with drawn, eyeless profiles instead of endless selfies.", "Skip months of texting before deal breakers on polygyny, kids, housing, work and mahr surface.", "Five guided written stages checked by AI give you clear limits and clear questions, so you never guess what to ask.", "Send 5 requests every 12 hours for free (25 every 12 hours with Premium), and call her walī prepared once both say yes."], "text-[15px] text-ink/70")}
         <div class="mt-auto pt-7"><a href="/for-brothers/" class="btn-ghost">More for brothers ${arrowIcon}</a></div>
       </div>
@@ -265,8 +284,9 @@ const chatTrap = row({
   h: "h2",
   alt: true,
   body: `<p class="lead mt-5 max-w-lg">Open chat runs marriage backwards. Texting every day builds attachment before deal breakers come up, and even when a walī sits in a chat room, a blank text box leaves most practising Muslims unsure what to ask or how to vet.</p>
-      <p class="lead mt-4 max-w-lg">In ${BRAND}, matched users communicate only inside guided written Q&amp;A. Before any message goes out, AI checks it and blocks flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive.</p>`,
-  visual: phoneStage("game-answer", "Answering a guided marriage question in writing instead of open chat", "game-ask", "Questions to ask, sorted by topic", { tilt: "-2deg", card: "right-4 bottom-8 w-[66%]", cardTilt: "3deg" }),
+      <p class="lead mt-4 max-w-lg">In ${BRAND}, matched users communicate only inside guided written Q&amp;A. Before any message goes out, AI checks it and blocks flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive.</p>
+      <div class="card mt-6 max-w-lg !p-5"><p class="text-[11px] font-bold uppercase tracking-wider text-rose">Blocked before delivery</p><ul class="mt-2.5 flex flex-wrap gap-1.5">${["flirting", "phone numbers", "social handles", "links", "plans to meet"].map((t) => `<li class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold" style="background:#FDECF1;color:#B0244F">${xMark.replace('width="14" height="14"', 'width="11" height="11"')}${t}</li>`).join("")}</ul></div>`,
+  visual: phoneStage("read", "Reading a written answer to a guided question and rating it, instead of open chat", null, null, { g: true, s: "s3", tilt: "-3deg"  }),
 });
 
 const invite = row({
@@ -292,17 +312,17 @@ const safety = row({
   alt: true,
   body: `<p class="lead mt-5 max-w-lg">We do not ask you to trust a promise. We removed photo uploads, open chat and calls from the app, and every written submission is screened by automated rules and AI before the other person ever sees it.</p>`,
   points: ["AI checks every written message before delivery and blocks flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive.", "You never upload a photo, so no picture of your face exists on the app to screenshot or save.", "Report or block any profile at any time. Reporting blocks the other person immediately.", "Only people aged 18 or older can join. Zero ads and no tracking inside the app."],
-  visual: phoneStage("05-safety", "The report and block menu on a profile", "safety-menu", "Something not right? Report or block", { tilt: "2deg", card: "left-4 bottom-8 w-[70%]", cardTilt: "-2deg" }),
+  visual: phoneStage("05-safety", "The report and block menu on a profile", "safety-menu", "Something not right? Report or block", { s: "s2", tilt: "2deg", card: "left-4 bottom-8 w-[70%]", cardTilt: "-2deg" }),
 }).replace("</div>\n    <div class=\"min-w-0", `<a href="/safety/" class="btn-ghost mt-7">Read how protection &amp; AI checks work ${arrowIcon}</a></div>\n    <div class="min-w-0`);
 
-const wali = `<section class="py-24 sm:py-28">
+const wali = `<section class="py-16 sm:py-20">
   <div class="wrap">
     ${sectionHead("For walīs and families", "No endless chats to monitor. No screening dozens of strangers from zero.")}
     <div class="mt-14 grid gap-5 lg:grid-cols-[1.1fr_1fr]">
-      <div class="card relative overflow-hidden p-7 sm:p-8 flex flex-col" data-reveal>
-        <div class="absolute -right-4 -bottom-14 text-[14rem] leading-none text-ultra/[.06] font-serif select-none pointer-events-none" aria-hidden="true" lang="ar">وليّ</div>
-        <p class="relative text-lg leading-relaxed text-ink/80">Everything before your call stays inside limited, guided written Q&amp;A with no photos, no open chat and AI checking every message before delivery. By the time your phone rings, compatibility and the hard deal breakers are already settled on both sides. The only thing left is meeting in person to see if attraction and chemistry are there.</p>
-        <div class="relative mt-auto pt-8"><a href="/for-walis/" class="btn-ghost">Send this to her walī ${arrowIcon}</a></div>
+      <div class="relative overflow-hidden rounded-3xl p-7 sm:p-9 flex flex-col" style="background:#0F7A66" data-reveal>
+        <div class="hidden sm:block absolute -right-4 -bottom-14 text-[14rem] leading-none text-white/10 font-serif select-none pointer-events-none" aria-hidden="true" lang="ar">وليّ</div>
+        <p class="relative text-lg sm:text-xl leading-relaxed text-white">Everything before your call stays inside limited, guided written Q&amp;A with no photos, no open chat and AI checking every message before delivery. By the time your phone rings, compatibility and the hard deal breakers are already settled on both sides. The only thing left is meeting in person to see if attraction and chemistry are there.</p>
+        <div class="relative mt-auto pt-8"><a href="/for-walis/" class="inline-flex items-center gap-1.5 text-sm font-bold text-sun hover:opacity-80">Send this to her walī ${arrowIcon}</a></div>
       </div>
       <div class="space-y-3">
         ${["No photos and no open chat before your call", "AI checks every written message before delivery", "Her walī's phone number stays hidden until both confirm yes after stage 5", "Attraction and chemistry are checked last, in person, with her family"].map((t, i) => `<div class="card flex items-center gap-3 px-4 py-4" data-reveal="${i + 1}"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg" style="background:rgba(30,63,245,.1)">${checkLi.replace("mt-1", "")}</span><p class="text-sm font-semibold">${t}</p></div>`).join("\n        ")}
@@ -319,24 +339,24 @@ const web = row({
   flip: true,
   body: `<p class="lead mt-5 max-w-lg">${IOS_LIVE ? "The web app is the same app, with the same profiles, matches and stages. You can start on your laptop and carry on later from your phone." : "The web app is the same app, with the same profiles, matches and stages. iPhone users and laptop users run it straight in the browser, and Android users can use Google Play or the browser."}</p>
       <div class="mt-8"><a data-cta="webapp" data-spot="web_band" href="${esc(webAppUrl("web_band"))}" class="btn-primary">Open app.muslim-matching.com ${arrowIcon}</a></div>`,
-  visual: appWindow("app.muslim-matching.com", `<div class="stage !rounded-none !border-0 flex justify-center pt-8 h-[320px] sm:h-[360px] overflow-hidden"><div class="w-[210px] sm:w-[230px]"><div class="phone">${IMG("01-browse", "The browse screen in the web app")}</div></div></div>`),
+  visual: appWindow("app.muslim-matching.com", `<div class="stage s2 !rounded-none flex justify-center pt-8 h-[340px] sm:h-[380px] overflow-hidden"><div class="relative w-[210px] sm:w-[230px]"><div class="phone np">${GIMG("browse", "The browse screen in the web app")}</div></div></div>`),
 });
 
 const LANGS = ["English", "العربية", "اردو", "Türkçe", "Bahasa Indonesia", "Français", "Español", "Deutsch"];
-const langs = `<section class="py-24 sm:py-28" aria-label="Languages">
+const langs = `<section class="py-16 sm:py-20" aria-label="Languages">
   <div class="wrap">
     ${sectionHead("In your language", "Available in eight languages")}
-    <div class="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-3" data-reveal>${LANGS.map((l) => `<span class="card px-5 py-3 font-display text-lg font-bold tracking-tight">${l}</span>`).join("")}</div>
+    <div class="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-3" data-reveal>${LANGS.map((l) => `<span class="card !rounded-full px-5 py-2.5 font-display text-lg font-bold tracking-tight">${l}</span>`).join("")}</div>
   </div>
 </section>`;
 
-const free = `<section class="bg-alt py-24 sm:py-28">
+const free = `<section class="bg-alt py-16 sm:py-20">
   <div class="wrap">
     ${sectionHead("Price", "Everything you need to get to her walī is free", "We make money from Premium. But you can browse, match, do all five stages and reach the walī without paying anything.")}
-    <div class="mx-auto mt-12 max-w-3xl rounded-2xl border bg-white p-6 sm:p-8 grid gap-8 sm:grid-cols-2" style="border-color:rgba(30,63,245,.35);box-shadow:0 12px 32px -12px rgba(30,63,245,.3)" data-reveal>
+    <div class="mx-auto mt-12 max-w-3xl rounded-3xl border-2 bg-white p-6 sm:p-8 grid gap-8 sm:grid-cols-2" style="border-color:#1E3FF5;box-shadow:0 8px 0 #1832C8" data-reveal>
       <div class="sm:border-r sm:border-line sm:pr-8">
         <p class="text-sm font-semibold">${BRAND}</p>
-        <p class="mt-3 font-display text-6xl font-bold tracking-tight">Free</p>
+        <p class="mt-3 font-display text-7xl font-bold tracking-tight text-ultra">Free</p>
         <p class="mt-3 text-sm text-ink/55">Browse, match, do all five stages and reach the walī.</p>
         <a href="/download/" data-cta="download" data-spot="free_card" class="btn-primary mt-6 w-full">Start free ${arrowIcon}</a>
       </div>
@@ -354,7 +374,7 @@ const free = `<section class="bg-alt py-24 sm:py-28">
 
 const blog = (cards) =>
   cards.length
-    ? `<section class="py-24 sm:py-28">
+    ? `<section class="py-16 sm:py-20">
   <div class="wrap">
     <div class="flex items-end justify-between gap-6" data-reveal>
       <div><p class="eyebrow">From the blog</p><h2 class="h-row mt-3">Worth reading before you start</h2></div>
@@ -608,15 +628,14 @@ ${ctaBand("faq_footer", "Check compatibility first, before her walī gets the ca
     title: "Get the Muslim Matching App: Android or Web (Including iPhone)",
     description: IOS_LIVE ? "Download Muslim Matching on the App Store or Google Play, or use it straight away in your browser." : "Get Muslim Matching on Google Play, or use the exact same app straight away in the browser on your iPhone or laptop.",
     noindex: true,
-    body: `<section class="relative overflow-hidden pt-16 sm:pt-24 pb-24">
-  ${heroGlow}
-  <div class="relative mx-auto max-w-3xl px-6 text-center">
+    body: `<section class="grad garden-b under-nav" style="--gh:150px">
+  <div class="mx-auto max-w-3xl px-6 pt-[130px] sm:pt-[160px] pb-[210px] text-center">
     <p class="eyebrow">Start free</p>
-    <h1 class="mt-4 font-display font-bold text-5xl sm:text-6xl tracking-tight">Start free on Muslim Matching</h1>
-    <p class="mx-auto mt-5 max-w-xl text-lg text-ink/60">${IOS_LIVE ? "It is the same app on iPhone, Android and the web. Start on one device and carry on from another." : "Get the app on Google Play, or use the exact same app in your browser on iPhone or desktop. Start on one device and carry on from another."}</p>
-    <div class="mt-10">${storeButtons("download_page", { center: true })}</div>
+    <h1 class="mt-4 font-display font-bold text-5xl sm:text-6xl tracking-tight text-white">Start free on Muslim Matching</h1>
+    <p class="mx-auto mt-5 max-w-xl text-lg text-white/85">${IOS_LIVE ? "It is the same app on iPhone, Android and the web. Start on one device and carry on from another." : "Get the app on Google Play, or use the exact same app in your browser on iPhone or desktop. Start on one device and carry on from another."}</p>
+    <div class="mt-10 on-brand">${storeButtons("download_page", { center: true })}</div>
     <div class="hidden lg:flex mt-12 justify-center">
-      <div class="card p-4 flex items-center gap-5 text-left"><div class="w-[120px] h-[120px] rounded-xl bg-white p-2 border border-line">${qrSvg}</div><p class="text-sm text-ink/60 max-w-[14rem]"><b class="text-ink">On a laptop?</b><br/>Scan this with your phone's camera to open the right option.</p></div>
+      <div class="card p-4 flex items-center gap-5 text-left text-ink"><div class="w-[120px] h-[120px] rounded-xl bg-white p-2 border border-line">${qrSvg}</div><p class="text-sm text-ink/60 max-w-[14rem]"><b class="text-ink">On a laptop?</b><br/>Scan this with your phone's camera to open the right option.</p></div>
     </div>
   </div>
 </section>

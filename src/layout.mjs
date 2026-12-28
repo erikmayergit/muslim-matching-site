@@ -58,12 +58,12 @@ const NAV = [
 
 export function header(current) {
   const link = ([label, href], cls) =>
-    `<a href="${href}" class="${cls} ${current === href ? "text-ink font-medium" : "text-ink/60"} hover:text-ink transition-colors"${
+    `<a href="${href}" class="${cls} ${current === href ? "text-ultra font-bold" : "text-ink/70 font-semibold"} hover:text-ink transition-colors"${
       current === href ? ' aria-current="page"' : ""
     }>${label}</a>`;
   const brand = `<a href="/" class="flex items-center gap-2.5 max-[379px]:gap-1.5 shrink-0" aria-label="${BRAND} home">
       <img src="/assets/logo.png" alt="" width="30" height="30" class="h-[30px] w-auto rounded-lg" />
-      <span class="font-display font-bold text-[16px] max-[379px]:text-[14px] max-[339px]:text-[12px] tracking-tight">${BRAND}</span>
+      <span class="font-display font-bold text-[17px] max-[379px]:text-[14px] max-[339px]:text-[12px] tracking-tight">${BRAND}</span>
     </a>`;
   return `<header class="site-header sticky top-0 z-50 px-3 pt-3">
   <nav class="navbar" aria-label="Main">
@@ -75,9 +75,9 @@ export function header(current) {
     <a href="/download/" data-cta="download" data-spot="header_mobile" class="btn-primary !rounded-full !px-4 max-[379px]:!px-3 !py-2 !text-[13px] max-[339px]:!text-[12px] whitespace-nowrap ml-auto lg:hidden">Start free</a>
     <details class="menu lg:hidden">
       <summary class="flex h-11 w-11 items-center justify-center cursor-pointer" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-      <div class="absolute inset-x-3 mt-3 rounded-2xl border border-line bg-paper/95 backdrop-blur-xl px-5 py-4 flex flex-col gap-4 shadow-lg">
+      <div class="absolute inset-x-3 mt-4 rounded-3xl border border-line bg-white px-5 py-5 flex flex-col gap-4 shadow-xl">
         ${NAV.map((n) => link(n, "text-[15px]")).join("\n        ")}
-        <a href="${esc(webAppUrl("menu"))}" data-cta="webapp" data-spot="menu" class="text-[15px] text-ink/60">Open the web app</a>
+        <a href="${esc(webAppUrl("menu"))}" data-cta="webapp" data-spot="menu" class="text-[15px] font-semibold text-ink/70">Open the web app</a>
         <a href="/download/" data-cta="download" data-spot="menu" class="btn-primary w-full">Start free</a>
       </div>
     </details>
@@ -92,7 +92,7 @@ export function footer() {
         .map(([l, h]) => `<li><a class="text-sm text-ink/55 hover:text-ink transition-colors" href="${h}">${l}</a></li>`)
         .join("")}</ul>
     </div>`;
-  return `<footer class="border-t border-line py-16">
+  return `<footer class="bg-paper py-16">
   <div class="wrap grid gap-10 grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_0.8fr]">
     <div class="col-span-2 md:col-span-4 lg:col-span-1 max-w-sm">
       <a href="/" class="flex items-center gap-2.5"><img src="/assets/logo.png" alt="" width="34" height="34" class="h-[34px] w-auto rounded-lg" /><span class="font-display font-bold text-[17px] tracking-tight">${BRAND}</span></a>
@@ -219,7 +219,7 @@ export const CTA_SCRIPT = `<script>
 
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />`;
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />`;
 
 // ── The page shell ─────────────────────────────────────────────────────────
 export function page({ path, title, description, body, schema = [], noindex = false, ogImage = "/assets/og.jpg" }) {
@@ -239,7 +239,7 @@ export function page({ path, title, description, body, schema = [], noindex = fa
 <meta name="description" content="${esc(description)}" />
 <link rel="canonical" href="${url}" />
 ${noindex ? '<meta name="robots" content="noindex, follow" />\n' : ""}${IOS_LIVE ? `<meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}" />` : ""}
-<meta name="theme-color" content="#FAF8F3" />
+<meta name="theme-color" content="#1E3FF5" />
 <link rel="icon" type="image/png" href="/assets/logo.png" />
 <link rel="apple-touch-icon" href="/assets/logo.png" />
 <meta property="og:type" content="website" />
@@ -274,10 +274,10 @@ ${CTA_SCRIPT}
 // ── Reusable blocks ────────────────────────────────────────────────────────
 const plusIcon = `<span class="plus" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>`;
 export function faqBlock(items, { heading = "Questions people ask", id = "faq" } = {}) {
-  return `<section id="${id}" class="bg-alt py-24 sm:py-28">
+  return `<section id="${id}" class="bg-alt py-20 sm:py-24">
   <div class="mx-auto max-w-3xl px-6" data-reveal>
     <h2 class="h-sec">${heading}</h2>
-    <div class="mt-10 divide-y divide-line border-y border-line">
+    <div class="mt-10 space-y-3">
       ${items.map(([q, a]) => `<details class="faq"><summary>${q}${plusIcon}</summary><div>${a}</div></details>`).join("\n      ")}
     </div>
     <p class="mt-6 text-sm text-ink/50">More questions? Write to <a class="text-ultra hover:underline" href="mailto:support@muslim-matching.com">support@muslim-matching.com</a>.</p>
@@ -294,15 +294,19 @@ export const faqSchema = (items) => ({
   })),
 });
 
-// The closing block: blue in every page, like the 9D page's closing block.
+// The closing block of every page: the store-picture colour, the garden along the bottom and the
+// couple with the flowers (drawn without faces, GL-007) standing on it.
 export function ctaBand(spot, heading = "Check compatibility first, before her walī gets the call", lead = PLATFORM_FREE) {
-  return `<section class="px-3 sm:px-6 py-20">
-  <div class="relative mx-auto max-w-6xl overflow-hidden rounded-3xl px-6 py-16 sm:py-20 text-center" style="background:linear-gradient(180deg,#2B4BFF 0%,#1730D0 100%)" data-reveal>
-    <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[600px] -translate-x-1/2 rounded-full bg-white/20 blur-[120px]"></div>
-    <div class="relative">
-      <h2 class="mx-auto max-w-3xl font-display font-bold text-4xl sm:text-5xl tracking-tight text-white" style="text-wrap:balance">${heading}</h2>
-      <p class="mt-4 text-base text-white/80">${lead}</p>
-      <div class="mt-8 on-brand">${storeButtons(spot, { center: true })}</div>
+  return `<section class="grad garden-b mt-16" style="--gh:170px">
+  <div class="wrap grid items-end gap-6 pt-20 sm:pt-24 lg:grid-cols-[1fr_auto]" data-reveal>
+    <div class="pb-[150px] lg:pb-[230px] text-center lg:text-left">
+      <h2 class="mx-auto lg:mx-0 max-w-2xl font-display font-bold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.04] text-white" style="text-wrap:balance;letter-spacing:-0.035em">${heading}</h2>
+      <p class="mt-4 text-base sm:text-lg text-white/85">${lead}</p>
+      <div class="mt-8 on-brand"><div class="lg:hidden">${storeButtons(spot, { center: true })}</div><div class="hidden lg:block">${storeButtons(spot + "_d")}</div></div>
+    </div>
+    <div class="relative hidden lg:block w-[300px] h-[400px] mr-6" aria-hidden="true">
+      <div class="sun" style="left:-10px;right:-10px;bottom:92px;aspect-ratio:1"></div>
+      <img src="/assets/garden/couple-flowers.webp" alt="" width="583" height="900" loading="lazy" decoding="async" class="absolute bottom-[34px] left-1/2 h-[380px] w-auto max-w-none -translate-x-1/2" />
     </div>
   </div>
 </section>`;
@@ -312,17 +316,17 @@ export function ctaBand(spot, heading = "Check compatibility first, before her w
 export const sparkles = () => "";
 
 const checkSm = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E3FF5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
-export const heroGlow = `<div aria-hidden="true" class="pointer-events-none absolute -top-40 left-1/2 h-[560px] w-[760px] -translate-x-1/2 rounded-full blur-[140px]" style="background:rgba(30,63,245,.12)"></div>`;
+// Old glow decoration, gone in look v4. Kept as an empty string so older calls still build.
+export const heroGlow = "";
 
-// Sub page top: centered, like the 9D hero.
+// Sub page top: the store-picture colour under the menu bar, white words, the garden along the bottom.
 export function pageHero({ eyebrow, h1, lead, spot }) {
-  return `<section class="relative overflow-hidden pt-10 sm:pt-24 pb-16">
-  ${heroGlow}
-  <div class="relative mx-auto max-w-4xl px-6 text-center">
-    <span class="chip">${checkSm} ${eyebrow}</span>
-    <h1 class="mt-5 sm:mt-6 font-display font-bold text-[2.2rem] leading-[1.06] sm:text-6xl tracking-tight" style="text-wrap:balance;letter-spacing:-0.035em">${h1}</h1>
-    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/60" style="text-wrap:pretty">${lead}</p>
-    ${spot ? `<div class="mt-8">${storeButtons(spot, { center: true })}</div>` : ""}
+  return `<section class="page-hero grad garden-b under-nav" style="--gh:120px">
+  <div class="mx-auto max-w-4xl px-6 pt-[124px] sm:pt-[150px] pb-[150px] sm:pb-[170px] text-center">
+    <span class="pill">${eyebrow}</span>
+    <h1 class="mt-5 font-display font-bold text-[2.2rem] leading-[1.05] sm:text-6xl text-white" style="text-wrap:balance;letter-spacing:-0.035em">${h1}</h1>
+    <p class="mx-auto mt-5 sm:mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-white/85" style="text-wrap:pretty">${lead}</p>
+    ${spot ? `<div class="mt-8 on-brand">${storeButtons(spot, { center: true })}</div>` : ""}
   </div>
 </section>`;
 }

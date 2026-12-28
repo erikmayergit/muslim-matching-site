@@ -27,6 +27,16 @@ const POST_CTA = `<!-- mm:cta -->
 </aside>
 <!-- /mm:cta -->`;
 
+// Blog front page top in the garden look (same block as pageHero in layout.mjs; <main> has side padding, so it is pulled out to the edges).
+const INDEX_HERO = `<!-- mm:hero --><section class="page-hero grad garden-b under-nav -mx-4 sm:-mx-6" style="--gh:120px">
+  <div class="mx-auto max-w-4xl px-6 pt-[124px] sm:pt-[150px] pb-[150px] sm:pb-[170px] text-center">
+    <span class="pill">${BLOG_INDEX.eyebrow}</span>
+    <h1 class="mt-5 font-display font-bold text-[2.2rem] leading-[1.05] sm:text-6xl text-white" style="text-wrap:balance;letter-spacing:-0.035em">${BLOG_INDEX.h1}</h1>
+    <p class="mx-auto mt-5 sm:mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-white/85" style="text-wrap:pretty">${BLOG_INDEX.desc}</p>
+    <div class="mt-8 on-brand">${storeButtons("blog_index", { center: true })}</div>
+  </div>
+</section><!-- /mm:hero -->`;
+
 const INDEX_BUTTONS = `<!-- mm:index-cta --><div class="mt-7">${storeButtons("blog_index", { center: true })}</div><!-- /mm:index-cta -->`;
 
 function swap(html, name, firstRunRe, block) {
@@ -123,6 +133,7 @@ export function reskinBlog(root, cssv) {
       ? h.replace(/<!-- mm:script -->[\s\S]*?<!-- \/mm:script -->/, SCRIPT)
       : h.replace("</body>", `${SCRIPT}\n</body>`);
     h = slug ? upgradePost(h, slug, cards) : upgradeIndex(h, cards);
+    if (!slug) h = swap(h, "hero", /<section class="max-w-3xl mx-auto pt-12 sm:pt-16 text-center fade-up">[\s\S]*?<\/section>/, INDEX_HERO);
     if (h !== before) {
       writeFileSync(f, h);
       n++;

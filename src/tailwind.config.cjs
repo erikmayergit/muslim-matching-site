@@ -1,27 +1,30 @@
 /** Tailwind for the static marketing pages (built by src/build.mjs).
- *  Look v3 (3 Dec 2026, Erik: "lets make it more like that"): copied from the 9dcreatornetwork.com
- *  landing page (light mode), which itself follows reelazy.com. Warm paper ground, white cards with a
- *  hairline, Inter / Inter Tight, one accent colour. The accent is Muslim Matching's own ultramarine. */
+ *  Look v4 (29 Dec 2026): the garden look of the store pictures Erik approved on 21 Dec
+ *  ("I like the look one garden very beautiful"): blue to rose, garden strip, yellow key words,
+ *  the app's own font (Plus Jakarta Sans) and colours, cream ground like the app's pages. */
 module.exports = {
   content: ["./src/**/*.mjs", "./blog/**/*.html"],
   theme: {
     extend: {
       colors: {
-        ink: "#0B0D10",
-        muted: "#5F6168",
-        paper: "#FAF8F3",
-        alt: "#F3F0E8",
-        sunk: "#F7F5F0",
-        line: "#E6E2D8",
-        line2: "#D8D3C7",
-        field: "#F3F0E8",
+        ink: "#1A1A2E",
+        muted: "#5A5A6E",
+        paper: "#FBF8F1",
+        alt: "#F4EFE3",
+        sunk: "#F8F4EA",
+        line: "#EAE3D3",
+        line2: "#D9D0BC",
+        field: "#F4EFE3",
+        sun: "#FFDB6E",
+        leaf: "#86BA36",
+        pine: "#0F7A66",
         ultra: "#1E3FF5",
         "ultra-hover": "#3552FF",
         rose: "#E84A78",
       },
       fontFamily: {
-        sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "'Segoe UI'", "sans-serif"],
-        display: ["'Inter Tight'", "Inter", "-apple-system", "sans-serif"],
+        sans: ["'Plus Jakarta Sans'", "-apple-system", "BlinkMacSystemFont", "'Segoe UI'", "sans-serif"],
+        display: ["'Plus Jakarta Sans'", "-apple-system", "sans-serif"],
         serif: ["Amiri", "Georgia", "serif"],
         mono: ["'IBM Plex Mono'", "ui-monospace", "Menlo", "monospace"],
       },
