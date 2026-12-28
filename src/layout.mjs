@@ -8,6 +8,9 @@ export const PLAY_ID = "com.muslimmatching.app";
 // false = Apple has not approved the app yet, so its App Store page is a 404. Then every iPhone
 // button opens the web app. Set to true on approval day, run the build twice, push.
 export const IOS_LIVE = false;
+export const PLATFORM_FREE = IOS_LIVE
+  ? "Free on iPhone, Android and in your browser."
+  : "Free on Android and in your browser (including iPhone).";
 export const WEB_APP = "https://app.muslim-matching.com";
 export const GA_ID = "G-P8EQRTMVTN";
 
@@ -46,15 +49,16 @@ export const arrowIcon = arrow;
 // ── Header and footer ──────────────────────────────────────────────────────
 const NAV = [
   ["How it works", "/how-it-works/"],
+  ["For sisters", "/for-sisters/"],
+  ["For brothers", "/for-brothers/"],
   ["For walīs", "/for-walis/"],
-  ["Safety", "/safety/"],
-  ["FAQ", "/faq/"],
-  ["Blog", "/blog/"],
+  ["Free tools", "/tools/"],
+  ["Guides", "/blog/"],
 ];
 
 export function header(current) {
   const link = ([label, href], cls) =>
-    `<a href="${href}" class="${cls} ${current === href ? "text-ink" : "text-ink/60"} hover:text-ink transition-colors"${
+    `<a href="${href}" class="${cls} ${current === href ? "text-ink font-medium" : "text-ink/60"} hover:text-ink transition-colors"${
       current === href ? ' aria-current="page"' : ""
     }>${label}</a>`;
   const brand = `<a href="/" class="flex items-center gap-2.5 max-[379px]:gap-1.5 shrink-0" aria-label="${BRAND} home">
@@ -64,18 +68,17 @@ export function header(current) {
   return `<header class="site-header sticky top-0 z-50 px-3 pt-3">
   <nav class="navbar" aria-label="Main">
     ${brand}
-    <div class="hidden md:flex items-center gap-7">${NAV.map((n) => link(n, "text-sm")).join("")}</div>
-    <div class="hidden md:flex items-center gap-2">
-      <a href="${esc(webAppUrl("header"))}" data-cta="webapp" data-spot="header" class="px-2 text-sm font-medium text-ink/75 hover:text-ink transition-colors">Open web app</a>
-      <a href="/download/" data-cta="download" data-spot="header" class="btn-primary !rounded-full !px-5 !py-2">Get the app</a>
+    <div class="hidden lg:flex items-center gap-6">${NAV.map((n) => link(n, "text-sm whitespace-nowrap")).join("")}</div>
+    <div class="hidden lg:flex items-center gap-2 shrink-0">
+      <a href="/download/" data-cta="download" data-spot="header" class="btn-primary !rounded-full !px-5 !py-2">Start free</a>
     </div>
-    <a href="/download/" data-cta="download" data-spot="header_mobile" class="btn-primary !rounded-full !px-4 max-[379px]:!px-3 !py-2 !text-[13px] max-[339px]:!text-[12px] whitespace-nowrap ml-auto md:hidden">Get the app</a>
-    <details class="menu md:hidden">
+    <a href="/download/" data-cta="download" data-spot="header_mobile" class="btn-primary !rounded-full !px-4 max-[379px]:!px-3 !py-2 !text-[13px] max-[339px]:!text-[12px] whitespace-nowrap ml-auto lg:hidden">Start free</a>
+    <details class="menu lg:hidden">
       <summary class="flex h-11 w-11 items-center justify-center cursor-pointer" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
       <div class="absolute inset-x-3 mt-3 rounded-2xl border border-line bg-paper/95 backdrop-blur-xl px-5 py-4 flex flex-col gap-4 shadow-lg">
         ${NAV.map((n) => link(n, "text-[15px]")).join("\n        ")}
         <a href="${esc(webAppUrl("menu"))}" data-cta="webapp" data-spot="menu" class="text-[15px] text-ink/60">Open the web app</a>
-        <a href="/download/" data-cta="download" data-spot="menu" class="btn-primary w-full">Get the app</a>
+        <a href="/download/" data-cta="download" data-spot="menu" class="btn-primary w-full">Start free</a>
       </div>
     </details>
   </nav>
@@ -90,27 +93,39 @@ export function footer() {
         .join("")}</ul>
     </div>`;
   return `<footer class="border-t border-line py-16">
-  <div class="wrap grid gap-10 grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
-    <div class="col-span-2 lg:col-span-1 max-w-sm">
+  <div class="wrap grid gap-10 grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_0.8fr]">
+    <div class="col-span-2 md:col-span-4 lg:col-span-1 max-w-sm">
       <a href="/" class="flex items-center gap-2.5"><img src="/assets/logo.png" alt="" width="34" height="34" class="h-[34px] w-auto rounded-lg" /><span class="font-display font-bold text-[17px] tracking-tight">${BRAND}</span></a>
-      <p class="mt-4 text-sm leading-relaxed text-ink/55">A Muslim marriage app with no photos, no chat and no calls. You ask each other real questions in writing over five stages, then the brother speaks to her walī.</p>
+      <p class="mt-4 text-sm leading-relaxed text-ink/55">The middle path between photo dating apps and cold calls to a stranger's father. You never upload a photo, there is no open chat, AI checks every written message before delivery, and her walī enters only after both say yes.</p>
       <div class="mt-6">${storeButtons("footer")}</div>
     </div>
     ${col("The app", [
       ["How it works", "/how-it-works/"],
-      ["For walīs and families", "/for-walis/"],
       ["For sisters", "/for-sisters/"],
-      ["Safety", "/safety/"],
+      ["For brothers", "/for-brothers/"],
+      ["For walīs and families", "/for-walis/"],
+      ["Protection &amp; AI check", "/safety/"],
       ["Is it legit?", "/is-muslim-matching-legit/"],
       ["FAQ", "/faq/"],
-      ["Get the app", "/download/"],
+      ["Start free", "/download/"],
     ])}
-    ${col("Guides", [
+    ${col("Free marriage tools", [
+      ["All free tools", "/tools/"],
+      ["Nikah readiness quiz", "/nikah-readiness-quiz/"],
+      ["Deal-breaker check", "/islamic-marriage-compatibility-quiz/"],
+      ["Marriage question generator", "/nikah-question-generator/"],
+      ["Walī intro template", "/wali-intro-template/"],
+      ["Mahr calculator", "/mahr-calculator/"],
+      ["Nikah budget calculator", "/nikah-budget-calculator/"],
+      ["Istikhāra worksheet", "/istikhara-decision-journal/"],
+    ])}
+    ${col("Compare &amp; guides", [
+      ["Compare 9 marriage apps", "/compare-muslim-marriage-apps/"],
+      ["No-photo marriage app", "/muslim-marriage-app-no-photos/"],
       ["Muslim marriage app", "/muslim-marriage-app/"],
       ["Nikah app", "/nikah-app/"],
       ["Halal dating", "/halal-dating/"],
       ["Muslim matrimony", "/muslim-matrimony/"],
-      ["App without photos or chat", "/muslim-marriage-app-no-photos/"],
       ["Free marriage app", "/free-muslim-marriage-app/"],
       ["App without swiping", "/muslim-marriage-app-without-swiping/"],
       ["Private marriage app", "/private-muslim-marriage-app/"],
@@ -118,29 +133,9 @@ export function footer() {
       ["Halal dating rules", "/halal-dating-rules/"],
       ["Talking stage in Islam", "/talking-stage-in-islam/"],
       ["How to propose in Islam", "/how-to-propose-in-islam/"],
-      ["Compare marriage apps", "/compare-muslim-marriage-apps/"],
-      ["Mahr calculator", "/mahr-calculator/"],
-      ["Nikah readiness quiz", "/nikah-readiness-quiz/"],
-      ["Iddah calculator", "/iddah-calculator/"],
-      ["Nikah checklist", "/nikah-checklist/"],
-      ["Marriage question generator", "/nikah-question-generator/"],
-      ["Walī intro template", "/wali-intro-template/"],
-      ["Nikah nama conditions builder", "/nikah-nama-conditions-builder/"],
-      ["Mahram checker", "/mahram-checker/"],
-      ["Zakat calculator", "/zakat-calculator/"],
-      ["Missed fasts tracker", "/missed-fasts-calculator/"],
-      ["Nikah budget calculator", "/nikah-budget-calculator/"],
-      ["Nikah speech builder", "/nikah-speech-template/"],
-      ["Marriage deal-breaker check", "/islamic-marriage-compatibility-quiz/"],
-      ["Ramadan 2027 countdown", "/ramadan-2027-countdown/"],
-      ["Eid al-Fitr 2027 by city", "/eid-al-fitr-2027/"],
       ["Islamic marriage glossary", "/glossary/"],
-      ["Dua for marriage", "/dua-for-marriage/"],
-      ["World Muslim population", "/muslim-population-world/"],
-      ["Hijri date today", "/hijri-date-today/"],
-      ["Ramadan 2027 timetable", "/blog/ramadan-2027/"],
-      ["What is a walī?", "/blog/what-is-a-wali/"],
-      ["All articles", "/blog/"],
+      ["Ramadan 2027 countdown", "/ramadan-2027-countdown/"],
+      ["All guides", "/blog/"],
     ])}
     ${col("Legal", [
       ["Privacy", "/privacy"],
@@ -191,7 +186,7 @@ export const CTA_SCRIPT = `<script>
   document.querySelectorAll("[data-share]").forEach(function(b){
     b.addEventListener("click",function(){
       var url=location.origin+location.pathname+"?utm_source=share&utm_medium=wali_page";
-      var text="Have a look at this Muslim marriage app. There are no photos and no chat, and the walī is involved before anything goes ahead.";
+      var text="Have a look at Muslim Matching. No photos, no open chat, AI checks every written message before delivery, and her walī enters only after both confirm yes.";
       if(navigator.share){navigator.share({title:document.title,text:text,url:url}).catch(function(){});}
       else{window.open("https://wa.me/?text="+encodeURIComponent(text+" "+url),"_blank","noopener");}
     });
@@ -300,7 +295,7 @@ export const faqSchema = (items) => ({
 });
 
 // The closing block: blue in every page, like the 9D page's closing block.
-export function ctaBand(spot, heading = "Get the app and start your first round", lead = "It's free on iPhone, Android and in your browser.") {
+export function ctaBand(spot, heading = "Check compatibility first, before her walī gets the call", lead = PLATFORM_FREE) {
   return `<section class="px-3 sm:px-6 py-20">
   <div class="relative mx-auto max-w-6xl overflow-hidden rounded-3xl px-6 py-16 sm:py-20 text-center" style="background:linear-gradient(180deg,#2B4BFF 0%,#1730D0 100%)" data-reveal>
     <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[600px] -translate-x-1/2 rounded-full bg-white/20 blur-[120px]"></div>

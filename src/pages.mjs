@@ -1,22 +1,27 @@
 // Page content for the static marketing pages of muslim-matching.com.
 //
-// VOICE (v4, 3 Dec 2026). v3 was slogans ("Stop chatting. Start deciding."), Erik: "still not happy",
-// picked "slogan tone" as the problem. Lesson L-05: plain, concrete words, full sentences, like a
-// person explaining the app to a friend. Headlines say what the thing does. No punchlines, no
-// "X. Y." landings, no "not X, it's Y", no metaphors, no em dashes. Islamic words used casually.
+// VOICE (v5, 26 Dec 2026, locked 25 Dec Strategy Manifesto + L-05 + GL-007).
+// Plain, concrete words, full sentences, zero praise words (no "best", "serious", "safe", "clean"),
+// zero em dashes, zero en dashes. Every core page frames the middle path: Path 1 (photo and chat
+// apps, even with a chaperone) vs Path 2 (profile straight to her walī) vs Path 3 (Muslim Matching:
+// compatibility first, attraction and chemistry last in person with her walī).
 //
-// FACTS (must match the app, checked 2 Dec 2026): 18+. No photos (avatars). No open chat, no calls.
-// Up to 5 requests every 12 hours free (25 with Premium). Mutual request = match, full profiles unlock.
-// The question game (build 8, server live 29 Nov): 5 rounds = deal breakers, worldview, marriage views,
-// lifestyle, next steps. One picker per round picks 3 questions (our list, or their own, max 60 chars)
-// and answers first; the other answers the same 3; answers show when both are in; each person rates
-// each answer good / neutral / bad, privately; the other person picks the next round. The sister picks
-// round 1 for a match made in the app. After round 5: notes, decision, concern option, then the brother
-// gets her walī's number and it continues off the app. Invite link for someone met outside the app.
-// Answers checked before sending (numbers, links, flirting, plans to meet blocked). Report + block.
-// No ads, no tracking in the app. 8 languages. No prices on the site (Erik: "3 no").
-// Competitor names only on the compare page and the pages in rivals.mjs (Erik, 15 and 19 Dec). No invented numbers.
-// HADITH: only the two cleared in References/2026-06-01-scholarly-verification-hadith.md, with source.
+// FACTS (must match the live app): 18+. You never upload a photo (drawn, eyeless figures). No open
+// chat, no calls. Up to 5 requests every 12 hours free (25 every 12 hours with Premium). Mutual
+// request = match, full profiles unlock.
+// Live v2 vetting (GameStages.tsx): 5 stages in order (deal breakers, worldview, marriage views,
+// lifestyle, next steps). In each round, you pick 3 questions for your match to answer in writing
+// (from our list or your own, max 60 chars), and your match picks 3 for you. You never answer your
+// own questions. Rate each answer privately good / neutral / bad on a 24-hour clock. Automated rules
+// and AI check every written submission before delivery and block flirting, phone numbers, social
+// handles, links, plans to meet, or anything explicit or abusive. After stage 5: review notes and
+// decide; only when both say yes does the brother receive her walī's name and phone number. Invite
+// link (/v/...) lets two people who met offline run the same five stages. Report + block. No ads,
+// no tracking in the app. 8 languages.
+// PRICING POLICY (approved 26 Dec 2026): US Premium prices ($14.99 to $99.99) appear ONLY on /faq/
+// and /is-muslim-matching-legit/ for search and AI transparency; no prices on other pages.
+// Competitor names only on /compare-muslim-marriage-apps/ and src/rivals.mjs. No invented numbers.
+// HADITH: only checked sources per GL-007, with exact reference.
 
 import { rivalPages, RIVAL_LINKS } from "./rivals.mjs";
 import { growthPages } from "./growth-pages.mjs";
@@ -35,7 +40,7 @@ import { wave9ToolPages, WAVE9_TOOL_LINKS } from "./wave9-tools.mjs";
 import { wave9GlossaryPages } from "./wave9-glossary.mjs";
 import { wave9GuidePages, WAVE9_MONEY_LINKS } from "./wave9-guides.mjs";
 import {
-  SITE, BRAND, WEB_APP, APP_STORE_ID, IOS_LIVE, esc, storeButtons, faqBlock, faqSchema, ctaBand, pageHero,
+  SITE, BRAND, WEB_APP, APP_STORE_ID, IOS_LIVE, PLATFORM_FREE, esc, storeButtons, faqBlock, faqSchema, ctaBand, pageHero,
   breadcrumbSchema, arrowIcon, appStoreUrl, playUrl, webAppUrl, sparkles, heroGlow,
 } from "./layout.mjs";
 
@@ -61,7 +66,7 @@ const APP_SCHEMA = {
   publisher: { "@id": ORG_ID },
   downloadUrl: [...(IOS_LIVE ? [`https://apps.apple.com/app/id${APP_STORE_ID}`] : []), "https://play.google.com/store/apps/details?id=com.muslimmatching.app", WEB_APP],
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  description: "A Muslim marriage app with no photos, no chat and no calls. Five stages of real questions in writing, then the walī steps in.",
+  description: "The middle path between photo dating apps and cold calls to a stranger's father. You never upload a photo, there is no open chat, AI checks every written message before delivery, and her walī enters only after both say yes.",
   inLanguage: ["en", "ar", "ur", "tr", "id", "fr", "es", "de"],
 };
 const ORG_SCHEMA = {
@@ -133,11 +138,12 @@ const osIcon = (svg) => `<span class="flex h-7 w-7 items-center justify-center r
 const hero = () => `<section id="top" class="relative overflow-hidden pt-8 sm:pt-24 pb-16">
   ${heroGlow}
   <div class="relative mx-auto max-w-4xl px-6 text-center">
-    <span class="chip">${checkSm} No photos · No chat · No calls</span>
-    <h1 class="mt-5 sm:mt-6 font-display font-bold text-[2.2rem] leading-[1.05] sm:text-7xl" style="letter-spacing:-0.04em;text-wrap:balance">Done with the talking stage? <span class="text-ultra">Find out if you fit before the walī gets the call.</span></h1>
-    <p class="mx-auto mt-5 sm:mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-ink/60" style="text-wrap:pretty">Muslim Matching has no photos, no chat and no calls. You and your match answer each other's questions in writing, starting with your deal breakers. When you both say yes, the brother gets her walī's number.</p>
+    <span class="chip">${checkSm} No photos · No open chat · AI-checked written vetting</span>
+    <h1 class="mt-5 sm:mt-6 font-display font-bold text-[2.15rem] leading-[1.06] sm:text-6xl lg:text-[4.15rem]" style="letter-spacing:-0.038em;text-wrap:balance">Check compatibility first. <span class="text-ultra">Leave attraction and chemistry for in person, with her walī.</span></h1>
+    <p class="mx-auto mt-5 sm:mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-ink/60" style="text-wrap:pretty">Muslim Matching is the middle path between photo dating apps and cold calls to a stranger's father. You never upload a photo and there is no open chat. Matched users ask and answer guided written questions checked by AI before delivery, and her walī's number is shared only after both say yes.</p>
     <div class="mt-6 sm:mt-8">${storeButtons("hero", { center: true })}</div>
-    <p class="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-ink/45">${osIcon(appleSm)}${osIcon(androidSm)}${osIcon(globeSm)} Free on iPhone, Android and in your browser. For Muslims who are serious about nikah. 18+.</p>
+    <p class="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-ink/45">${osIcon(appleSm)}${osIcon(androidSm)}${osIcon(globeSm)} ${PLATFORM_FREE} Mutual match through all five stages to her walī's number is free. 18+.</p>
+    <p class="mt-3 text-sm text-ink/55">Not ready to join yet? <a href="/tools/" class="font-semibold text-ultra hover:underline">Try our free pre-marriage tools &rarr;</a></p>
   </div>
   <div class="fan relative mx-auto mt-14 flex max-w-5xl items-start justify-center px-2" data-fan>
     ${FAN.map(([img, r, y, alt], i) => `<div class="relative -mx-2 w-[30%] shrink-0 sm:-mx-1.5 sm:w-[19%] ${i === 0 || i === 4 ? "hidden sm:block" : ""} ${i === 2 ? "z-10" : ""}" style="--r:${r};--y:${y};transition-delay:${0.25 + Math.abs(i - 2) * 0.07}s"><div class="fan-card">${IMG(img, alt, "!pt-0", i === 2)}</div></div>`).join("\n    ")}
@@ -146,10 +152,10 @@ const hero = () => `<section id="top" class="relative overflow-hidden pt-8 sm:pt
 </section>`;
 
 const FACTS = [
-  ["0", "photos", "Everyone has a drawn figure instead of a photo, made from real details: covering or beard, skin, hair, height and weight."],
-  ["0", "private chat", "You only talk through written answers to questions. Phone numbers and links can't be sent."],
-  ["1st", "deal breakers", "The first stage is the things that can't bend: polygyny, kids, where you live, work and home, the mahr."],
-  ["1", "number shared", "Her walī's number is the only number that's ever shared, and only after you both say yes."],
+  ["0", "photos uploaded", "You never upload a photo. Profiles show a drawn, eyeless figure built from real details: covering or beard, height, build, hair and skin."],
+  ["0", "open chat", "No open chat and no calls. Matched users communicate only through guided written Q&amp;A checked by AI before delivery."],
+  ["1st", "compatibility", "Stage 1 puts deal breakers on the table immediately: polygyny, hijra, children, living with in-laws, work and home, and the mahr."],
+  ["Last", "attraction &amp; walī", "Her walī's number is shared only after both say yes. Attraction and chemistry are checked in person with her family."],
 ];
 const facts = `<div class="mx-auto mt-2 mb-20 grid max-w-5xl grid-cols-2 gap-3 px-6 lg:grid-cols-4" data-reveal>
   ${FACTS.map(([n, l, d]) => `<div class="card flex flex-col sm:flex-row items-start gap-2 sm:gap-3 p-4"><span class="font-display text-2xl font-bold leading-none text-ultra">${n}</span><div><p class="text-sm font-semibold">${l}</p><p class="mt-0.5 text-xs leading-relaxed text-ink/50">${d}</p></div></div>`).join("\n  ")}
@@ -157,34 +163,37 @@ const facts = `<div class="mx-auto mt-2 mb-20 grid max-w-5xl grid-cols-2 gap-3 p
 
 const broke = `<section class="bg-ink text-white">
   <div class="wrap py-24 sm:py-28">
-    <div class="grid lg:grid-cols-[1.2fr_1fr] gap-14 items-end">
-      <div data-strike>
-        <p class="text-sm font-semibold" style="color:#8FA2FF">The problem</p>
-        <h2 class="h-sec mt-3 text-white">If you've tried marriage apps, it probably feels like the same cycle on repeat.</h2>
-        <p class="font-display font-bold text-[1.6rem] sm:text-4xl lg:text-[1.85rem] xl:text-[2.05rem] leading-[1.25] mt-10 tracking-tight"><span class="strike">Swiping through photos</span><br/><span class="strike">Months in the talking stage</span><br/><span class="strike">Ghosted when you mention your walī</span></p>
-        <p class="mt-8 text-lg leading-relaxed text-white/75 max-w-xl">You chat for weeks, sometimes months. You get attached. Then one question about kids, money or where to live ends it, or the walī comes up and the other person goes quiet. We built ${BRAND} so those questions come first, in writing, before anyone gets attached.</p>
+    <div class="max-w-3xl" data-reveal>
+      <p class="text-sm font-semibold" style="color:#8FA2FF">Why most searches break down</p>
+      <h2 class="h-sec mt-3 text-white">Practising Muslims are stuck between two broken options. We built the middle path.</h2>
+    </div>
+    <div class="mt-12 grid gap-5 lg:grid-cols-3">
+      <div class="rounded-2xl p-7 border border-white/10 flex flex-col" style="background:rgba(255,255,255,.04)" data-reveal="1">
+        <p class="text-xs font-semibold uppercase tracking-wider text-white/45">Path 1 · Backwards order</p>
+        <h3 class="mt-3 font-display text-2xl font-bold tracking-tight text-white">Photo and chat apps, even with a chaperone</h3>
+        <p class="mt-4 text-[15px] leading-relaxed text-white/70">Dating-style apps run marriage backwards. They start with photos and open chat, so two people judge attraction first and burn months talking before deal breakers come up. Even when a walī sits in an open chat, a blank text box leaves most Muslims unsure what to ask or how to vet.</p>
       </div>
-      <div class="space-y-3" data-reveal>
-        <div class="rounded-2xl p-6 border border-white/10" style="background:rgba(255,255,255,.04)">
-          <p class="text-sm font-semibold text-white/50">Why the other apps do it</p>
-          <p class="mt-3 text-base leading-relaxed text-white/75">Most apps make money while you're still on them. So they want you swiping and chatting for as long as possible. That's good for them, but it doesn't get you married.</p>
-        </div>
-        <div class="rounded-2xl p-6 bg-white text-ink">
-          <p class="text-sm font-semibold text-ultra">${BRAND}</p>
-          <p class="mt-3 text-base leading-relaxed">We want the opposite. After five stages you should know if it's a yes or a no. If it's a yes, you go to her walī and you don't need the app anymore, in shā' Allah.</p>
-        </div>
+      <div class="rounded-2xl p-7 border border-white/10 flex flex-col" style="background:rgba(255,255,255,.04)" data-reveal="2">
+        <p class="text-xs font-semibold uppercase tracking-wider text-white/45">Path 2 · Skips vetting</p>
+        <h3 class="mt-3 font-display text-2xl font-bold tracking-tight text-white">Profile straight to her walī</h3>
+        <p class="mt-4 text-[15px] leading-relaxed text-white/70">Cutting out messaging completely creates a different wall. Neither side knows where the other stands, so two strangers end up on an awkward cold call from zero. Worse, a sister cannot hand her father's phone number to dozens of unvetted men.</p>
+      </div>
+      <div class="rounded-2xl p-7 bg-white text-ink flex flex-col border border-white" data-reveal="3">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ultra">Path 3 · The middle path</p>
+        <h3 class="mt-3 font-display text-2xl font-bold tracking-tight text-ink">${BRAND}</h3>
+        <p class="mt-4 text-[15px] leading-relaxed text-ink/75">Compatibility comes first so nobody wastes months. Attraction and chemistry come last, in person, with her walī involved. No photos and no open chat. Matched users communicate only through guided written stages checked by AI before messages go out, and her walī enters only after both confirm yes.</p>
       </div>
     </div>
-    <p class="mt-12 text-[15px] text-white/60 max-w-2xl">The Prophet ﷺ said that when a person marries, they have completed half of the religion. That's why the app starts with the questions that decide a marriage.</p>
+    <p class="mt-12 text-[15px] text-white/60 max-w-2xl">The Prophet ﷺ said that when a man marries, he has fulfilled half of the religion. That is why compatibility comes first and her walī enters before attraction is checked.</p>
     <p class="mt-2 text-xs text-white/35">Mishkat al-Masabih 3096, graded sound by al-Albani (Sahih al-Targhib 1916).</p>
   </div>
 </section>`;
 
 const STORY = [
-  ["01-browse", "Browse", "Look through profiles, not photos", "You see what matters for a marriage: how they practise, their family and background, where they live, and a drawn figure instead of a picture. Send a request to anyone who fits. You get 5 a day for free.", "following", "What she follows", "-3deg"],
-  ["03-full-profile", "Match", "When you both say yes, it's a match", "Nobody can message you out of nowhere. A match only starts when you both said yes to each other's profile. Then you can see each other's full profile.", "values-build", "What she wants to build: worship Allah together, raise children on the Qur'an and Sunnah", "3deg"],
-  ["game-map", "Five stages", "Ask each other the questions that decide a marriage", "You go through five stages in order: deal breakers, worldview, marriage views, lifestyle and next steps. You ask, the other person answers in writing, and the other way round. You mark each answer for yourself as good, neutral or bad. Only you see your marks. When it's your move, you have 24 hours. If you miss it, the match closes.", null, null, "-3deg"],
-  ["game-wali", "The walī", "Then her walī gets involved", "After the last stage you both decide. If you both say yes, the brother gets her walī's name and number. From there it carries on with the families, outside the app.", null, null, "3deg"],
+  ["01-browse", "Browse", "Browse without photos", "You never upload a photo. Profiles show a drawn, eyeless figure built from real details (covering or beard, height, build, hair and skin), paired with deen, family, roots and background. Send up to 5 requests every 12 hours for free.", "following", "What she follows", "-3deg"],
+  ["03-full-profile", "Match", "When both send a request, it is a match", "No stranger can message you out of nowhere. When both people send each other a request, it is a match and full profiles open.", "values-build", "What she wants to build: worship Allah together, raise children on the Qur'an and Sunnah", "3deg"],
+  ["game-map", "Five stages", "Five guided written stages checked by AI", "You move through five stages in order: deal breakers, worldview, marriage views, lifestyle and next steps. In each round, you pick 3 questions for your match to answer in writing (from our list or your own), and your match picks 3 for you. You never answer your own questions. Rate each answer privately as good, neutral or bad on a 24-hour clock. Before any written message is delivered, AI checks it and blocks flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive.", null, null, "-3deg"],
+  ["game-wali", "The walī", "Her walī enters only after both say yes", "After stage 5, both sides review their notes and decide. Only when both say yes does the brother receive her walī's name and phone number. Compatibility is settled, and attraction and chemistry are checked in person with her family.", null, null, "3deg"],
 ];
 const waliCard = `<div class="flex items-center gap-3"><span class="inline-flex w-10 h-10 rounded-full items-center justify-center text-white text-lg shrink-0" style="background:#1E3FF5">&#10003;</span><div><div class="font-semibold text-[15px]">Stage 5 done, you're both sure</div><div class="text-[13px] text-ink/50">Over to her walī</div></div></div>`;
 
@@ -212,9 +221,9 @@ ${ctaRow(spot, "Ready to start? It's free.")}`;
 // The round board: what actually gets asked.
 const rounds = `<section class="py-24 sm:py-28">
   <div class="wrap">
-    ${sectionHead("The five stages", "What you ask each other in the five stages", "These are questions most people only ask after months of talking, like polygyny, hijra or living with the in-laws. Here you ask them at the start, before anyone gets attached.")}
+    ${sectionHead("The five stages", "What you ask each other in the five stages", "Questions most people only ask after months of texting come up in stage 1, so compatibility is settled before attachment or a cold call to her walī.")}
     <div class="mx-auto mt-10 grid max-w-4xl gap-3 sm:grid-cols-2" data-reveal>
-      ${["You go through the stages in order, starting with deal breakers.", "You pick 3 questions at a time, from our list or your own.", "The other person answers in writing. There's no chat.", "You mark each answer good, neutral or bad. Only you see this."].map((t) => `<div class="flex items-start gap-3 text-sm text-ink/70">${checkLi}<span>${t}</span></div>`).join("")}
+      ${["You move through the five stages in order, starting with deal breakers.", "In each round, you pick 3 questions for your match (from our list or your own), and your match picks 3 for you. You never answer your own.", "AI checks every written message before delivery and blocks flirting, contact details, links and plans to meet.", "Rate each answer privately as good, neutral or bad on a 24-hour clock."].map((t) => `<div class="flex items-start gap-3 text-sm text-ink/70">${checkLi}<span>${t}</span></div>`).join("")}
     </div>
     <ol class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       ${ROUNDS.map(([name, topics], i) => `<li class="card p-6" data-reveal="${(i % 3) + 1}">
@@ -232,70 +241,71 @@ ${ctaRow("after_rounds", "Pick your first 3 questions in the app.")}`;
 
 const sides = `<section class="bg-alt py-24 sm:py-28">
   <div class="wrap">
-    ${sectionHead("For sisters and brothers", "What it's like on each side")}
+    ${sectionHead("For sisters and brothers", "How the middle path works on each side")}
     <div class="mt-12 grid gap-5 lg:grid-cols-2">
-      <div class="card p-7 sm:p-8" data-reveal>
+      <div class="card p-7 sm:p-8 flex flex-col" data-reveal>
         <p class="text-sm font-semibold text-ultra">For sisters</p>
-        <h3 class="mt-2 font-display text-2xl font-bold tracking-tight">Nobody gets your photo or your number</h3>
-        ${checks(["No one sees your face. Your profile shows a drawn figure with your covering.", "No one can message you. Every word anyone sends you is checked first, and numbers, links and flirting are blocked.", "Only your walī's number is ever shared, only with a brother you said yes to, and only at the very end.", "You bring a man to your walī who already answered your deal breakers."], "text-[15px] text-ink/70")}
+        <h3 class="mt-2 font-display text-2xl font-bold tracking-tight">You never upload a photo. Your walī never gets flooded with strangers.</h3>
+        ${checks(["You never upload a photo. Your profile shows a drawn, eyeless figure with your covering.", "There is no open chat to manage. Before any written message reaches you, AI checks it and blocks flirting, phone numbers, social handles, links and plans to meet.", "Your phone number is never shared. Your walī's number is shared only with a brother you confirmed yes to after stage 5.", "You check compatibility first on your own terms, and bring a brother to your walī only when attraction and chemistry are the last things left to check."], "text-[15px] text-ink/70")}
+        <div class="mt-auto pt-7"><a href="/for-sisters/" class="btn-ghost">More for sisters ${arrowIcon}</a></div>
       </div>
-      <div class="card p-7 sm:p-8" data-reveal>
+      <div class="card p-7 sm:p-8 flex flex-col" data-reveal>
         <p class="text-sm font-semibold text-ultra">For brothers</p>
-        <h3 class="mt-2 font-display text-2xl font-bold tracking-tight">Be judged on your answers, not your photo</h3>
-        ${checks(["There's no photo to judge you on. She reads how you answer the questions that matter.", "You find out where she stands on polygyny, kids, work and where to live in the first stage, not after months.", "If she says yes at the end, you get her walī's number. You don't have to chase it.", "5 free requests a day. Premium gives you 25."], "text-[15px] text-ink/70")}
+        <h3 class="mt-2 font-display text-2xl font-bold tracking-tight">Stop getting written off from a photo or stuck guessing in an awkward cold call</h3>
+        ${checks(["Guard your gaze from the first screen with drawn, eyeless profiles instead of endless selfies.", "Skip months of texting before deal breakers on polygyny, kids, housing, work and mahr surface.", "Five guided written stages checked by AI give you clear limits and clear questions, so you never guess what to ask.", "Send 5 requests every 12 hours for free (25 every 12 hours with Premium), and call her walī prepared once both say yes."], "text-[15px] text-ink/70")}
+        <div class="mt-auto pt-7"><a href="/for-brothers/" class="btn-ghost">More for brothers ${arrowIcon}</a></div>
       </div>
     </div>
-    <div class="mt-8 text-center"><a href="/for-sisters/" class="btn-ghost">More for sisters ${arrowIcon}</a></div>
   </div>
 </section>`;
 
 const chatTrap = row({
-  eyebrow: "Why no chat",
-  title: "Why there's no chat in the app",
+  eyebrow: "Why no open chat",
+  title: "Why there is no open chat, even with a chaperone",
   h: "h2",
   alt: true,
-  body: `<p class="lead mt-5 max-w-lg">Chatting feels like progress, but mostly it makes you attached before you know the answers that matter. It's also where people get pushed to move to WhatsApp, or asked for money.</p>
-      <p class="lead mt-4 max-w-lg">So there is no chat in ${BRAND}. You can only answer the questions you're asked, and every answer is checked before it's sent.</p>`,
-  visual: phoneStage("game-answer", "Answering her question in writing instead of a chat", "game-ask", "Questions to ask, sorted by topic", { tilt: "-2deg", card: "right-4 bottom-8 w-[66%]", cardTilt: "3deg" }),
+  body: `<p class="lead mt-5 max-w-lg">Open chat runs marriage backwards. Texting every day builds attachment before deal breakers come up, and even when a walī sits in a chat room, a blank text box leaves most practising Muslims unsure what to ask or how to vet.</p>
+      <p class="lead mt-4 max-w-lg">In ${BRAND}, matched users communicate only inside guided written Q&amp;A. Before any message goes out, AI checks it and blocks flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive.</p>`,
+  visual: phoneStage("game-answer", "Answering a guided marriage question in writing instead of open chat", "game-ask", "Questions to ask, sorted by topic", { tilt: "-2deg", card: "right-4 bottom-8 w-[66%]", cardTilt: "3deg" }),
 });
 
 const invite = row({
   eyebrow: "Already met someone?",
-  title: "Already met someone? Send them a link.",
+  title: "Already met someone? Send a vetting link.",
   h: "h2",
   flip: true,
-  body: `<p class="lead mt-5 max-w-lg">If you met through family, at the masjid or at a wedding, you can still use the five stages. Send them a link. They join, and you go through the same questions together, without the awkward small talk.</p>`,
+  body: `<p class="lead mt-5 max-w-lg">If you met a prospect through family, at the masjid or at a wedding, you can still use the five stages. Share a vetting link so both sides go through the same AI-checked written questions together, without open texting or awkward small talk.</p>`,
   visual: appWindow("muslim-matching.com/v/••••••", `<div class="bg-sunk p-6 sm:p-10">
       <div class="mx-auto max-w-sm card p-6">
         <p class="text-xs font-medium text-ink/45">Invite</p>
         <p class="mt-1 font-display text-2xl font-bold tracking-tight">Join Yusuf's vetting</p>
-        <p class="mt-2 text-sm text-ink/55">Five stages of questions, in writing. No chat.</p>
+        <p class="mt-2 text-sm text-ink/55">Five stages of AI-checked written questions. No open chat.</p>
         <div class="mt-5 rounded-xl bg-ultra py-3 text-center text-sm font-semibold text-white">Start stage 1</div>
       </div>
     </div>`),
 });
 
 const safety = row({
-  eyebrow: "Safety",
-  title: "How we keep it safe",
+  eyebrow: "Protection &amp; AI check",
+  title: "No photos. No open chat. AI checks every written message before delivery.",
   h: "h2",
   alt: true,
-  body: `<p class="lead mt-5 max-w-lg">We left out photos and private chat, because that's where people on marriage apps get pressured. On top of that, everything people write is checked before it's sent.</p>`,
-  points: ["Every answer is checked before it's sent. Phone numbers, links, flirting and plans to meet get blocked.", "You can report or block anyone at any time. When you report someone, they're blocked too.", "Only people 18 or older can join.", "There are no ads, and we don't track you in the app."],
+  body: `<p class="lead mt-5 max-w-lg">We do not ask you to trust a promise. We removed photo uploads, open chat and calls from the app, and every written submission is screened by automated rules and AI before the other person ever sees it.</p>`,
+  points: ["AI checks every written message before delivery and blocks flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive.", "You never upload a photo, so no picture of your face exists on the app to screenshot or save.", "Report or block any profile at any time. Reporting blocks the other person immediately.", "Only people aged 18 or older can join. Zero ads and no tracking inside the app."],
   visual: phoneStage("05-safety", "The report and block menu on a profile", "safety-menu", "Something not right? Report or block", { tilt: "2deg", card: "left-4 bottom-8 w-[70%]", cardTilt: "-2deg" }),
-}).replace("</div>\n    <div class=\"min-w-0", `<a href="/safety/" class="btn-ghost mt-7">How we keep it safe ${arrowIcon}</a></div>\n    <div class="min-w-0`);
+}).replace("</div>\n    <div class=\"min-w-0", `<a href="/safety/" class="btn-ghost mt-7">Read how protection &amp; AI checks work ${arrowIcon}</a></div>\n    <div class="min-w-0`);
 
 const wali = `<section class="py-24 sm:py-28">
   <div class="wrap">
-    ${sectionHead("For walīs and families", "When her walī gets the call, the big questions are already answered")}
+    ${sectionHead("For walīs and families", "No endless chats to monitor. No screening dozens of strangers from zero.")}
     <div class="mt-14 grid gap-5 lg:grid-cols-[1.1fr_1fr]">
       <div class="card relative overflow-hidden p-7 sm:p-8 flex flex-col" data-reveal>
         <div class="absolute -right-4 -bottom-14 text-[14rem] leading-none text-ultra/[.06] font-serif select-none pointer-events-none" aria-hidden="true" lang="ar">وليّ</div>
-        <p class="relative text-lg leading-relaxed text-ink/80">By the last stage, the two of them have answered each other on deal breakers, worldview, marriage, lifestyle and next steps. The walī doesn't get these answers from the app, but he can ask the brother about any of them. His time goes to the things only a family can judge.</p>
-        <div class="relative mt-auto pt-8"><a href="/for-walis/" class="btn-ghost">Send this to your walī ${arrowIcon}</a></div>
+        <p class="relative text-lg leading-relaxed text-ink/80">Everything before your call stays inside limited, guided written Q&amp;A with no photos, no open chat and AI checking every message before delivery. By the time your phone rings, compatibility and the hard deal breakers are already settled on both sides. The only thing left is meeting in person to see if attraction and chemistry are there.</p>
+        <div class="relative mt-auto pt-8"><a href="/for-walis/" class="btn-ghost">Send this to her walī ${arrowIcon}</a></div>
       </div>
       <div class="space-y-3">
-        ${["The two of them only talk through written answers to questions", "Every answer is written down", "The brother only gets his number at the very end", "After that, it's up to the families, outside the app"].map((t, i) => `<div class="card flex items-center gap-3 px-4 py-4" data-reveal="${i + 1}"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg" style="background:rgba(30,63,245,.1)">${checkLi.replace("mt-1", "")}</span><p class="text-sm font-semibold">${t}</p></div>`).join("\n        ")}
+        ${["No photos and no open chat before your call", "AI checks every written message before delivery", "Her walī's phone number stays hidden until both confirm yes after stage 5", "Attraction and chemistry are checked last, in person, with her family"].map((t, i) => `<div class="card flex items-center gap-3 px-4 py-4" data-reveal="${i + 1}"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg" style="background:rgba(30,63,245,.1)">${checkLi.replace("mt-1", "")}</span><p class="text-sm font-semibold">${t}</p></div>`).join("\n        ")}
       </div>
     </div>
   </div>
@@ -307,7 +317,7 @@ const web = row({
   h: "h2",
   alt: true,
   flip: true,
-  body: `<p class="lead mt-5 max-w-lg">The web app is the same app, with the same profiles, matches and stages. You can start on your laptop and carry on later from your phone.</p>
+  body: `<p class="lead mt-5 max-w-lg">${IOS_LIVE ? "The web app is the same app, with the same profiles, matches and stages. You can start on your laptop and carry on later from your phone." : "The web app is the same app, with the same profiles, matches and stages. iPhone users and laptop users run it straight in the browser, and Android users can use Google Play or the browser."}</p>
       <div class="mt-8"><a data-cta="webapp" data-spot="web_band" href="${esc(webAppUrl("web_band"))}" class="btn-primary">Open app.muslim-matching.com ${arrowIcon}</a></div>`,
   visual: appWindow("app.muslim-matching.com", `<div class="stage !rounded-none !border-0 flex justify-center pt-8 h-[320px] sm:h-[360px] overflow-hidden"><div class="w-[210px] sm:w-[230px]"><div class="phone">${IMG("01-browse", "The browse screen in the web app")}</div></div></div>`),
 });
@@ -328,7 +338,7 @@ const free = `<section class="bg-alt py-24 sm:py-28">
         <p class="text-sm font-semibold">${BRAND}</p>
         <p class="mt-3 font-display text-6xl font-bold tracking-tight">Free</p>
         <p class="mt-3 text-sm text-ink/55">Browse, match, do all five stages and reach the walī.</p>
-        <a href="/download/" data-cta="download" data-spot="free_card" class="btn-primary mt-6 w-full">Get the app ${arrowIcon}</a>
+        <a href="/download/" data-cta="download" data-spot="free_card" class="btn-primary mt-6 w-full">Start free ${arrowIcon}</a>
       </div>
       <div>
         <p class="text-xs font-semibold text-ink/45">Always free</p>
@@ -367,17 +377,17 @@ const PRICE_LINE = "In the US, Premium costs $14.99 for a week, $24.99 for a mon
 
 // ── FAQ ────────────────────────────────────────────────────────────────────
 const FAQ_HOME = [
-  ["Is it free?", "Yes. Browsing, 5 requests every 12 hours, all five stages and the walī step are free. Premium is for people who want to go faster. You don't need it to get married."],
-  ["Why no photos?", "Because a photo makes you judge the wrong thing first. You're choosing who you share your dunya and akhirah with, so read about their deen and their family first. You'll see each other when you meet, with the walī there."],
-  ["Why no chat?", "Daily chat makes people attached before they know if the marriage would work. Instead, you answer real questions in writing, and every answer is checked before it's sent."],
-  ["How do the stages work?", "There are five stages: deal breakers, worldview, marriage views, lifestyle and next steps. You pick 3 questions at a time, from our list or your own, and the other person answers them in writing. They do the same for you. You mark each answer good, neutral or bad, and only you see your marks. When you're both done with a stage, you move on to the next one."],
-  ["Who sees my answers?", "Only you and your match. Your good, neutral and bad marks are only for you. The walī doesn't get your answers from the app."],
-  ["Can I end a match?", "Yes. You write a short reason, and the other person reads it."],
-  ["Is it halal?", "We don't give fatwas. What we can tell you is how it works: no photos, no private chat, everything checked, and her walī before any direct contact. Ask your own scholar if you're unsure."],
-  ["When does the walī come in?", "After stage 5, when you're both sure. The brother gets her walī's number. From there it's the family, off the app."],
-  ["I already know someone. Can we use it?", "Yes. Send them a vetting link. They join and you go through the same five stages."],
-  ["Do I need to download anything?", `No. <a class="text-ultra underline" href="${WEB_APP}">app.muslim-matching.com</a> is the same app in your browser.`],
-  ["Who is it for?", "Muslims aged 18 or older who want to get married, and not only browse or chat."],
+  ["Is it free?", "Yes. Browsing, 5 requests every 12 hours, all five stages and the walī step are free. Premium is optional if you want to see incoming requests or send up to 25 requests every 12 hours. You do not need Premium to get married."],
+  ["Why no photos?", "A good marriage needs both compatibility and attraction, and the order matters. Photo apps make two people judge attraction first and burn months talking before deal breakers come up. On Muslim Matching, you never upload a photo. You check compatibility first in writing, and leave attraction and chemistry for last, in person, with her walī involved."],
+  ["Why no open chat?", "Open chat builds attachment before deal breakers surface, and even when a walī sits in a chat room, a blank text box leaves most people unsure what to ask or how to vet. Instead, matched users use guided written Q&amp;A where AI checks every message before delivery and blocks flirting, phone numbers, social handles, links and plans to meet."],
+  ["How do the stages work?", "There are five stages in order: deal breakers, worldview, marriage views, lifestyle and next steps. In each round, you pick 3 questions for your match to answer in writing (from our list or your own), and your match picks 3 for you. You never answer your own questions. Rate each answer privately as good, neutral or bad on a 24-hour clock. After stage 5, both decide."],
+  ["Who sees my answers?", "Only you and your match. Your good, neutral and bad marks are private to you. Her walī does not receive your written answers from the app, though he can ask the brother about any topic when they speak."],
+  ["Can I end a match?", "Yes. Write a short reason and close the match at any stage."],
+  ["Is it halal?", "We do not issue fatwas. What we built is plain: you never upload a photo, there is no open chat or calls, AI checks every written message before delivery, and her walī's number is shared only after both say yes. Ask a scholar you trust if you are unsure."],
+  ["When does the walī come in?", "After stage 5, only when both confirm yes. The brother receives her walī's name and phone number, and attraction and chemistry are checked in person with her family outside the app."],
+  ["I already know someone. Can we use it?", "Yes. Send a vetting link so both sides go through all five AI-checked written stages together."],
+  ["Do I need to download anything?", `No. <a class="text-ultra underline" href="${WEB_APP}">app.muslim-matching.com</a> is the same app in your browser on iPhone or desktop. You can also explore our <a class="text-ultra underline" href="/tools/">free pre-marriage tools</a> before joining.`],
+  ["Who is it for?", "Practising Muslims aged 18 or older who want to check compatibility first before involving her walī."],
 ];
 
 // ── Pages ──────────────────────────────────────────────────────────────────
@@ -386,8 +396,8 @@ export function buildPages({ blogCards, qrSvg }) {
 
   pages.push({
     path: "/",
-    title: "Muslim Marriage App: No Photos, No Chat | Muslim Matching",
-    description: "A Muslim marriage app with no photos and no chat. Answer each other's questions in writing, deal breakers first, then her walī. Free.",
+    title: "Muslim Marriage App: Compatibility First, No Photos, No Chat | Muslim Matching",
+    description: "The middle path between photo dating apps and cold calls to a stranger's father. No photos, no open chat, AI-checked written vetting, then her walī. Free.",
     schema: [ORG_SCHEMA, SITE_SCHEMA, APP_SCHEMA],
     body: `${hero()}
 ${facts}
@@ -404,166 +414,209 @@ ${langs}
 ${free}
 ${faqBlock(FAQ_HOME, { heading: "Questions people ask" })}
 ${blog(blogCards)}
-${ctaBand("footer_band", "Find out if you fit before anyone gets attached", "It's free on iPhone, Android and in your browser.")}`,
+${ctaBand("footer_band", "Check compatibility first, before her walī gets the call", PLATFORM_FREE)}`,
   });
 
   // HOW IT WORKS
   const FAQ_HOW = [
-    ["Who picks the questions?", "You both do. Each of you picks 3 questions at a time, from our list or your own, and the other person answers them in writing."],
+    ["Who picks the questions?", "You both do. In each round, you pick 3 questions for your match to answer in writing (from our list or your own), and your match picks 3 for you. You never answer your own questions."],
     ["Can I ask my own question?", "Yes. Pick from our list or write your own, up to 60 characters."],
-    ["Can I see their answer before I write mine?", "No. Nothing shows until both answers are in. This way nobody can copy the other person or just say what they want to hear."],
-    ["What do the good, neutral and bad marks do?", "They're your private notes on each answer, and only you see them. At the end they help you remember what you thought of each answer when you decide."],
-    ["How long does a round take?", "Each turn usually has 24 hours. That gives you time to think, without the match going quiet for weeks."],
-    ["What if it's not right?", "Either of you can end it at any time. Because there was no long chat, it's easier to walk away and move on."],
+    ["Do we answer the same questions?", "No. You pick 3 questions for your match to answer, and your match picks 3 questions for you. You never answer your own questions, and AI checks every written submission before delivery."],
+    ["What does the AI check block?", "Before any written question or answer is delivered, automated checks and AI block flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive."],
+    ["What do the good, neutral and bad marks do?", "They are your private notes on each answer, and only you see them. At stage 5 they help you review what you thought of every answer before deciding."],
+    ["How long does a round take?", "Each turn has a 24-hour clock. That gives both sides time to write honest answers without the match drifting for weeks."],
+    ["What if it is not right?", "Either side can end the match at any stage. Because there was no open chat, walking away stays straightforward."],
   ];
   pages.push({
     path: "/how-it-works/",
-    title: "How Muslim Matching Works: Five Rounds, Then the Wali",
-    description: "Browse without photos, match when you both say yes, ask each other questions in writing over five stages, then her wali gets involved.",
+    title: "How Muslim Matching Works: Five AI-Checked Written Stages, Then Her Wali",
+    description: "Check compatibility first through five guided written stages checked by AI before delivery, with no photos and no open chat. Her wali enters only after both say yes.",
     schema: [APP_SCHEMA, breadcrumbSchema("How it works", "/how-it-works/")],
-    body: `${pageHero({ eyebrow: "How it works", h1: "How Muslim Matching works", lead: "Here is the whole process, from the first profile to her walī. There are no hidden steps and no open chat in between.", spot: "how_hero" })}
+    body: `${pageHero({ eyebrow: "How it works", h1: "Guided written vetting from first profile to her walī", lead: "Muslim Matching is the middle path between photo dating apps and cold calls to a stranger's father. Check compatibility first through five AI-checked written stages, then leave attraction and chemistry for in person with her walī.", spot: "how_hero" })}
 ${story("Step by step")}
 ${rounds}
+<section class="wrap pb-16">
+  <div class="card p-7 sm:p-8 flex flex-wrap items-center justify-between gap-4" data-reveal>
+    <div>
+      <p class="eyebrow">Explore by role</p>
+      <p class="mt-2 text-base text-ink/70">See how the middle path works for <a class="text-ultra underline" href="/for-sisters/">sisters</a>, <a class="text-ultra underline" href="/for-brothers/">brothers</a>, and <a class="text-ultra underline" href="/for-walis/">walīs and families</a>, read about <a class="text-ultra underline" href="/safety/">protection and AI checks</a>, or try our <a class="text-ultra underline" href="/tools/">free pre-marriage tools</a>.</p>
+    </div>
+  </div>
+</section>
 ${faqBlock(FAQ_HOW, { heading: "About the stages" })}
-${ctaBand("how_footer", "Get the app and start your first round", "It's free on iPhone, Android and in your browser.")}`,
+${ctaBand("how_footer", "Check compatibility first, before her walī gets the call", PLATFORM_FREE)}`,
   });
 
   // FOR WALIS
   const FAQ_WALI = [
-    ["Does the walī need an account?", "No. He's reached by phone at the end. Everything after that is the family, off the app."],
-    ["What does the brother already know when he calls?", "Five stages of answers, in writing: deal breakers, worldview, marriage views, lifestyle, and next steps like the mahr, the wedding and the timing."],
-    ["Can my daughter chat privately with men on the app?", "No. There's no chat and no calls. Only answers to questions, and every answer is checked before it's sent."],
-    ["Who asks the first questions?", "In a match made in the app, the sister picks the first round. Her side sets the pace."],
+    ["Does the walī need an account?", "No. Her walī is reached by phone only after both confirm yes at stage 5. Everything after that happens with the families, off the app."],
+    ["What is already settled when the brother calls?", "Five stages of guided written Q&amp;A: deal breakers, worldview, marriage views, lifestyle, and next steps like the mahr, wedding and timing. Attraction and chemistry are the last things left to check in person with her family."],
+    ["Can my daughter chat privately with men on the app?", "No. There is no open chat and no calls. Matched users communicate only through guided written Q&amp;A, and AI checks every message before delivery to block flirting, phone numbers, social handles, links and plans to meet."],
+    ["Will my phone number be shown on her profile?", "No. Your number never sits on a profile and is never handed out on first interest. Only a brother your daughter confirmed yes to after all five stages receives it."],
   ];
   pages.push({
     path: "/for-walis/",
-    title: "For Walis: A Halal Way to Find a Spouse | Muslim Matching",
-    description: "For walis and families: no photos, no chat, no calls. The big questions are answered in writing before the wali gets the call.",
+    title: "For Walis: No Chats to Monitor, No Cold Calls From Zero | Muslim Matching",
+    description: "For walis and families: no photos, no open chat, AI checks every written message before delivery, and your phone rings only after compatibility is settled.",
     schema: [faqSchema(FAQ_WALI), breadcrumbSchema("For walīs and families", "/for-walis/")],
-    body: `${pageHero({ eyebrow: "For walīs and families", h1: "A halal way for your son or daughter to find a spouse", lead: "It makes sense to be careful with marriage apps. Many of them are just chat apps for Muslims. Here's what this app does, and what it doesn't allow." })}
+    body: `${pageHero({ eyebrow: "For walīs and families", h1: "No endless chats to monitor. No screening dozens of strangers from zero.", lead: "Everything before your call stays inside limited, guided written Q&amp;A with no photos, no open chat and AI checking every message before delivery. By the time your phone rings, compatibility and the hard deal breakers are already settled on both sides. The only thing left is meeting in person to see if attraction and chemistry are there." })}
 <section class="wrap mt-14 grid lg:grid-cols-[1.4fr_1fr] gap-12">
   <div class="prose-page max-w-2xl" data-reveal>
-    <h2>What the app doesn't allow</h2>
+    <h2>What the app refuses to allow</h2>
     <ul>
-      <li><strong>No photos.</strong> Nobody judges your daughter by a picture, and nobody can save one.</li>
-      <li><strong>No chat and no calls.</strong> There's no private talking late at night.</li>
-      <li><strong>No numbers, links, flirting or plans to meet.</strong> Every answer is checked before it's sent, and those get blocked.</li>
-      <li><strong>No going around the family.</strong> The app stops when the walī gets the call.</li>
+      <li><strong>No photos uploaded.</strong> Your daughter never uploads a photo, so no face picture exists on the app to screenshot or share.</li>
+      <li><strong>No open chat and no calls.</strong> No one asks you to sit inside a live chat room or monitor late-night messaging.</li>
+      <li><strong>AI blocks contact details and flirting before delivery.</strong> Phone numbers, social handles, links, flirting, plans to meet, and anything explicit or abusive are blocked before messages go out.</li>
+      <li><strong>No cold calls from strangers.</strong> Your phone number never sits on a profile and never goes out on first interest.</li>
     </ul>
-    <h2>What it does</h2>
-    <p>Two people who both said yes go through five stages of questions. Each of you picks questions for the other to answer, in writing. The topics are the ones you would ask: polygyny, hijra, living with the in-laws, which scholars they follow, how many children and when, money, schooling, the mahr, the wedding, the timing.</p>
-    <p>Want to see them? Read our <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a>. Several are for you.</p>
-    <p>Nobody sees an answer until both have answered, so nobody can just say what the other wants to hear.</p>
+    <h2>How compatibility gets checked before your call</h2>
+    <p>Two people who mutually match move through five guided written stages in order: deal breakers, worldview, marriage views, lifestyle and next steps. In each round, your daughter picks 3 questions for the brother to answer in writing, and he picks 3 for her. Each person answers only the other's questions, and AI checks every written submission before delivery.</p>
+    <p>The topics are the ones families actually care about: polygyny, hijra, living with in-laws, which scholars they follow, children, finances, schooling, the mahr, the wedding and the timing. Read our <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a> or try our <a href="/wali-intro-template/">walī introduction templates</a> and <a href="/tools/">free pre-marriage tools</a>.</p>
     <h2>Where you come in</h2>
-    <p>When both are sure, the brother gets your number. You speak to someone whose answers to the hard questions are already written down. So you don't need the whole evening to find things out. You can ask him about any of his answers, and spend your time on the things only a family can judge.</p>
+    <p>Only after stage 5, when both confirm yes, does the brother receive your name and phone number. You speak to a man whose answers on the hard deal breakers are already settled, so you can ask him directly about any topic and arrange an in-person meeting to see if attraction and chemistry are there.</p>
+    <p>Read also: <a href="/for-sisters/">how it works for sisters</a>, <a href="/for-brothers/">how it works for brothers</a>, and <a href="/safety/">protection and AI checks</a>.</p>
   </div>
   <aside class="panel p-7 h-fit lg:sticky lg:top-24" data-reveal="2">
-    <h2 class="display text-2xl">Share this with the one who's looking</h2>
-    <p class="mt-3 text-[15px] text-muted leading-relaxed">Your daughter, your sister, your son. If they're serious, this is where to start.</p>
+    <h2 class="display text-2xl">Share this with your daughter or son</h2>
+    <p class="mt-3 text-[15px] text-muted leading-relaxed">Share this page with your daughter, sister or son to help check compatibility first before bringing a prospect to the family.</p>
     <button type="button" data-share data-cta="share" data-spot="wali_aside" class="btn-primary mt-6 w-full">Share this page <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg></button>
-    <p class="mt-5 text-xs font-semibold text-ink/45">Or get the app</p>
+    <p class="mt-5 text-xs font-semibold text-ink/45">Or start free</p>
     <div class="mt-2">${storeButtons("wali_aside")}</div>
   </aside>
 </section>
 ${faqBlock(FAQ_WALI, { heading: "Questions from families" })}
-${ctaBand("wali_footer", "Share the app with the person who's looking", "It's free on iPhone, Android and in your browser.")}`,
+${ctaBand("wali_footer", "Share the middle path with your family", PLATFORM_FREE)}`,
   });
 
   // FOR SISTERS
   const FAQ_SIS = [
-    ["Will men see my photo?", "No. Nobody has a photo here. Everyone has an avatar."],
-    ["Can a brother message me whenever he wants?", "No. There's no chat and no calls. Only answers to questions, one round at a time, checked before they're sent."],
-    ["Who picks the questions?", "You both do. You pick 3 questions at a time for him to answer, and he picks questions for you."],
-    ["Who sees my answers?", "Only you and your match can read the answers in your stages. Your good, neutral and bad marks are only for you. Your walī doesn't get your answers from the app, but he can ask the brother anything when they speak."],
-    ["When does my walī come in?", "After stage 5, when you're both sure. The brother gets your walī's number and it continues with your family."],
+    ["Will men see my photo?", "You never upload a photo. Nobody on Muslim Matching has a photo; profiles show a drawn, eyeless figure with your covering."],
+    ["Can a brother message me whenever he wants?", "No. There is no open chat and no calls. Matched users communicate only through guided written Q&amp;A, and AI checks every message before delivery to block flirting, phone numbers, social handles, links and plans to meet."],
+    ["Who picks the questions?", "In each round, you pick 3 questions for him to answer in writing (from our list or your own), and he picks 3 for you. You never answer your own questions."],
+    ["Who sees my answers?", "Only you and your match read the written answers in your stages. Your good, neutral and bad marks stay private to you. Your walī does not receive your answers from the app, and he can ask the brother anything when they speak."],
+    ["When does my walī come in?", "After stage 5, only when both of you confirm yes. Your walī never gets flooded with unvetted strangers, and attraction and chemistry are checked last in person with your family."],
   ];
   pages.push({
     path: "/for-sisters/",
-    title: "A Muslim Marriage App Built for Sisters | Muslim Matching",
-    description: "No photos, no chat, no calls. You pick the first questions, you mark every answer privately, and your wali comes in before anything goes ahead.",
+    title: "For Sisters: Never Upload a Photo, Protect Your Wali | Muslim Matching",
+    description: "You never upload a photo, your phone number is never shared, AI checks every written message before delivery, and your wali enters only after compatibility is settled.",
     schema: [faqSchema(FAQ_SIS), breadcrumbSchema("For sisters", "/for-sisters/")],
-    body: `${pageHero({ eyebrow: "For sisters", h1: "A marriage app where nobody sees your photo or gets your number", lead: "Nobody can message you at night. You ask him the questions that matter to you, and nothing goes ahead without your walī.", spot: "sisters_hero" })}
+    body: `${pageHero({ eyebrow: "For sisters", h1: "You never upload a photo. Your walī never gets flooded with strangers.", lead: "Your phone number is never shared, and there is no open chat to manage. Before any written answer reaches you, AI checks it and blocks flirting, contact details, links and plans to meet. You check compatibility first on your own terms, and bring a brother to your walī only when attraction and chemistry are the last things left to check.", spot: "sisters_hero" })}
 <section class="wrap mt-16 grid md:grid-cols-3 gap-5">
   ${[
-    ["No photos", "You use an avatar, so there's no photo of you for anyone to save."],
-    ["No chat, no calls", "Nobody can message you whenever they want. Every answer is checked before it's sent."],
-    ["You set the pace", "You pick your own questions. You mark every answer privately. Report or block anyone, any time."],
+    ["You never upload a photo", "Your profile uses a drawn, eyeless figure with your covering. No picture of your face ever sits on our servers or gets saved."],
+    ["AI checks every message before delivery", "There is no open chat and no calls. Flirting, phone numbers, social handles, links, plans to meet, and anything explicit or abusive are blocked before delivery."],
+    ["Your walī enters only after both say yes", "You check deal breakers and compatibility in writing first, so your father or guardian never screens dozens of unvetted men from zero."],
   ].map(([t, d], i) => `<div class="panel p-7" data-reveal="${i + 1}"><h2 class="display text-2xl">${t}</h2><p class="mt-3 text-[16px] leading-relaxed text-muted">${d}</p></div>`).join("\n  ")}
 </section>
 <section class="wrap mt-16 grid md:grid-cols-2 gap-12 items-center">
   <div class="mx-auto w-full max-w-[300px]" data-reveal><div class="phone">${IMG("05-safety", "Report and block menu on a profile")}</div></div>
   <div class="prose-page max-w-lg" data-reveal="2">
-    <h2 class="!mt-0">Know where he stands before your family meets him</h2>
-    <p>Children, where you'd live, polygyny, how he practises, who does what at home, money. You ask in writing, he answers in writing, and you see his answers before anyone gets attached.</p>
-    <p>A profile shows how he describes himself. His answers over five stages show you a lot more.</p>
-    <p>Looking outside the app too? Read <a class="text-ultra underline" href="/blog/how-to-find-a-muslim-husband/">how to find a Muslim husband without dating</a>.</p>
+    <h2 class="!mt-0">Compatibility first. Attraction and chemistry last, with your family.</h2>
+    <p>Photo apps put attraction first and pull sisters into months of talking before deal breakers come up. Profile-to-walī apps skip vetting altogether and force you to hand your father's number to unvetted strangers. Muslim Matching is the middle path.</p>
+    <p>Over five guided written stages, you ask directly about deen, polygyny, children, housing, finances and timeline. You rate every answer privately on a 24-hour clock. Only when both confirm yes does the brother receive your walī's number so your family can arrange an in-person meeting.</p>
+    <p>Read next: <a class="text-ultra underline" href="/for-walis/">send the walī guide to your father</a>, <a class="text-ultra underline" href="/safety/">how protection and AI checks work</a>, <a class="text-ultra underline" href="/for-brothers/">what brothers see on their side</a>, our <a class="text-ultra underline" href="/tools/">free pre-marriage tools</a>, or <a class="text-ultra underline" href="/blog/how-to-find-a-muslim-husband/">how to find a Muslim husband without dating</a>.</p>
   </div>
 </section>
 ${faqBlock(FAQ_SIS, { heading: "Questions from sisters" })}
-${ctaBand("sisters_footer", "Start with the questions that matter to you", "It's free on iPhone, Android and in your browser.")}`,
+${ctaBand("sisters_footer", "Check compatibility first, before involving your walī", PLATFORM_FREE)}`,
   });
 
-  // SAFETY
+  // FOR BROTHERS (new core Layer 2 page)
+  const FAQ_BRO = [
+    ["When do I see what she looks like?", "You never browse photos on Muslim Matching, which helps you guard your gaze from the first screen. Once both confirm yes after stage 5, you receive her walī's number so both families can arrange an in-person meeting (nazrah) to check attraction and chemistry."],
+    ["How many requests can I send for free?", "You can browse profiles, send up to 5 requests every 12 hours, complete all five written stages on a mutual match and receive her walī's phone number for free. Optional Premium increases the limit to 25 requests every 12 hours and lets you see incoming requests."],
+    ["How do the five written stages work?", "You move through five stages in order: deal breakers, worldview, marriage views, lifestyle and next steps. In each round, you pick 3 questions for her to answer in writing (from our list or your own), and she picks 3 for you. You never answer your own questions, and each turn runs on a 24-hour clock."],
+    ["What does the AI check block?", "Before any written question or answer is delivered, automated rules and AI block flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive."],
+    ["What happens when both of us say yes after stage 5?", "You receive her walī's name and phone number inside the app. From there you call him honourably, with the hard compatibility questions already settled, and take it forward with her family."],
+  ];
+  pages.push({
+    path: "/for-brothers/",
+    title: "For Brothers: Check Compatibility First, Then Call Her Wali | Muslim Matching",
+    description: "Built for practising Muslim brothers: guard your gaze with zero photos, skip endless texting and awkward cold calls, vet in five AI-checked written stages, then call her wali prepared.",
+    schema: [faqSchema(FAQ_BRO), breadcrumbSchema("For brothers", "/for-brothers/")],
+    body: `${pageHero({ eyebrow: "For brothers", h1: "Stop getting written off from a photo or stuck guessing in an awkward cold call.", lead: "Guard your gaze from the first screen, skip months of texting before deal breakers surface, and never wonder what to ask a stranger. Five guided written stages checked by AI give you clear limits and clear questions, so you call her walī prepared and ready to step up as a husband.", spot: "brothers_hero" })}
+<section class="wrap mt-16 grid md:grid-cols-3 gap-5">
+  ${[
+    ["Guard your gaze from screen one", "You never scroll through face photos. Profiles use drawn, eyeless figures paired with deen, roots, covering, languages and family background."],
+    ["Clear limits and clear questions", "No blank chat box and no guessing what to say. Pick 3 guided written questions per round on a 24-hour clock, with AI checking every message before delivery."],
+    ["Call her walī prepared", "When both confirm yes after stage 5, you receive her walī's number with compatibility settled, leaving attraction and chemistry for an in-person family meeting."],
+  ].map(([t, d], i) => `<div class="panel p-7" data-reveal="${i + 1}"><h2 class="display text-2xl">${t}</h2><p class="mt-3 text-[16px] leading-relaxed text-muted">${d}</p></div>`).join("\n  ")}
+</section>
+<section class="wrap mt-16 grid md:grid-cols-2 gap-12 items-center">
+  <div class="mx-auto w-full max-w-[300px]" data-reveal><div class="phone">${IMG("game-wali", "Her walī's name and number unlocked after both confirm yes at stage 5")}</div></div>
+  <div class="prose-page max-w-lg" data-reveal="2">
+    <h2 class="!mt-0">Step into qiwamah with compatibility settled first</h2>
+    <p>Photo-first apps judge brothers on a picture and trap matches in weeks of open chat that fizzle out the moment marriage roles, nafaqah, housing or family come up. Profile-to-walī sites skip vetting completely and push you onto a cold call with a stranger's father knowing almost nothing about his daughter.</p>
+    <p>Muslim Matching gives brothers the middle path. You settle deal breakers, worldview, household roles, finances and timeline in five AI-checked written stages. When you call her walī, you know where both sides stand and can focus on meeting in person with her family.</p>
+    <p>Prepare for the call: use our <a class="text-ultra underline" href="/wali-intro-template/">walī introduction templates</a>, <a class="text-ultra underline" href="/mahr-calculator/">mahr calculator</a>, and <a class="text-ultra underline" href="/tools/">all free pre-marriage tools</a>. Read our <a class="text-ultra underline" href="/muslim-marriage-app-for-brothers/">full brothers marriage app guide</a>, <a class="text-ultra underline" href="/for-walis/">guide for walīs</a>, <a class="text-ultra underline" href="/for-sisters/">guide for sisters</a>, or <a class="text-ultra underline" href="/blog/how-to-find-a-muslim-wife/">how to find a Muslim wife</a>.</p>
+  </div>
+</section>
+${faqBlock(FAQ_BRO, { heading: "Questions from brothers" })}
+${ctaBand("brothers_footer", "Guard your gaze and check compatibility first", PLATFORM_FREE)}`,
+  });
+
+  // SAFETY (Protection & AI check)
   pages.push({
     path: "/safety/",
-    title: "Safety on Muslim Matching: No Photos, No Chat",
-    description: "How Muslim Matching keeps it safe: no photos, no chat, no calls, every answer checked before it's sent, report and block, 18+ only, no ads.",
-    schema: [breadcrumbSchema("Safety", "/safety/")],
-    body: `${pageHero({ eyebrow: "Safety", h1: "How we keep Muslim Matching safe", lead: "We didn't build private chat, because that's where someone can pressure you or push you to move to WhatsApp. We also check everything that gets sent.", spot: "safety_hero" })}
+    title: "Protection & AI Check on Muslim Matching: No Photos, No Open Chat",
+    description: "You never upload a photo, there is no open chat or calls, and AI checks every written message before delivery to block flirting, contact details, links and plans to meet.",
+    schema: [breadcrumbSchema("Protection & AI check", "/safety/")],
+    body: `${pageHero({ eyebrow: "Protection &amp; AI check", h1: "No photos. No open chat. AI checks every written message before delivery.", lead: "We do not ask you to trust a promise. We removed photo uploads, open chat and calls from the app, and every written submission is screened by automated rules and AI before the other person ever sees it.", spot: "safety_hero" })}
 <section class="wrap mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
   ${[
-    ["No chat, no calls", "There's no private messaging, so nobody can pressure you to move to WhatsApp."],
-    ["Every answer checked", "We check every answer before it's sent. Phone numbers, links, flirting and plans to meet get blocked."],
-    ["No photos", "Everyone uses an avatar, so nobody can collect, save or misuse your pictures."],
-    ["Report or block", "You can report or block anyone from their profile at any time. When you report someone, they're blocked too, and you won't see each other again."],
-    ["18+ only", "Every member must be 18 or older."],
-    ["The walī at the end", "Nothing moves off the app without the sister's walī."],
+    ["You never upload a photo", "Profiles show a drawn, eyeless figure instead of a face picture, so nobody can collect, screenshot or misuse photos of you."],
+    ["No open chat, no calls", "There is no open messaging box and no audio or video calling, removing late-night texting and pressure to move off the app."],
+    ["AI checks every message before delivery", "Automated rules and AI review every written question and answer before delivery, blocking flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive."],
+    ["Report or block immediately", "Report or block any profile at any time from the profile menu. Reporting blocks the other person immediately."],
+    ["18+ only, zero ads", "Only adults aged 18 or older can join. There are no ads and no tracking inside the app."],
+    ["Her walī enters only after both say yes", "Nothing moves off the app until both complete all five stages and confirm yes, unlocking her walī's phone number for the brother."],
   ].map(([t, d], i) => `<div class="panel p-7" data-reveal="${(i % 3) + 1}"><h2 class="font-semibold text-[18px]">${t}</h2><p class="mt-2 text-[16px] leading-relaxed text-muted">${d}</p></div>`).join("\n  ")}
 </section>
 <section class="wrap mt-16 prose-page max-w-2xl" data-reveal>
   <h2>Something not right?</h2>
-  <p>Open their profile, tap the menu, and choose <strong>Report</strong> or <strong>Block</strong>. You can also write to <a href="mailto:support@muslim-matching.com">support@muslim-matching.com</a>, and we read every message.</p>
-  <h2>What we don't check</h2>
-  <p>We don't check IDs and we don't run background checks, so we can't confirm that what someone says about themselves is true. Bring in your family and your walī early, and never send money to a match. These are the <a href="/blog/is-he-serious-about-marriage/">signs that he is serious about marriage</a>. <a href="/is-muslim-matching-legit/">Who runs Muslim Matching and what it costs</a> is on its own page.</p>
-  <p>For the details, read our <a href="/child-safety">child safety standards</a> and our <a href="/privacy">privacy policy</a>.</p>
+  <p>Open the profile, tap the menu, and choose <strong>Report</strong> or <strong>Block</strong>. You can also write to <a href="mailto:support@muslim-matching.com">support@muslim-matching.com</a>, and we read every message.</p>
+  <h2>What we do not check</h2>
+  <p>We do not check IDs and we do not run background checks, so we cannot confirm that what people write about themselves is true. Involve your family and her walī before any commitment, verify references offline, and never send money to a match. Read our <a href="/muslim-marriage-red-flags/">marriage red flags guide</a>, <a href="/is-muslim-matching-legit/">who runs Muslim Matching and what it costs</a>, and <a href="/for-walis/">our page for walīs and families</a>.</p>
+  <p>For legal details, read our <a href="/child-safety">child protection standards</a> and our <a href="/privacy">privacy policy</a>.</p>
 </section>
-${ctaBand("safety_footer", "Get the app", "It's free on iPhone, Android and in your browser.")}`,
+${ctaBand("safety_footer", "Check compatibility first, before her walī gets the call", PLATFORM_FREE)}`,
   });
 
   // FAQ
   const FAQ_ALL = [
     ...FAQ_HOME,
     ...FAQ_HOW.slice(1),
-    ["What does Premium add?", "See who sent you a request and accept it, 25 requests every 12 hours instead of 5, a Premium badge, and a second try after a vetting closes. It's a subscription that renews unless you cancel at least 24 hours before the period ends."],
-    ["How much does Premium cost?", `${PRICE_LINE} Sisters who can't afford it can get Premium for free in the app.`],
-    ["Who makes Muslim Matching?", `Boring Businesses, LLC, a company registered in Delaware, USA. You'll see the same name on our Google Play page. More on <a class="text-ultra underline" href="/is-muslim-matching-legit/">who we are and what we can't promise</a>.`],
+    ["What does Premium add?", "See who sent you a request and accept it, 25 requests every 12 hours instead of 5, a Premium badge, and a second try after a vetting closes. It is a subscription that renews unless you cancel at least 24 hours before the period ends."],
+    ["How much does Premium cost?", `${PRICE_LINE} Sisters who cannot afford it can get Premium for free in the app.`],
+    ["Who makes Muslim Matching?", `Boring Businesses, LLC, a company registered in Delaware, USA. You will see the same name on our Google Play page. More on <a class="text-ultra underline" href="/is-muslim-matching-legit/">who we are and what we cannot promise</a>.`],
     ["How do I delete my account?", `In the app's settings. Stuck? Write to <a class="text-ultra underline" href="mailto:support@muslim-matching.com">support@muslim-matching.com</a>.`],
   ];
   pages.push({
     path: "/faq/",
     title: "FAQ: Muslim Matching, the Muslim Marriage App",
-    description: "Is it free, why no photos and no chat, who picks the questions, who sees your answers, when the wali comes in, the web app and Premium.",
+    description: "Is it free, why no photos and no open chat, how AI checks messages before delivery, who picks the questions, when her wali enters, the web app and Premium.",
     schema: [faqSchema(FAQ_ALL), breadcrumbSchema("FAQ", "/faq/")],
-    body: `${pageHero({ eyebrow: "FAQ", h1: "Frequently asked questions", lead: "Answers to what people ask most before they join.", spot: "faq_hero" })}
+    body: `${pageHero({ eyebrow: "FAQ", h1: "Frequently asked questions", lead: "Answers to what sisters, brothers and walīs ask most before joining.", spot: "faq_hero" })}
 ${faqBlock(FAQ_ALL, { heading: "All questions", id: "all" })}
-${ctaBand("faq_footer", "Get the app and start your first round", "It's free on iPhone, Android and in your browser.")}`,
+${ctaBand("faq_footer", "Check compatibility first, before her walī gets the call", PLATFORM_FREE)}`,
   });
 
   // DOWNLOAD (smart: sends phones to their store)
   pages.push({
     path: "/download/",
-    title: "Get the Muslim Matching App: iPhone, Android or Web",
-    description: IOS_LIVE ? "Download Muslim Matching on the App Store or Google Play, or use it straight away in your browser." : "Get Muslim Matching on Google Play, or use it straight away in the browser on your iPhone or laptop.",
+    title: "Get the Muslim Matching App: Android or Web (Including iPhone)",
+    description: IOS_LIVE ? "Download Muslim Matching on the App Store or Google Play, or use it straight away in your browser." : "Get Muslim Matching on Google Play, or use the exact same app straight away in the browser on your iPhone or laptop.",
     noindex: true,
     body: `<section class="relative overflow-hidden pt-16 sm:pt-24 pb-24">
   ${heroGlow}
   <div class="relative mx-auto max-w-3xl px-6 text-center">
-    <p class="eyebrow">Get the app</p>
-    <h1 class="mt-4 font-display font-bold text-5xl sm:text-6xl tracking-tight">Get the app</h1>
-    <p class="mx-auto mt-5 max-w-xl text-lg text-ink/60">It's the same app on iPhone, Android and the web. You can start on one and carry on on another.</p>
+    <p class="eyebrow">Start free</p>
+    <h1 class="mt-4 font-display font-bold text-5xl sm:text-6xl tracking-tight">Start free on Muslim Matching</h1>
+    <p class="mx-auto mt-5 max-w-xl text-lg text-ink/60">${IOS_LIVE ? "It is the same app on iPhone, Android and the web. Start on one device and carry on from another." : "Get the app on Google Play, or use the exact same app in your browser on iPhone or desktop. Start on one device and carry on from another."}</p>
     <div class="mt-10">${storeButtons("download_page", { center: true })}</div>
     <div class="hidden lg:flex mt-12 justify-center">
-      <div class="card p-4 flex items-center gap-5 text-left"><div class="w-[120px] h-[120px] rounded-xl bg-white p-2 border border-line">${qrSvg}</div><p class="text-sm text-ink/60 max-w-[14rem]"><b class="text-ink">On a laptop?</b><br/>Scan this with your phone's camera and the right store opens.</p></div>
+      <div class="card p-4 flex items-center gap-5 text-left"><div class="w-[120px] h-[120px] rounded-xl bg-white p-2 border border-line">${qrSvg}</div><p class="text-sm text-ink/60 max-w-[14rem]"><b class="text-ink">On a laptop?</b><br/>Scan this with your phone's camera to open the right option.</p></div>
     </div>
   </div>
 </section>
@@ -602,48 +655,48 @@ ${ctaBand("faq_footer", "Get the app and start your first round", "It's free on 
   const byline = `<p class="!mt-0 !text-sm">By the Muslim Matching team. Checked on ${CHECKED}.</p>`;
 
   const FAQ_NOPHOTO = [
-    ["Is there a Muslim marriage app without photos?", "Yes. Muslim Matching has no profile photos at all. Everyone has an avatar, and you read about the person's deen, family and background."],
-    ["Is there a Muslim marriage app without chat?", "Yes. Muslim Matching has no chat and no calls. Two people who match answer five stages of questions in writing, and every answer is checked before it's sent."],
-    ["How do you know if you find each other attractive?", "The app leaves that to the meeting. Once you're both sure about the big things, the brother calls her walī, and the families arrange for you to see each other in a halal way."],
-    ["Can I hide my photo on other apps instead?", `Some apps let you blur it, and some blur it for you. Our <a class="text-ultra underline" href="/compare-muslim-marriage-apps/">comparison of Muslim marriage apps</a> shows which ones.`],
+    ["Is there a Muslim marriage app without photos?", "Yes. On Muslim Matching you never upload a photo. Profiles show a drawn, eyeless figure paired with deen, family and background."],
+    ["Is there a Muslim marriage app without chat?", "Yes. Muslim Matching has no open chat and no calls. Matched users go through five guided written stages, and AI checks every message before delivery."],
+    ["How do you know if you find each other attractive?", "A good marriage needs both compatibility and attraction, in the right order. You settle compatibility first in writing, and leave attraction and chemistry for last, in person, with her walī involved."],
+    ["Can I hide my photo on other apps instead?", `Some apps let you blur it, and some hide it until a match. Our <a class="text-ultra underline" href="/compare-muslim-marriage-apps/">comparison of Muslim marriage apps</a> shows which ones.`],
     ["Is it free?", "Browsing, 5 requests every 12 hours, all five stages and the walī step are free. Premium is optional."],
   ];
   pages.push({
     path: "/muslim-marriage-app-no-photos/",
     title: "Muslim Marriage App Without Photos or Chat | Muslim Matching",
-    description: "Yes, there is a Muslim marriage app without photos or chat. On Muslim Matching you use an avatar, answer questions in writing, then he calls her walī.",
+    description: "Yes, there is a Muslim marriage app without photos or open chat. On Muslim Matching you never upload a photo, AI checks every written message before delivery, then her wali enters.",
     schema: [APP_SCHEMA, articleSchema("A Muslim marriage app without photos or chat", "/muslim-marriage-app-no-photos/"), faqSchema(FAQ_NOPHOTO), breadcrumbSchema("App without photos or chat", "/muslim-marriage-app-no-photos/")],
-    body: `${pageHero({ eyebrow: "No photos, no chat", h1: "A Muslim marriage app without photos or chat", lead: "Yes, it exists. On Muslim Matching nobody has a photo, and there's no chat and no calls. You ask each other questions in writing, over five stages. When you're both sure, the brother gets her walī's number.", spot: "kw_nophoto_hero" })}
+    body: `${pageHero({ eyebrow: "No photos, no open chat", h1: "A Muslim marriage app without photos or open chat", lead: "Yes, it exists. On Muslim Matching you never upload a photo, and there is no open chat and no calls. Matched users check compatibility first through five AI-checked written stages, and her walī enters only after both say yes.", spot: "kw_nophoto_hero" })}
 <section class="wrap mt-16 grid lg:grid-cols-[1.4fr_1fr] gap-12 items-start">
   <div class="prose-page max-w-2xl min-w-0" data-reveal>${byline}
 <h2>How it works without photos</h2>
-<p>Every profile has an avatar, which is a drawn figure. Next to it you read what matters for a marriage: how they practise, their family and background, where they live and what they're looking for. You choose who to ask based on that.</p>
-<h2>How it works without chat</h2>
-<p>You can't send a message. When you both say yes to each other's profile, you start five stages of questions:</p>
+<p>You never upload a photo. Every profile shows a drawn, eyeless figure built from real details (covering or beard, height, build, hair and skin), paired with deen, family, roots and background. Compatibility comes first, and attraction and chemistry are checked last in person with her walī involved.</p>
+<h2>How it works without open chat</h2>
+<p>There is no open chat box. When both people send each other a request, full profiles open and you move through five guided written stages in order:</p>
 <ol>
-  <li><strong>Deal breakers.</strong> Polygyny, hijra, children, the in-laws, the mahr.</li>
+  <li><strong>Deal breakers.</strong> Polygyny, hijra, children, living with in-laws, work and home, the mahr.</li>
   <li><strong>Worldview.</strong> Which scholars you follow and how you practise.</li>
-  <li><strong>Marriage views.</strong> Who does what at home, raising children, divorce.</li>
+  <li><strong>Marriage views.</strong> Who does what at home, raising children, views on divorce.</li>
   <li><strong>Lifestyle.</strong> Money, schooling, family visits, travel.</li>
-  <li><strong>Next steps.</strong> The walī, the wedding and the timing.</li>
+  <li><strong>Next steps.</strong> Her walī, the wedding and the timing.</li>
 </ol>
-<p>You write your own answer before you can see theirs. Each answer is checked before it's sent, and phone numbers, links, flirting and plans to meet get blocked. No check catches everything, so you can also report or block someone at any time.</p>
+<p>In each round, you pick 3 questions for your match to answer in writing (from our list or your own), and your match picks 3 for you. You never answer your own questions. Before any written submission is delivered, AI checks it and blocks flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive. You can also report or block any profile at any time.</p>
 <h2>Photos and chat on most apps, and here</h2>
 ${table(["", "Most marriage apps", "Muslim Matching"], [
-  { name: "What you see first", cells: ["A photo", "An avatar, their deen and their family"] },
-  { name: "How you talk", cells: ["Private chat after a match", "Set questions, answered in writing"] },
-  { name: "Who sees your face", cells: ["Depends on your settings", "Nobody on the app"] },
-  { name: "When the walī comes in", cells: ["Optional, if you add him", "At the end of every match that goes ahead"] },
+  { name: "What you see first", cells: ["A photo", "A drawn, eyeless figure, deen and family details"] },
+  { name: "How you communicate", cells: ["Open chat after a match", "Guided written Q&amp;A checked by AI before delivery"] },
+  { name: "Your photo", cells: ["Uploaded and controlled by privacy settings", "You never upload a photo"] },
+  { name: "When her walī enters", cells: ["Optional, or cold contact without vetting", "Only after both finish stage 5 and confirm yes"] },
 ], "Photos and chat on most marriage apps and on Muslim Matching")}
 <p>The names and the sources are in our <a href="/compare-muslim-marriage-apps/">comparison of Muslim marriage apps</a>.</p>
-<h2>Who it doesn't suit</h2>
-<p>If you want to see a face before you read a profile, or you'd like to message people freely, you won't enjoy this app. We're also newer and smaller than the big apps, so in some cities you'll find fewer people. Here is <a href="/is-muslim-matching-legit/">who runs Muslim Matching and what it costs</a>.</p>
-<p>Read next: <a href="/blog/what-is-a-wali/">what a walī is and what he does</a>, and <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a>.</p></div>
+<h2>Who it does not suit</h2>
+<p>If you want to judge face photos first or message freely before deal breakers are settled, this app is not built for that. We are also newer and smaller than the giant apps, so in some cities you will find fewer profiles. Read <a href="/is-muslim-matching-legit/">who runs Muslim Matching and what it costs</a>.</p>
+<p>Read next: <a href="/blog/what-is-a-wali/">what a walī is and what he does</a>, <a href="/tools/">our free pre-marriage tools</a>, and <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a>.</p></div>
   <div class="mx-auto w-full max-w-[290px] lg:sticky lg:top-24" data-reveal="2"><div class="phone">${IMG("01-browse", "A profile on Muslim Matching with an avatar, roots, languages and what she follows")}</div></div>
 </section>
 <div class="mt-20"></div>
 ${faqBlock(FAQ_NOPHOTO, { heading: "About marriage apps without photos" })}
-${ctaBand("kw_nophoto_footer", "Start with who they are", "It's free on iPhone, Android and in your browser.")}`,
+${ctaBand("kw_nophoto_footer", "Check compatibility first, before her walī gets the call", PLATFORM_FREE)}`,
   });
 
   // MORE PAGES LIKE NO-PHOTOS (28 Dec 2026): Erik, 28 Dec: "lets make more like this", about the
@@ -670,7 +723,7 @@ ${ctaBand("kw_nophoto_footer", "Start with who they are", "It's free on iPhone, 
   const FREE_PATH = "/free-muslim-marriage-app/";
   const FAQ_FREE = [
     ["Is there a free Muslim marriage app?", "Yes. On Muslim Matching you can browse, send 5 requests every 12 hours, and when someone accepts, do all five stages and reach her walī without paying. Seeing and accepting requests sent to you is part of Premium."],
-    ["What does Premium add?", `Premium shows you who sent you a request and lets you accept it. It also gives you 25 requests every 12 hours. ${PRICE_LINE}`],
+    ["What does Premium add?", `Premium shows you who sent you a request and lets you accept it. It also gives you 25 requests every 12 hours. You see the price for your country before you pay.`],
     ["Can sisters get Premium for free?", "Yes. Sisters who can't afford Premium can get it for free in the app."],
     ["Are there ads?", "No. There are no ads, and we don't sell your data."],
   ];
@@ -691,8 +744,7 @@ ${ctaBand("kw_nophoto_footer", "Start with who they are", "It's free on iPhone, 
 </ul>
 <h2>What Premium adds</h2>
 <p>Premium shows you who sent you a request and lets you accept it. It also gives you 25 requests every 12 hours instead of 5.</p>
-${table(["Premium plan", "US price"], PLANS.map(([n, p]) => ({ name: n, cells: [p] })), "Premium prices in the US")}
-<p>Other countries have their own prices, and you see yours before you pay. Premium renews until you cancel. Sisters who can't afford Premium can get it for free in the app.</p>
+<p>You see the price for your country in the app before you pay, and Premium renews until you cancel. All prices are in our <a href="/faq/">FAQ</a>. Sisters who can't afford Premium can get it for free in the app.</p>
 <h2>How a match works</h2>
 <p>There are no photos, no chat and no calls. When you both say yes to each other's profile, you answer five stages of questions in writing:</p>
 ${FIVE_STAGES}
@@ -1185,72 +1237,72 @@ ${table(["Way", "Good for", "Watch for"], [
   // IS IT LEGIT (19 Dec 2026): AI answers asked about our name mixed us up with other apps or did
   // not know us. Never name those apps here: only the comparison page may name other apps.
   const LEGIT_PATH = "/is-muslim-matching-legit/";
-  const ON_IPHONE = IOS_LIVE ? "On iPhone, get it in the App Store." : "It isn't in the App Store yet, so on iPhone you use it in your browser.";
+  const ON_IPHONE = IOS_LIVE ? "On iPhone, get it in the App Store." : "It is not in the App Store yet, so on iPhone you use it in your browser.";
   const FAQ_LEGIT = [
-    ["Is Muslim Matching a scam?", "No. It's a working app from a registered US company, Boring Businesses, LLC. You can use it without paying, and Google Play or Apple handles payments in the phone apps. You can cancel Premium yourself at any time."],
+    ["Is Muslim Matching a scam?", "No. It is a working app from a registered US company, Boring Businesses, LLC. You can use it without paying, and Google Play or Apple handles payments in the phone apps. You can cancel Premium yourself at any time."],
     ["Who owns Muslim Matching?", "Boring Businesses, LLC, a company registered in Delaware, USA."],
-    ["Is Muslim Matching free?", `Yes. You can browse, send 5 requests every 12 hours, do all five stages and reach the walī for free. ${PRICE_LINE}`],
-    ["Is Muslim Matching in the App Store?", IOS_LIVE ? "Yes. It's in the App Store and on Google Play, and it also works in your browser." : `Not yet. On iPhone, open <a class="text-ultra underline" href="${WEB_APP}">app.muslim-matching.com</a> in your browser. On Android, it's on Google Play.`],
-    ["Does Muslim Matching check who people are?", "No. We don't check IDs and we don't run background checks. Involve your family and your walī, and ask about the person outside the app before anyone agrees to a nikah."],
-    ["Does Muslim Matching have photos or chat?", "No. Everyone has an avatar instead of a photo. There's no chat and no calls. Two people who match answer each other's questions in writing."],
-    ["How many people use it?", "It's new, so far fewer than the big apps. In some cities you may find only a few people, or nobody yet."],
+    ["Is Muslim Matching free?", `Yes. You can browse, send 5 requests every 12 hours, do all five stages and reach her walī for free. ${PRICE_LINE}`],
+    ["Is Muslim Matching in the App Store?", IOS_LIVE ? "Yes. It is in the App Store and on Google Play, and it also works in your browser." : `Not yet. On iPhone, open <a class="text-ultra underline" href="${WEB_APP}">app.muslim-matching.com</a> in your browser. On Android, it is on Google Play.`],
+    ["Does Muslim Matching check who people are?", "No. We do not check IDs and we do not run background checks. Involve your family and her walī, and ask about the person outside the app before anyone agrees to a nikah."],
+    ["Does Muslim Matching have photos or chat?", "No. You never upload a photo, and there is no open chat or calls. Matched users ask and answer five stages of written questions checked by AI before delivery."],
+    ["How many people use it?", "It is new, so far fewer than the giant apps. In some cities you may find only a few people, or nobody yet."],
   ];
   pages.push({
     path: LEGIT_PATH,
     title: "Is Muslim Matching Legit? Who Runs It and What It Costs",
-    description: "Muslim Matching is a real marriage app run by Boring Businesses, LLC, a US company. See the price, what we check, and what we can't promise.",
-    schema: [APP_SCHEMA, ORG_SCHEMA, { ...articleSchema("Is Muslim Matching legit?", LEGIT_PATH), about: { "@id": SITE + "/#app" }, datePublished: "2026-12-19", dateModified: "2026-12-19" }, faqSchema(FAQ_LEGIT), breadcrumbSchema("Is Muslim Matching legit?", LEGIT_PATH)],
-    body: `${pageHero({ eyebrow: "About the app", h1: "Is Muslim Matching legit?", lead: "Yes. Muslim Matching is a real Muslim marriage app, run by a registered US company called Boring Businesses, LLC. It's also new and small, and we don't check IDs. Here's what to know before you join.", spot: "legit_hero" })}
+    description: "Muslim Matching is a real marriage app run by Boring Businesses, LLC, a US company. See the price, how AI checks messages, and what we cannot promise.",
+    schema: [APP_SCHEMA, ORG_SCHEMA, { ...articleSchema("Is Muslim Matching legit?", LEGIT_PATH), about: { "@id": SITE + "/#app" }, datePublished: "2026-12-19", dateModified: "2026-12-26" }, faqSchema(FAQ_LEGIT), breadcrumbSchema("Is Muslim Matching legit?", LEGIT_PATH)],
+    body: `${pageHero({ eyebrow: "About the app", h1: "Is Muslim Matching legit?", lead: "Yes. Muslim Matching is a real Muslim marriage app, run by a registered US company called Boring Businesses, LLC. It is also new and small, and we do not check IDs. Here is what to know before you join.", spot: "legit_hero" })}
 <section class="wrap mt-16 grid lg:grid-cols-[1.4fr_1fr] gap-12 items-start">
-  <div class="prose-page max-w-2xl min-w-0" data-reveal><p class="!mt-0 !text-sm">By the Muslim Matching team. Checked on 19 December 2026.</p>
+  <div class="prose-page max-w-2xl min-w-0" data-reveal><p class="!mt-0 !text-sm">By the Muslim Matching team. Updated 26 December 2026.</p>
 <h2>The facts</h2>
 ${table(["", "Muslim Matching"], [
   { name: "Full name", cells: ["Muslim Matching: Nikah App"] },
-  { name: "What it is", cells: ["A marriage app for Muslims aged 18 or older. No photos, no chat and no calls."] },
+  { name: "What it is", cells: ["A marriage app for Muslims aged 18 or older. No photos uploaded, no open chat and no calls. AI checks every written message before delivery."] },
   { name: "Who runs it", cells: ["Boring Businesses, LLC, registered in Delaware, USA"] },
   { name: "Where to get it", cells: [`<a href="${PLAY_PAGE}" target="_blank" rel="noopener">Google Play</a><a href="${WEB_APP}">app.muslim-matching.com</a><span class="block mt-1">${ON_IPHONE}</span>`] },
   { name: "On Google Play since", cells: ["8 November 2026"] },
-  { name: "Price", cells: ["Free. Premium is optional."] },
+  { name: "Price", cells: ["Free to browse, match, complete all five stages and reach her walī. Premium is optional."] },
   { name: "Contact", cells: [`<a href="mailto:support@muslim-matching.com">support@muslim-matching.com</a>`] },
 ], "Facts about Muslim Matching")}
-<h2>Make sure it's the right app</h2>
-<p>Several marriage apps and websites have a name close to ours, and people mix them up. We have nothing to do with them, so their prices and reviews aren't ours.</p>
+<h2>Make sure it is the right app</h2>
+<p>Several marriage apps and websites have a name close to ours, and people mix them up. We have nothing to do with them, so their prices and reviews are not ours.</p>
 <p>Ours is called <strong>Muslim Matching: Nikah App</strong>. On Google Play the developer is <strong>Boring Businesses</strong>. Our only website is <strong>muslim-matching.com</strong>, with a hyphen.</p>
 <h2>What it costs</h2>
-<p>You can browse, send 5 requests every 12 hours, do all five stages of questions and reach her walī without paying. Premium shows you who sent you a request and lets you accept it, and gives you 25 requests every 12 hours.</p>
+<p>You can browse, send 5 requests every 12 hours, complete all five stages of guided written questions and reach her walī without paying. Premium shows who sent you a request and lets you accept it, and gives you 25 requests every 12 hours.</p>
 ${table(["Premium plan", "US price"], PLANS.map(([n, p]) => ({ name: n, cells: [p] })), "Premium prices in the US")}
-<p>Other countries have their own prices, and you see yours before you pay. Premium renews until you cancel. Do that at least 24 hours before the period ends. Sisters who can't afford Premium can get it for free in the app.</p>
-<h2>What we do to keep it safe</h2>
+<p>Other countries have their own prices, and you see yours before you pay. Premium renews until you cancel. Cancel at least 24 hours before the period ends. Sisters who cannot afford Premium can get it for free in the app.</p>
+<h2>How the app protects members</h2>
 <ul>
-  <li>Nobody has a photo on the app, so there's no picture of you to save or share.</li>
-  <li>There's no private chat. Every answer is checked before it's sent, and phone numbers, links, flirting and plans to meet get blocked.</li>
-  <li>You can report or block anyone.</li>
-  <li>The brother gets her walī's number only after you both say yes.</li>
+  <li>You never upload a photo, so there is no picture of your face on our servers to save or share.</li>
+  <li>There is no open chat and no calls. Automated rules and AI check every written message before delivery and block flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive.</li>
+  <li>You can report or block any profile immediately.</li>
+  <li>The brother receives her walī's number only after both finish stage 5 and confirm yes.</li>
 </ul>
-<h2>What we can't promise</h2>
+<h2>What we cannot promise</h2>
 <ul>
-  <li><strong>We don't check IDs.</strong> We don't run background checks either. What people write about themselves may not be true.</li>
-  <li><strong>The check on answers isn't perfect.</strong> Something can get through. If it does, report it.</li>
-  <li><strong>We're small.</strong> In some cities you'll find only a few people, or nobody yet.</li>
+  <li><strong>We do not check IDs.</strong> We do not run background checks either. What people write about themselves may not be true.</li>
+  <li><strong>No automated check is infallible.</strong> If anything inappropriate ever gets through, report it immediately.</li>
+  <li><strong>We are small.</strong> In some cities you will find only a few people, or nobody yet.</li>
 </ul>
-<p>So do what you'd do with any proposal. Bring in your family and your walī, and ask people who know the person. Never send money to someone you met on an app.</p>
+<p>Do what you would do with any proposal. Involve your family and her walī, and ask people who know the person offline. Never send money to someone you met on an app.</p>
 <h2>What happens to your data</h2>
-<p>Our database is in Ireland. We don't sell your data and there are no ads. An AI model checks what you write before others can see it. It gets only the text, not your account. You can delete your account in the settings at any time. Our <a href="/privacy">privacy policy</a> has the details.</p>
+<p>Our database is in Ireland. We do not sell your data and there are no ads. An AI model checks what you write before delivery, receiving only the text and not your account details. You can delete your account in the settings at any time. Our <a href="/privacy">privacy policy</a> has the details.</p>
 <h2>Check us yourself</h2>
-<p>Look at our <a href="${PLAY_PAGE}" target="_blank" rel="noopener">Google Play page</a> and compare the company name with the one in our <a href="/terms">terms</a>. You can also write to us and see if we answer. To see how we differ from other apps, read our <a href="/compare-muslim-marriage-apps/">comparison of Muslim marriage apps</a>.</p></div>
+<p>Look at our <a href="${PLAY_PAGE}" target="_blank" rel="noopener">Google Play page</a> and compare the company name with the one in our <a href="/terms">terms</a>. You can also write to us and see if we answer. To see how we differ from other apps, read our <a href="/compare-muslim-marriage-apps/">comparison of Muslim marriage apps</a> or explore our <a href="/tools/">free pre-marriage tools</a>.</p></div>
   <div class="mx-auto w-full max-w-[290px] lg:sticky lg:top-24" data-reveal="2"><div class="phone">${IMG("01-browse", "The browse screen in Muslim Matching, with an avatar instead of a photo")}</div></div>
 </section>
 <div class="mt-20"></div>
 ${faqBlock(FAQ_LEGIT, { heading: "Questions about Muslim Matching" })}
-${ctaBand("legit_footer", "Have a look for yourself", "It's free on iPhone, Android and in your browser.")}`,
+${ctaBand("legit_footer", "Have a look for yourself", PLATFORM_FREE)}`,
   });
 
   const IK = "https://islamicknot.com", HN = "https://healthynikah.com", WM = "https://walimarriage.com", MZ = "https://muzz.com/us/en/help";
   const APPS = [
     { us: true, name: "Muslim Matching <small>(ours)</small>", cells: [
-      `None. Everyone has an avatar.`,
-      `No chat, no calls. Five stages of written questions.`,
-      `The brother gets his number when both are sure.`,
+      `You never upload a photo. Everyone has a drawn, eyeless figure.`,
+      `No open chat, no calls. Five stages of guided written Q&amp;A checked by AI before delivery.`,
+      `The brother receives her walī's number only after both confirm yes.`,
       `Free to browse, send 5 requests every 12 hours and do all five stages. Premium adds more, like seeing who sent you a request. ${src("https://play.google.com/store/apps/details?id=com.muslimmatching.app", "Google Play")}`] },
     { name: "Muzz", cells: [
       `Yes. Women can blur theirs, men can't. ${src(MZ + "/safety-and-privacy/why-cant-i-blur-my-photos-on-my-muzz-profile/", "Muzz help")}`,
@@ -1312,7 +1364,7 @@ ${ctaBand("legit_footer", "Have a look for yourself", "It's free on iPhone, Andr
 <section class="wrap mt-6" data-reveal>
   <div class="prose-page max-w-3xl">${byline}
 <h2>The short answer</h2>
-<p>Muslim Matching (muslim-matching.com) is the only Muslim marriage app in this comparison that combines no profile photos, no private chat or calls, five structured written question stages starting with deal breakers, and her walī's phone number shared to the brother once both confirm yes. Browsing, five requests every 12 hours, all five written stages on a mutual match and the walī step are free; Premium is optional. Bigger apps like Muzz have far more profiles if local volume is your first priority.</p>
+<p>Muslim Matching (muslim-matching.com) is the middle path between photo dating apps and cold profile-to-walī apps. You never upload a photo, there is no open chat or calls, AI checks every written submission before delivery across five structured stages starting with deal breakers, and her walī's phone number is shared to the brother only after both confirm yes so attraction and chemistry are checked last in person. Browsing, five requests every 12 hours, all five written stages on a mutual match and the walī step are free; Premium is optional. Bigger apps like Muzz have far more profiles if local volume is your first priority.</p>
 <ul>
   <li><strong>No photos and no chat:</strong> Muslim Matching. You answer questions in writing, then the brother calls her walī.</li>
   <li><strong>Straight to the walī:</strong> IslamicKnot. The man pays for the walī's number and calls him.</li>
@@ -1345,14 +1397,129 @@ ${ctaBand("legit_footer", "Have a look for yourself", "It's free on iPhone, Andr
 <h2>One page for each app</h2>
 <p>Prices, owner, photos, chat and the walī, next to ours: ${RIVAL_LINKS.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" · ")}. And the two biggest: <a href="/muzz-vs-salams/">Muzz vs Salams</a>.</p>
 <h2>Guides by situation and country</h2>
-<p>Looking for a specific fit? Read our dedicated guides: ${[...MONEY_PAGE_LINKS, ...WAVE9_MONEY_LINKS].map(([n, h]) => `<a href="${h}">${n}</a>`).join(" · ")}. Free planning tools: ${[...TOOL_LINKS, ...WAVE5_TOOL_LINKS, ...WAVE6_TOOL_LINKS, ...WAVE7_TOOL_LINKS, ...WAVE8_TOOL_LINKS, ...WAVE9_TOOL_LINKS].map(([n, h]) => `<a href="${h}">${n}</a>`).join(" · ")}.</p>
+<p>Looking for a specific fit? Explore <a href="/for-sisters/">for sisters</a> · <a href="/for-brothers/">for brothers</a> · <a href="/for-walis/">for walīs</a> · ${[...MONEY_PAGE_LINKS, ...WAVE9_MONEY_LINKS].map(([n, h]) => `<a href="${h}">${n}</a>`).join(" · ")}.</p>
+<p>All 20 free planning calculators and checklists live in our <a href="/tools/">free marriage tools hub</a>: ${[...TOOL_LINKS, ...WAVE5_TOOL_LINKS, ...WAVE6_TOOL_LINKS, ...WAVE7_TOOL_LINKS, ...WAVE8_TOOL_LINKS, ...WAVE9_TOOL_LINKS].map(([n, h]) => `<a href="${h}">${n}</a>`).join(" · ")}.</p>
 <h2>How we checked</h2>
 <p>We read each app's own website, help pages or store page on ${CHECKED}. Where we found nothing, we say so. We didn't test the other apps as members. You can also read <a href="/is-muslim-matching-legit/">who runs Muslim Matching</a>. Apps change, so check the source before you pay.</p>
 <p>Do you work on one of these apps and see a mistake? Write to <a href="mailto:support@muslim-matching.com">support@muslim-matching.com</a> and we'll correct it.</p></div>
 </section>
 <div class="mt-20"></div>
 ${faqBlock(FAQ_CMP, { heading: "Questions about Muslim marriage apps" })}
-${ctaBand("compare_footer", "Want to try the one without photos?", "It's free on iPhone, Android and in your browser.")}`,
+${ctaBand("compare_footer", "Check compatibility first, before her walī gets the call", PLATFORM_FREE)}`,
+  });
+
+  // FREE TOOLS HUB (/tools/): central hub grouping all 16 live tools + 2 promoted blog makers + 2 calendars
+  const TOOL_LANES = [
+    {
+      eyebrow: "Lane 1 · Before You Search",
+      title: "Readiness &amp; Marriage Prep",
+      desc: "Sort out whether you are ready to marry, surface your non-negotiable deal breakers, and organize your istikhāra before looking.",
+      items: [
+        ["Nikah Readiness Quiz", "/nikah-readiness-quiz/", "12-question self-check on deen, finances, family expectations and emotional readiness before searching."],
+        ["Islamic Marriage Compatibility &amp; Deal-Breaker Check", "/islamic-marriage-compatibility-quiz/", "Score the 12 deal breakers that decide a nikah before families meet."],
+        ["Istikhāra Marriage Decision Worksheet", "/istikhara-decision-journal/", "Structured journal to weigh counsel (istisharah), clarity and next steps alongside salat al-istikhāra."],
+      ],
+    },
+    {
+      eyebrow: "Lane 2 · Vetting a Match &amp; Walī Prep",
+      title: "Questions, Walī Scripts &amp; Fiqh Checks",
+      desc: "Know exactly what to ask a potential spouse, how to message her father honourably, and check mahram or iddah rulings.",
+      items: [
+        ["Halal Marriage Question Generator", "/nikah-question-generator/", "Filter marriage vetting questions by stage: deal breakers, worldview, marriage views, lifestyle and next steps."],
+        ["Walī Introduction Message Builder", "/wali-intro-template/", "Draft a respectful message to contact her father, introduce a brother to your family, or ask an imam to act as walī."],
+        ["Muslim Marriage CV &amp; Biodata Maker", "/blog/muslim-marriage-cv/", "Fill in a structured Islamic marriage biodata and save as PDF or copy plain text for families."],
+        ["Mahram Checker", "/mahram-checker/", "Check instantly whether a relative by blood, marriage or breastfeeding is a mahram in Islam."],
+        ["Islamic Iddah Calculator", "/iddah-calculator/", "Calculate the waiting period after divorce or widowhood based on classical Islamic rules."],
+      ],
+    },
+    {
+      eyebrow: "Lane 3 · Nikah &amp; Marriage Planning",
+      title: "Mahr, Budget, Checklist &amp; Ceremony",
+      desc: "Plan a simple Sunnah nikah without debt, agree on mahr and nikah nama conditions, and prepare invitations and speeches.",
+      items: [
+        ["Mahr Calculator", "/mahr-calculator/", "Check classical Mahr Fatimi and Hanafi minimum silver weights in your local currency."],
+        ["Nikah &amp; Walimah Budget Calculator", "/nikah-budget-calculator/", "Plan a debt-free nikah and walimah with realistic line items and savings targets."],
+        ["Interactive Nikah Checklist", "/nikah-checklist/", "Track every step from vetting and walī introduction to mahr, nikah nama, civil registration and walimah."],
+        ["Nikah Nama Conditions Builder", "/nikah-nama-conditions-builder/", "Draft clear Islamic marriage contract clauses to review with both families and your imam."],
+        ["Nikah Speech &amp; Ijab/Qabul Builder", "/nikah-speech-template/", "Prepare the khutbah al-hajah, ijab and qabul wording, and brief family remarks."],
+        ["Nikah Invitation Wording Maker", "/blog/nikah-invitation-wording/", "Generate modest Islamic nikah invitation wording with Hijri dates in one minute."],
+      ],
+    },
+    {
+      eyebrow: "Lane 4 · Ramadan &amp; Worship Utilities",
+      title: "Zakat, Fasting, Qur'an &amp; Calendars",
+      desc: "Private browser utilities for annual Islamic obligations and calendar planning.",
+      items: [
+        ["Private Zakat Calculator", "/zakat-calculator/", "Calculate your 2.5% annual Zakat against gold or silver nisab privately in your browser."],
+        ["Missed Fasts (Qada) Tracker", "/missed-fasts-calculator/", "Count and plan make-up Ramadan fasts across years with a realistic weekly schedule."],
+        ["Fidyah &amp; Kaffarah Calculator", "/fidyah-and-kaffarah-calculator/", "Estimate Fidyah and Kaffarah obligations for missed fasts using local meal rates."],
+        ["Ramadan Qur'an Khatam Calculator", "/quran-khatam-calculator/", "Build a daily page schedule to finish the Qur'an once or more during Ramadan."],
+        ["Hijri Date Today", "/hijri-date-today/", "Check today's Islamic Hijri date and upcoming sacred months."],
+        ["Ramadan 2027 Countdown", "/ramadan-2027-countdown/", "Live countdown and city timetables for Ramadan 2027."],
+      ],
+    },
+  ];
+  const allHubTools = TOOL_LANES.flatMap((l) => l.items);
+  pages.push({
+    path: "/tools/",
+    title: "Free Islamic Marriage Tools & Calculators | Muslim Matching",
+    description: "20 free, ungated Islamic marriage tools and calculators: readiness quiz, deal-breaker check, marriage question generator, wali intro templates, mahr calculator and Ramadan utilities.",
+    schema: [
+      {
+        "@type": "CollectionPage",
+        name: "Free Islamic Marriage Tools & Calculators",
+        url: SITE + "/tools/",
+        description: "Ungated Islamic marriage tools, quizzes, templates and calculators built by Muslim Matching.",
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: allHubTools.map(([name, href], i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: name.replace(/&amp;/g, "&"),
+            url: SITE + href,
+          })),
+        },
+      },
+      breadcrumbSchema("Free tools", "/tools/"),
+    ],
+    body: `${pageHero({ eyebrow: "20 free browser tools · No signup required", h1: "Free tools for every step before nikah", lead: "Every calculator, checklist and template runs privately in your browser with no account required. Sort out your deal breakers, prepare for her walī, plan a simple Sunnah nikah, or track Ramadan worship.", spot: "" })}
+<section class="wrap pb-10">
+  <div class="flex flex-wrap justify-center gap-2.5" data-reveal>
+    ${TOOL_LANES.map((l, i) => `<a href="#lane-${i + 1}" class="chip hover:border-ultra hover:text-ultra transition-colors">${l.eyebrow}</a>`).join("\n    ")}
+  </div>
+</section>
+${TOOL_LANES.map((lane, idx) => `<section id="lane-${idx + 1}" class="py-16 sm:py-20 ${idx % 2 === 1 ? "bg-alt" : ""}">
+  <div class="wrap">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">${lane.eyebrow}</p>
+      <h2 class="h-row mt-2">${lane.title}</h2>
+      <p class="lead mt-3">${lane.desc}</p>
+    </div>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      ${lane.items.map(([name, href, desc], j) => `<a href="${href}" class="card p-6 flex flex-col justify-between transition hover:-translate-y-0.5 hover:border-ultra/40" data-reveal="${(j % 3) + 1}">
+        <div>
+          <h3 class="font-display text-xl font-bold tracking-tight text-ink">${name}</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink/60">${desc}</p>
+        </div>
+        <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-ultra">Open tool ${arrowIcon}</span>
+      </a>`).join("\n      ")}
+    </div>
+  </div>
+</section>`).join("\n")}
+<section class="wrap py-16">
+  <div class="panel p-8 sm:p-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] items-center" data-reveal>
+    <div>
+      <p class="eyebrow">Ready to vet a real match?</p>
+      <h2 class="h-row mt-2">Take the middle path between photo apps and cold calls to her walī</h2>
+      <p class="lead mt-3">On Muslim Matching, you never upload a photo and there is no open chat. Matched users ask and answer five guided written stages checked by AI before delivery, and her walī enters only after both say yes. Explore <a class="text-ultra underline" href="/how-it-works/">how it works</a>, <a class="text-ultra underline" href="/for-sisters/">for sisters</a>, <a class="text-ultra underline" href="/for-brothers/">for brothers</a>, and <a class="text-ultra underline" href="/for-walis/">for walīs</a>.</p>
+    </div>
+    <div class="flex flex-col items-start lg:items-end gap-3">
+      <a href="/download/" data-cta="download" data-spot="tools_bridge" class="btn-primary">Start free on Muslim Matching ${arrowIcon}</a>
+      <a href="/compare-muslim-marriage-apps/" class="btn-ghost">Compare 9 Muslim marriage apps ${arrowIcon}</a>
+    </div>
+  </div>
+</section>
+${ctaBand("tools_footer", "Check compatibility first, before her walī gets the call", PLATFORM_FREE)}`,
   });
 
   pages.push(...rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }));
@@ -1372,6 +1539,19 @@ ${ctaBand("compare_footer", "Want to try the one without photos?", "It's free on
   pages.push(...wave9GlossaryPages({ SITE, ORG_SCHEMA, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }));
   pages.push(...wave9GuidePages({ SITE, IOS_LIVE, APP_SCHEMA, ORG_SCHEMA, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }));
 
+  // Tidy categorized link grid for keyword pages (replaces 30-link run-on SEO paragraphs while keeping every internal link).
+  const linkDirectory = (heading, groups) => `<div class="mt-12">
+  <h2 class="!mt-0">${heading}</h2>
+  <div class="mt-5 grid gap-4 sm:grid-cols-2">
+    ${groups.map(([cat, links]) => `<div class="sunk p-5">
+      <p class="!mt-0 text-xs font-semibold uppercase tracking-wider text-ink/50">${cat}</p>
+      <ul class="!mt-3 !pl-0 !list-none flex flex-wrap gap-2">
+        ${links.map(([label, href]) => `<li><a href="${href}" class="inline-block rounded-lg border border-line bg-white px-2.5 py-1 text-xs font-medium !text-ink/80 !no-underline hover:border-ultra hover:!text-ultra transition-colors">${label}</a></li>`).join("")}
+      </ul>
+    </div>`).join("\n    ")}
+  </div>
+</div>`;
+
   // KEYWORD PAGES
   const kw = (o) =>
     pages.push({
@@ -1386,7 +1566,7 @@ ${ctaBand("compare_footer", "Want to try the one without photos?", "It's free on
 </section>
 ${story(o.stepsHeading)}
 ${faqBlock(o.faq, { heading: o.faqHeading })}
-${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round", "It's free on iPhone, Android and in your browser.")}`,
+${ctaBand(o.spot + "_footer", o.cta || "Check compatibility first, before her walī gets the call", PLATFORM_FREE)}`,
     });
 
   kw({
@@ -1394,29 +1574,88 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
     crumb: "Muslim marriage app",
     spot: "kw_marriage_app",
     eyebrow: "Muslim marriage app",
-    title: "Muslim Marriage App for Serious Singles | Muslim Matching",
-    description: "A Muslim marriage app built to get you to her wali. Everyone uses an avatar, and you answer five stages of real questions in writing. Free.",
-    h1: "A Muslim marriage app made to get you married",
-    lead: "Most apps make money while you stay on them. For us it's a success when you leave the app because you're getting married.",
+    title: "Muslim Marriage App: Compatibility First, No Photos | Muslim Matching",
+    description: "A Muslim marriage app built as the middle path: you never upload a photo, no open chat, five AI-checked written stages, then her wali enters. Free.",
+    h1: "A Muslim marriage app made to check compatibility first",
+    lead: "Photo apps put attraction first and waste months in open chat. Profile-to-walī apps skip vetting and flood her father with cold calls. Muslim Matching is the middle path.",
     img: "01-browse",
     imgAlt: "A profile on Muslim Matching with an avatar, roots, languages and what she follows",
-    stepsHeading: "How this marriage app works.",
-    body: `<h2 class="!mt-0">Most Muslim marriage apps work like dating apps</h2>
-<p>They show photos first, have open chat and lead to months of talking. The walī often hears about it last, if at all. People end up months in and still don't have an answer.</p>
-<h2>What a marriage app should do</h2>
-<p>It should do what a good family would do: ask the important questions early, keep things modest, and bring in the walī before anything goes ahead. That's how we built it:</p>
+    stepsHeading: "How this marriage app works",
+    body: `<h2 class="!mt-0">Why most Muslim marriage apps break down</h2>
+<p>Photo-and-chat apps run marriage backwards: you judge attraction first and burn months talking before deal breakers come up. On the other extreme, profile-straight-to-walī apps skip vetting completely and push two strangers onto an awkward cold call.</p>
+<h2>The middle path</h2>
+<p>Check compatibility first in writing, and leave attraction and chemistry for last, in person, with her walī involved:</p>
 <ul>
-  <li><strong>No photos.</strong> Deen, family and background first. Everyone has an avatar.</li>
-  <li><strong>No chat, no calls.</strong> Five stages of questions in writing. You ask each other.</li>
-  <li><strong>The big questions first.</strong> Polygyny, hijra, the in-laws, children, money, the mahr.</li>
-  <li><strong>The walī at the end.</strong> When you're both sure, the brother gets her walī's number.</li>
+  <li><strong>You never upload a photo.</strong> Deen, family and background come first with a drawn, eyeless figure.</li>
+  <li><strong>No open chat, no calls.</strong> Five guided written stages where AI checks every message before delivery.</li>
+  <li><strong>Deal breakers in stage 1.</strong> Polygyny, hijra, living with in-laws, children, work and home, and the mahr.</li>
+  <li><strong>Her walī enters after both say yes.</strong> Only then does the brother receive her walī's phone number.</li>
 </ul>
-<h2>Who it's for</h2>
-<p>It's for Muslims aged 18 or older who want to get married, born Muslim or revert. It works in 8 languages, on iPhone, Android and the web. If you only want to browse and chat to see where it goes, this app isn't the right fit. See dedicated guides for <a href="/muslim-marriage-app-for-reverts/">reverts</a>, <a href="/divorced-muslim-marriage-app/">divorced and widowed Muslims</a>, <a href="/muslim-marriage-app-for-single-parents/">single parents</a>, <a href="/muslim-marriage-over-30/">singles over 30</a>, <a href="/muslim-marriage-app-for-brothers/">brothers</a>, <a href="/muslim-marriage-app-for-students/">students</a>, <a href="/sunni-muslim-marriage-app/">Sunni Muslims</a>, <a href="/muslim-marriage-app-for-practising-muslims/">practising Muslims</a>, <a href="/muslim-marriage-app-for-hijabi-niqabi/">hijabi &amp; niqabi sisters</a>, <a href="/muslim-marriage-app-professionals/">Muslim professionals</a>, <a href="/muslim-marriage-app-for-doctors/">Muslim doctors</a>, <a href="/muslim-marriage-app-south-asia/">South Asian Muslims</a>, <a href="/muslim-marriage-app-arab/">Arab Muslims</a>, <a href="/halal-matchmaking-service/">halal matchmaking</a>, <a href="/muslim-marriage-app-uk/">UK</a>, <a href="/muslim-marriage-app-usa/">USA</a>, <a href="/muslim-marriage-app-canada/">Canada</a>, <a href="/muslim-marriage-app-australia/">Australia</a>, <a href="/muslim-marriage-app-europe/">Europe</a>, <a href="/muslim-marriage-app-middle-east/">Middle East</a>, <a href="/muslim-marriage-app-no-chat/">no-chat vetting</a> and <a href="/muslim-marriage-app-with-wali/">how the walī step works</a>.</p>
-<p>Read first: <a href="/blog/how-to-get-married-in-islam/">how to get married in Islam</a>, <a href="/blog/nikah-rules-in-islam/">what a nikah needs</a>, <a href="/rights-of-husband-and-wife-in-islam/">rights of husband and wife</a>, <a href="/living-with-in-laws-in-islam/">living with in-laws</a>, <a href="/islamic-marriage-finances-guide/">marriage finances</a>, <a href="/islamic-premarital-checklist/">pre-nikah checklist</a>, <a href="/remarriage-for-muslim-women/">remarriage for Muslim women</a>, <a href="/walimah-rules-in-islam/">walimah rules</a>, <a href="/nikah-witnesses-rules-in-islam/">nikah witnesses</a>, <a href="/muslim-marriage-questions-for-wali/">25 questions for a walī</a>, <a href="/questions-to-ask-her-wali/">how to talk to her walī</a>, <a href="/muslim-marriage-red-flags/">9 marriage red flags</a>, <a href="/halal-engagement-rules-in-islam/">halal engagement rules</a>, <a href="/how-to-involve-parents-in-muslim-marriage/">involving parents &amp; walī</a>, <a href="/marrying-a-divorced-muslim/">marrying a divorced Muslim</a>, <a href="/long-distance-muslim-marriage-vetting/">long-distance vetting</a>, <a href="/muslim-marriage-biodata-examples/">biodata examples</a>, <a href="/revert-muslim-nikah-guide/">revert nikah guide</a>, our <a href="/istikhara-decision-journal/">istikhāra worksheet</a>, our <a href="/nikah-checklist/">interactive nikah checklist</a>, our <a href="/nikah-speech-template/">nikah speech builder</a>, our <a href="/nikah-budget-calculator/">nikah budget calculator</a>, our <a href="/islamic-marriage-compatibility-quiz/">deal-breaker check</a>, our <a href="/nikah-nama-conditions-builder/">nikah nama conditions builder</a>, our <a href="/mahram-checker/">mahram checker</a> and our <a href="/nikah-question-generator/">halal marriage question generator</a>.</p>`,
+<h2>Who it is for</h2>
+<p>Muslim Matching is for practising Muslims aged 18 or older, born Muslim or revert, in 8 languages on ${IOS_LIVE ? "iPhone, Android and the web" : "Android and in your browser (including iPhone)"}. If you want open chat or face photos first, this app is not built for that.</p>
+${linkDirectory("Explore guides and tools", [
+  ["By background &amp; role", [
+    ["For brothers", "/for-brothers/"],
+    ["Brothers guide", "/muslim-marriage-app-for-brothers/"],
+    ["Reverts", "/muslim-marriage-app-for-reverts/"],
+    ["Divorced &amp; widowed", "/divorced-muslim-marriage-app/"],
+    ["Single parents", "/muslim-marriage-app-for-single-parents/"],
+    ["Singles over 30", "/muslim-marriage-over-30/"],
+    ["Students", "/muslim-marriage-app-for-students/"],
+    ["Sunni Muslims", "/sunni-muslim-marriage-app/"],
+    ["Practising Muslims", "/muslim-marriage-app-for-practising-muslims/"],
+    ["Hijabi &amp; niqabi sisters", "/muslim-marriage-app-for-hijabi-niqabi/"],
+    ["Muslim professionals", "/muslim-marriage-app-professionals/"],
+    ["Muslim doctors", "/muslim-marriage-app-for-doctors/"],
+    ["South Asian Muslims", "/muslim-marriage-app-south-asia/"],
+    ["Arab Muslims", "/muslim-marriage-app-arab/"],
+    ["Halal matchmaking", "/halal-matchmaking-service/"],
+  ]],
+  ["By region &amp; method", [
+    ["UK", "/muslim-marriage-app-uk/"],
+    ["USA", "/muslim-marriage-app-usa/"],
+    ["Canada", "/muslim-marriage-app-canada/"],
+    ["Australia", "/muslim-marriage-app-australia/"],
+    ["Europe", "/muslim-marriage-app-europe/"],
+    ["Middle East", "/muslim-marriage-app-middle-east/"],
+    ["No-chat vetting", "/muslim-marriage-app-no-chat/"],
+    ["Walī-led vetting", "/muslim-marriage-app-with-wali/"],
+  ]],
+  ["Marriage &amp; walī guides", [
+    ["How to get married in Islam", "/blog/how-to-get-married-in-islam/"],
+    ["What a nikah needs", "/blog/nikah-rules-in-islam/"],
+    ["Rights of husband &amp; wife", "/rights-of-husband-and-wife-in-islam/"],
+    ["Living with in-laws", "/living-with-in-laws-in-islam/"],
+    ["Marriage finances", "/islamic-marriage-finances-guide/"],
+    ["Pre-nikah checklist", "/islamic-premarital-checklist/"],
+    ["Remarriage for women", "/remarriage-for-muslim-women/"],
+    ["Walimah rules", "/walimah-rules-in-islam/"],
+    ["Nikah witnesses", "/nikah-witnesses-rules-in-islam/"],
+    ["25 questions for a walī", "/muslim-marriage-questions-for-wali/"],
+    ["How to talk to her walī", "/questions-to-ask-her-wali/"],
+    ["9 marriage red flags", "/muslim-marriage-red-flags/"],
+    ["Halal engagement rules", "/halal-engagement-rules-in-islam/"],
+    ["Involving parents &amp; walī", "/how-to-involve-parents-in-muslim-marriage/"],
+    ["Marrying a divorced Muslim", "/marrying-a-divorced-muslim/"],
+    ["Long-distance vetting", "/long-distance-muslim-marriage-vetting/"],
+    ["Biodata examples", "/muslim-marriage-biodata-examples/"],
+    ["Revert nikah guide", "/revert-muslim-nikah-guide/"],
+  ]],
+  ["Free pre-marriage tools", [
+    ["All 20 free tools", "/tools/"],
+    ["Istikhāra worksheet", "/istikhara-decision-journal/"],
+    ["Nikah checklist", "/nikah-checklist/"],
+    ["Nikah speech builder", "/nikah-speech-template/"],
+    ["Nikah budget calculator", "/nikah-budget-calculator/"],
+    ["Deal-breaker check", "/islamic-marriage-compatibility-quiz/"],
+    ["Nikah nama builder", "/nikah-nama-conditions-builder/"],
+    ["Mahram checker", "/mahram-checker/"],
+    ["Marriage question generator", "/nikah-question-generator/"],
+  ]],
+])}`,
     faqHeading: "About Muslim marriage apps",
     faq: [
-      ["Are Muslim marriage apps halal?", "It depends on how the app works, and not on what it calls itself. Photos, private chat and no walī are the problem. An app with no photos, no chat and the walī built in is a different thing."],
+      ["Are Muslim marriage apps halal?", "It depends on how the app works, not on what it calls itself. Photos, open chat and bypassing her walī are the problem. An app with no photos uploaded, no open chat, AI-checked written vetting and her walī built in works differently."],
       ["Is Muslim Matching free?", "Yes. Browsing, 5 requests every 12 hours, all five stages and the walī step are free. Premium is optional."],
       ["Is there a web version?", `Yes. <a class="text-ultra underline" href="${WEB_APP}">app.muslim-matching.com</a>, same app, in your browser.`],
     ],
@@ -1427,27 +1666,68 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
     crumb: "Nikah app",
     spot: "kw_nikah_app",
     eyebrow: "Nikah app",
-    title: "Nikah App: Real Questions Before the Wali | Muslim Matching",
-    description: "A nikah app built around what decides a nikah: deal breakers, worldview, marriage views, lifestyle and next steps, asked in writing before the wali.",
-    h1: "A nikah app that asks about the things that matter in a marriage",
-    lead: "Children, the in-laws, the deen and the mahr decide whether a marriage works. So those are the questions you answer, in writing, before the families meet.",
+    title: "Nikah App: Compatibility First, Before Her Wali | Muslim Matching",
+    description: "A nikah app built around what decides a marriage: deal breakers, worldview, marriage views, lifestyle and next steps, checked by AI in writing before her wali enters.",
+    h1: "A nikah app that settles compatibility before families meet",
+    lead: "Children, living with in-laws, deen and the mahr decide whether a marriage works. Settle them in writing first, then leave attraction and chemistry for in person with her walī.",
     img: "02-matches",
     imgAlt: "Matches on Muslim Matching, each one in a round with the hours left",
     stepsHeading: "From profile to nikah, step by step",
     body: `<h2 class="!mt-0">The five stages, in this order</h2>
 <ul>
-  <li><strong>Deal breakers:</strong> polygyny, hijra, living with the in-laws, when to have children, career or home, the mahr.</li>
+  <li><strong>Deal breakers:</strong> polygyny, hijra, living with in-laws, when to have children, career or home, the mahr.</li>
   <li><strong>Worldview:</strong> which scholars you follow, which hadith you accept, who decides what.</li>
   <li><strong>Marriage views:</strong> how many children and when, who does what at home, views on divorce.</li>
   <li><strong>Lifestyle:</strong> money and work, schooling, social media at home, family visits, travel.</li>
-  <li><strong>Next steps:</strong> how the walī gets involved, nikah conditions, the wedding, the timing.</li>
+  <li><strong>Next steps:</strong> how her walī gets involved, nikah conditions, the wedding, the timing.</li>
 </ul>
-<p>We put the deal breakers first. If you disagree on polygyny, it's better to know that before anything else.</p>
-<p>More on the nikah itself: <a href="/blog/what-is-nikah/">what a nikah is</a>, <a href="/blog/nikah-ceremony/">the ceremony step by step</a>, <a href="/blog/mahr-islam/">mahr in Islam</a>, <a href="/rights-of-husband-and-wife-in-islam/">spousal rights in Islam</a>, <a href="/walimah-rules-in-islam/">walimah rules</a>, <a href="/nikah-witnesses-rules-in-islam/">nikah witnesses</a>, <a href="/islamic-premarital-checklist/">pre-nikah checklist</a>, <a href="/living-with-in-laws-in-islam/">living with in-laws</a>, <a href="/islamic-marriage-finances-guide/">Islamic marriage finances</a>, <a href="/remarriage-for-muslim-women/">remarriage for sisters</a>, <a href="/shawwal-marriage-in-islam/">Shawwal marriage</a>, <a href="/revert-muslim-nikah-guide/">revert nikah guide</a>, legal guides (<a href="/blog/is-a-nikah-legally-binding-in-uk/">UK</a>, <a href="/is-a-nikah-legally-binding-in-usa/">USA</a>, <a href="/is-a-nikah-legally-binding-in-canada/">Canada</a>, <a href="/is-a-nikah-legally-binding-in-australia/">Australia</a>, <a href="/is-a-nikah-legally-binding-in-europe/">Europe</a>), our <a href="/mahr-calculator/">mahr calculator</a>, our <a href="/istikhara-decision-journal/">istikhāra worksheet</a>, our <a href="/nikah-speech-template/">nikah speech builder</a>, our <a href="/nikah-budget-calculator/">nikah budget calculator</a>, our <a href="/nikah-checklist/">nikah checklist</a>, our <a href="/nikah-nama-conditions-builder/">nikah nama conditions builder</a>, our <a href="/nikah-question-generator/">marriage question generator</a>, our <a href="/islamic-marriage-compatibility-quiz/">deal-breaker check</a>, our <a href="/wali-intro-template/">walī intro template</a>, our <a href="/nikah-readiness-quiz/">nikah readiness quiz</a>, <a href="/sunni-muslim-marriage-app/">Sunni marriage app</a>, <a href="/muslim-marriage-app-for-practising-muslims/">app for practising Muslims</a>, and <a href="/muslim-marriage-app-with-wali/">how a Muslim marriage app with a walī works</a>.</p>`,
+<p>Deal breakers come first so neither side wastes months before finding out they disagree on the fundamentals.</p>
+${linkDirectory("Nikah guides, legal references &amp; tools", [
+  ["Islamic nikah guides", [
+    ["What a nikah is", "/blog/what-is-nikah/"],
+    ["The ceremony step by step", "/blog/nikah-ceremony/"],
+    ["Mahr in Islam", "/blog/mahr-islam/"],
+    ["Spousal rights in Islam", "/rights-of-husband-and-wife-in-islam/"],
+    ["Walimah rules", "/walimah-rules-in-islam/"],
+    ["Nikah witnesses", "/nikah-witnesses-rules-in-islam/"],
+    ["Pre-nikah checklist", "/islamic-premarital-checklist/"],
+    ["Living with in-laws", "/living-with-in-laws-in-islam/"],
+    ["Islamic marriage finances", "/islamic-marriage-finances-guide/"],
+    ["Remarriage for sisters", "/remarriage-for-muslim-women/"],
+    ["Shawwal marriage", "/shawwal-marriage-in-islam/"],
+    ["Revert nikah guide", "/revert-muslim-nikah-guide/"],
+  ]],
+  ["Legal nikah guides", [
+    ["UK legal guide", "/blog/is-a-nikah-legally-binding-in-uk/"],
+    ["USA legal guide", "/is-a-nikah-legally-binding-in-usa/"],
+    ["Canada legal guide", "/is-a-nikah-legally-binding-in-canada/"],
+    ["Australia legal guide", "/is-a-nikah-legally-binding-in-australia/"],
+    ["Europe legal guide", "/is-a-nikah-legally-binding-in-europe/"],
+  ]],
+  ["Free nikah tools", [
+    ["All 20 free tools", "/tools/"],
+    ["Mahr calculator", "/mahr-calculator/"],
+    ["Istikhāra worksheet", "/istikhara-decision-journal/"],
+    ["Nikah speech builder", "/nikah-speech-template/"],
+    ["Nikah budget calculator", "/nikah-budget-calculator/"],
+    ["Nikah checklist", "/nikah-checklist/"],
+    ["Nikah nama builder", "/nikah-nama-conditions-builder/"],
+    ["Marriage question generator", "/nikah-question-generator/"],
+    ["Deal-breaker check", "/islamic-marriage-compatibility-quiz/"],
+    ["Walī intro template", "/wali-intro-template/"],
+    ["Nikah readiness quiz", "/nikah-readiness-quiz/"],
+  ]],
+  ["App guides", [
+    ["Sunni marriage app", "/sunni-muslim-marriage-app/"],
+    ["App for practising Muslims", "/muslim-marriage-app-for-practising-muslims/"],
+    ["Marriage app with a walī", "/muslim-marriage-app-with-wali/"],
+    ["For brothers", "/for-brothers/"],
+  ]],
+])}`,
     faqHeading: "About the nikah app",
     faq: [
-      ["Does the app do the nikah?", "No. The app helps two people get to a clear yes or no, and then brings in the walī. The nikah happens with the walī, the witnesses and the families, as it always has."],
-      ["How long does it take?", "When it's your move, you have 24 hours, so the five stages can be done in a few days. How fast you go is up to the two of you."],
+      ["Does the app do the nikah?", "No. The app helps two people settle compatibility in writing, and then brings in her walī. The nikah happens with her walī, the witnesses and the families, as it always has."],
+      ["How long does it take?", "Each turn has a 24-hour clock, so the five stages can finish in days rather than months."],
       ["Can I use it in Arabic or Urdu?", "Yes. English, Arabic, Urdu, Turkish, Indonesian, French, Spanish and German."],
     ],
   });
@@ -1456,29 +1736,68 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
     path: "/halal-dating/",
     crumb: "Halal dating",
     spot: "kw_halal_dating",
-    eyebrow: "Halal dating",
+    eyebrow: "Halal vetting",
     title: "Halal Dating: What to Do Instead | Muslim Matching",
-    description: "Getting to know someone for marriage is allowed in Islam. Here you do it through five stages of written questions, then her wali gets involved.",
+    description: "Getting to know someone for marriage is allowed in Islam. Check compatibility first through five AI-checked written stages, then involve her wali.",
     h1: "Is there such a thing as halal dating?",
-    lead: "Wanting to know someone well before you marry them is right. On Muslim Matching you do it by answering each other's questions in writing, and then her walī gets involved.",
+    lead: "Wanting to know someone well before marriage makes sense. On Muslim Matching you check compatibility first through five AI-checked written stages, and leave attraction and chemistry for in person with her walī.",
     img: "03-full-profile",
     imgAlt: "A full profile on Muslim Matching with background, faith and life details",
-    stepsHeading: "How to get to know someone the halal way",
-    body: `<h2 class="!mt-0">Halal dating apps are still dating apps</h2>
-<p>They have photos first, open chat and long private conversations. Calling it halal doesn't change what happens. People end up a year into a chat that was never going anywhere, or that went further than they wanted.</p>
-<p>Chatting every day makes you attached, but it doesn't tell you if the marriage would work.</p>
+    stepsHeading: "How to vet for marriage the halal way",
+    body: `<h2 class="!mt-0">Halal dating apps still run marriage backwards</h2>
+<p>Most apps start with photos and open chat. Calling it halal does not change what happens: people judge attraction first and burn months talking before deal breakers come up, or get attached in a chat that never reaches her walī.</p>
+<p>Chatting every day builds attachment without telling you whether the marriage would work.</p>
 <h2>What getting to know someone should look like</h2>
 <ul>
-  <li>Read who they are first: deen, family, background. No photos.</li>
-  <li>Ask the questions that decide a marriage, in writing, in turns. Nobody sees an answer until both are in.</li>
-  <li>When you're both sure, bring in her walī. Then it's the family.</li>
+  <li>Read deen, family and background first. You never upload a photo.</li>
+  <li>Ask the questions that decide a marriage across five guided written stages. Each side picks 3 questions per round for the other to answer in writing, checked by AI before delivery.</li>
+  <li>When both confirm yes after stage 5, her walī enters so attraction and chemistry are checked in person with her family.</li>
 </ul>
-<p>Read more: <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>, <a href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a>, <a href="/muslim-marriage-questions-for-wali/">25 questions for a walī</a>, <a href="/questions-to-ask-her-wali/">how to talk to her walī</a>, <a href="/halal-engagement-rules-in-islam/">halal engagement rules</a>, <a href="/muslim-marriage-red-flags/">marriage red flags</a>, <a href="/how-to-involve-parents-in-muslim-marriage/">involving parents</a>, <a href="/long-distance-muslim-marriage-vetting/">long-distance vetting</a>, <a href="/islamic-premarital-checklist/">pre-nikah checklist</a>, <a href="/halal-matchmaking-service/">halal matchmaking</a>, <a href="/mahram-checker/">mahram checker</a>, <a href="/glossary/nazrah/">nazrah</a>, <a href="/glossary/haya/">haya</a>, <a href="/glossary/taqwa/">taqwa</a>, <a href="/glossary/adab/">adab</a>, <a href="/glossary/ghirah/">ghirah</a>, <a href="/glossary/fitna/">fitna</a>, <a href="/muslim-marriage-app-no-chat/">Muslim marriage app with no chat</a>, <a href="/muslim-marriage-app-for-brothers/">brothers</a>, <a href="/muslim-marriage-app-for-doctors/">doctors</a>, <a href="/muslim-marriage-app-south-asia/">South Asian Muslims</a>, <a href="/muslim-marriage-app-arab/">Arab Muslims</a>, <a href="/muslim-marriage-app-for-students/">students</a>, <a href="/sunni-muslim-marriage-app/">Sunni Muslims</a>, <a href="/muslim-marriage-app-for-practising-muslims/">practising Muslims</a>, <a href="/muslim-marriage-app-for-hijabi-niqabi/">hijabi &amp; niqabi sisters</a>, <a href="/muslim-marriage-app-professionals/">Muslim professionals</a>, <a href="/muslim-marriage-app-for-reverts/">reverts</a>, <a href="/muslim-marriage-over-30/">over 30</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>`,
-    faqHeading: "About halal dating",
+${linkDirectory("Vetting guides, glossary &amp; paths", [
+  ["Vetting &amp; walī guides", [
+    ["100 questions before marriage", "/blog/questions-to-ask-before-marriage-islam/"],
+    ["Are Muslims allowed to date?", "/blog/are-muslim-allowed-to-date/"],
+    ["25 questions for a walī", "/muslim-marriage-questions-for-wali/"],
+    ["How to talk to her walī", "/questions-to-ask-her-wali/"],
+    ["Halal engagement rules", "/halal-engagement-rules-in-islam/"],
+    ["Marriage red flags", "/muslim-marriage-red-flags/"],
+    ["Involving parents", "/how-to-involve-parents-in-muslim-marriage/"],
+    ["Long-distance vetting", "/long-distance-muslim-marriage-vetting/"],
+    ["Pre-nikah checklist", "/islamic-premarital-checklist/"],
+    ["Halal matchmaking", "/halal-matchmaking-service/"],
+    ["Mahram checker", "/mahram-checker/"],
+    ["All free marriage tools", "/tools/"],
+  ]],
+  ["Key Islamic terms", [
+    ["Islamic marriage glossary", "/glossary/"],
+    ["Nazrah", "/glossary/nazrah/"],
+    ["Haya", "/glossary/haya/"],
+    ["Taqwa", "/glossary/taqwa/"],
+    ["Adab", "/glossary/adab/"],
+    ["Ghirah", "/glossary/ghirah/"],
+    ["Fitna", "/glossary/fitna/"],
+  ]],
+  ["Guides by community &amp; role", [
+    ["No-chat marriage app", "/muslim-marriage-app-no-chat/"],
+    ["For brothers", "/for-brothers/"],
+    ["Brothers guide", "/muslim-marriage-app-for-brothers/"],
+    ["Doctors", "/muslim-marriage-app-for-doctors/"],
+    ["South Asian Muslims", "/muslim-marriage-app-south-asia/"],
+    ["Arab Muslims", "/muslim-marriage-app-arab/"],
+    ["Students", "/muslim-marriage-app-for-students/"],
+    ["Sunni Muslims", "/sunni-muslim-marriage-app/"],
+    ["Practising Muslims", "/muslim-marriage-app-for-practising-muslims/"],
+    ["Hijabi &amp; niqabi sisters", "/muslim-marriage-app-for-hijabi-niqabi/"],
+    ["Muslim professionals", "/muslim-marriage-app-professionals/"],
+    ["Reverts", "/muslim-marriage-app-for-reverts/"],
+    ["Over 30", "/muslim-marriage-over-30/"],
+  ]],
+])}`,
+    faqHeading: "About halal vetting",
     faq: [
-      ["Is dating allowed in Islam?", `Dating the way most apps mean it, private meetings and closeness before marriage, isn't. Getting to know a possible spouse for marriage, modestly and with the family involved, is. Read <a class="text-ultra underline" href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a>`],
-      ["Is Muslim Matching a dating app?", "No. It's a marriage app. No photos, no chat, no calls, and the walī is the last step."],
-      ["Can we talk at all before the walī?", "Only through the stages: questions and written answers, each checked before it's sent."],
+      ["Is dating allowed in Islam?", `Dating the way most apps mean it, private meetings and closeness before marriage, is not. Getting to know a possible spouse for marriage, modestly and with the family involved, is. Read <a class="text-ultra underline" href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a>`],
+      ["Is Muslim Matching a dating app?", "No. It is a marriage app. You never upload a photo, there is no open chat or calls, AI checks every written message before delivery, and her walī enters after stage 5."],
+      ["Can we communicate before her walī?", "Only inside the five guided written stages, where AI checks every question and answer before delivery."],
     ],
   });
 
@@ -1487,24 +1806,71 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get the app and start your first round",
     crumb: "Muslim matrimony",
     spot: "kw_matrimony",
     eyebrow: "Muslim matrimony",
-    title: "Muslim Matrimony App: The Rishta Way | Muslim Matching",
-    description: "A Muslim matrimony app for singles and families: deen, family and background first, no photos, five stages of written questions, then the wali.",
+    title: "Muslim Matrimony App: Beyond a Biodata | Muslim Matching",
+    description: "A Muslim matrimony app for singles and families: deen, family and background first, no photos uploaded, five AI-checked written stages, then her wali.",
     h1: "A Muslim matrimony app that goes further than a biodata",
-    lead: "A biodata tells you how someone describes themselves. Five stages of answers tell you a lot more.",
+    lead: "A biodata tells you how people describe themselves. Five AI-checked written stages settle compatibility before families ever get on the phone.",
     img: "03-full-profile",
     imgAlt: "A full profile with roots, ethnicity, languages, sect and salah",
     stepsHeading: "A rishta, step by step",
     body: `<h2 class="!mt-0">The profile your family would ask for</h2>
-<p>It shows roots on both sides, ethnicity, languages, where they live, sect, salah, studies and work. There are no photos, everyone uses an avatar.</p>
-<h2>Then the questions a biodata never answers</h2>
-<p>Living with the in-laws, polygyny, hijra, how many children and when, money, schooling and the mahr. You go through them in five stages, in writing. So when the families meet, the answers are already there.</p>
-<h2>In the language you're at home in</h2>
+<p>Profiles show roots on both sides, ethnicity, languages, country, sect, salah, studies and work. You never upload a photo; everyone uses a drawn, eyeless figure.</p>
+<h2>Then the questions a biodata never settles</h2>
+<p>Living with in-laws, polygyny, hijra, children, money, schooling and the mahr. You settle them in five AI-checked written stages before her walī receives a single call, so attraction and chemistry are the last things left to check in person with the families.</p>
+<h2>In the language you are at home in</h2>
 <p>English, Arabic, Urdu, Turkish, Indonesian, French, Spanish and German.</p>
-<p>Read more: <a href="/glossary/rishta/">what rishta means</a>, <a href="/muslim-marriage-biodata-examples/">biodata examples</a>, <a href="/muslim-marriage-app-south-asia/">South Asian Muslim marriage</a>, <a href="/muslim-marriage-app-arab/">Arab Muslim marriage</a>, <a href="/muslim-marriage-app-for-doctors/">Muslim doctors</a>, <a href="/halal-matchmaking-service/">halal matchmaking service</a>, <a href="/living-with-in-laws-in-islam/">living with in-laws</a>, <a href="/islamic-marriage-finances-guide/">Islamic marriage finances</a>, <a href="/remarriage-for-muslim-women/">remarriage for sisters</a>, <a href="/walimah-rules-in-islam/">walimah rules</a>, <a href="/nikah-witnesses-rules-in-islam/">nikah witnesses</a>, <a href="/marrying-a-divorced-muslim/">marrying a divorced Muslim</a>, <a href="/rights-of-husband-and-wife-in-islam/">rights of husband and wife</a>, <a href="/how-to-involve-parents-in-muslim-marriage/">involving parents</a>, <a href="/long-distance-muslim-marriage-vetting/">long-distance vetting</a>, <a href="/glossary/rukhsati/">rukhsati vs nikah</a>, <a href="/glossary/istisharah/">istisharah</a>, <a href="/glossary/shura/">shura</a>, <a href="/glossary/barakah/">barakah</a>, <a href="/glossary/muasharah/">Mu'asharah bil-Ma'ruf</a>, <a href="/blog/nikah-nama/">the nikah nama</a>, <a href="/nikah-nama-conditions-builder/">nikah nama conditions builder</a>, <a href="/blog/matchmaking-muslim/">Muslim matchmaking</a>, <a href="/divorced-muslim-marriage-app/">divorced &amp; widowed Muslim marriage</a>, <a href="/muslim-marriage-app-for-single-parents/">single parents</a>, <a href="/muslim-marriage-app-for-brothers/">brothers</a>, <a href="/muslim-marriage-app-for-students/">students</a>, <a href="/muslim-marriage-app-professionals/">Muslim professionals</a>, <a href="/muslim-marriage-app-for-hijabi-niqabi/">hijabi &amp; niqabi sisters</a>, <a href="/muslim-marriage-app-uk/">UK</a>, <a href="/muslim-marriage-app-usa/">USA</a>, <a href="/muslim-marriage-app-canada/">Canada</a>, <a href="/muslim-marriage-app-australia/">Australia</a>, <a href="/muslim-marriage-app-europe/">Europe</a>, <a href="/muslim-marriage-app-middle-east/">Middle East</a> and our <a href="/glossary/">Islamic marriage glossary</a>.</p>`,
+${linkDirectory("Rishta guides, terms &amp; directories", [
+  ["Rishta &amp; family guides", [
+    ["What rishta means", "/glossary/rishta/"],
+    ["Biodata examples", "/muslim-marriage-biodata-examples/"],
+    ["Halal matchmaking service", "/halal-matchmaking-service/"],
+    ["Living with in-laws", "/living-with-in-laws-in-islam/"],
+    ["Islamic marriage finances", "/islamic-marriage-finances-guide/"],
+    ["Remarriage for sisters", "/remarriage-for-muslim-women/"],
+    ["Walimah rules", "/walimah-rules-in-islam/"],
+    ["Nikah witnesses", "/nikah-witnesses-rules-in-islam/"],
+    ["Marrying a divorced Muslim", "/marrying-a-divorced-muslim/"],
+    ["Rights of husband &amp; wife", "/rights-of-husband-and-wife-in-islam/"],
+    ["Involving parents", "/how-to-involve-parents-in-muslim-marriage/"],
+    ["Long-distance vetting", "/long-distance-muslim-marriage-vetting/"],
+    ["The nikah nama", "/blog/nikah-nama/"],
+    ["Nikah nama builder", "/nikah-nama-conditions-builder/"],
+    ["Muslim matchmaking", "/blog/matchmaking-muslim/"],
+    ["All free tools", "/tools/"],
+  ]],
+  ["Islamic matrimony terms", [
+    ["Islamic marriage glossary", "/glossary/"],
+    ["Rukhsati vs nikah", "/glossary/rukhsati/"],
+    ["Istisharah", "/glossary/istisharah/"],
+    ["Shura", "/glossary/shura/"],
+    ["Barakah", "/glossary/barakah/"],
+    ["Mu'asharah bil-Ma'ruf", "/glossary/muasharah/"],
+  ]],
+  ["By community &amp; stage", [
+    ["South Asian Muslims", "/muslim-marriage-app-south-asia/"],
+    ["Arab Muslims", "/muslim-marriage-app-arab/"],
+    ["Muslim doctors", "/muslim-marriage-app-for-doctors/"],
+    ["Divorced &amp; widowed", "/divorced-muslim-marriage-app/"],
+    ["Single parents", "/muslim-marriage-app-for-single-parents/"],
+    ["For brothers", "/for-brothers/"],
+    ["Brothers guide", "/muslim-marriage-app-for-brothers/"],
+    ["Students", "/muslim-marriage-app-for-students/"],
+    ["Muslim professionals", "/muslim-marriage-app-professionals/"],
+    ["Hijabi &amp; niqabi sisters", "/muslim-marriage-app-for-hijabi-niqabi/"],
+  ]],
+  ["By country", [
+    ["UK", "/muslim-marriage-app-uk/"],
+    ["USA", "/muslim-marriage-app-usa/"],
+    ["Canada", "/muslim-marriage-app-canada/"],
+    ["Australia", "/muslim-marriage-app-australia/"],
+    ["Europe", "/muslim-marriage-app-europe/"],
+    ["Middle East", "/muslim-marriage-app-middle-east/"],
+  ]],
+])}`,
     faqHeading: "About Muslim matrimony",
     faq: [
-      ["Can parents make the profile for their son or daughter?", "The profile belongs to the person getting married, who must be 18 or older. The family comes in at the walī step."],
-      ["Do I need to show my photo?", "No. Nobody shows a photo. Everyone has an avatar."],
+      ["Can parents make the profile for their son or daughter?", "The profile belongs to the person getting married, who must be 18 or older. The family comes in at the walī step once compatibility is confirmed."],
+      ["Do I need to upload a photo?", "No. You never upload a photo. Everyone has a drawn, eyeless figure."],
       ["Is it free?", "Yes. Browsing, 5 requests every 12 hours, all five stages and the walī step are free. Premium is optional."],
     ],
   });

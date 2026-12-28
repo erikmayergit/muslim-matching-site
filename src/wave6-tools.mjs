@@ -190,7 +190,7 @@ ${pageHero({
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about nikah nama conditions" })}
-<div class="no-print">${ctaBand("nikah_conditions_footer", "Put every deal breaker in writing before the nikah", "Muslim Matching walks both people through five written stages with no photos and no chat, then shares her walī's phone number when both confirm yes.")}</div>
+<div class="no-print">${ctaBand("nikah_conditions_footer", "Settle every deal breaker in writing before her walī gets the call", "Muslim Matching is the middle path: no photos, no open chat, five AI-checked written stages, and her walī enters only after both confirm yes.")}</div>
 
 <script>
 (function(){
@@ -383,7 +383,7 @@ function buildMahramChecker({ SITE, ORG_SCHEMA, articleSchema, faqSchema, breadc
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about mahrams in Islam" })}
-${ctaBand("mahram_checker_footer", "Vet for marriage while keeping Islamic modesty intact", "Muslim Matching has no photos and no private chat. Answer five written stages, then hand over to her walī when both confirm yes.")}
+${ctaBand("mahram_checker_footer", "Check compatibility first without photos or open chat", "You never upload a photo, AI checks every written message before delivery, and attraction and chemistry wait for in person with her walī.")}
 
 <script>
 (function(){

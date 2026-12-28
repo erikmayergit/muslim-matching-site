@@ -129,7 +129,7 @@ ${pageHero({
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about making up missed Ramadan fasts" })}
-<div class="no-print">${ctaBand("qada_tracker_footer", "Enter Ramadan 2027 with a clear heart", "Looking for a righteous spouse? Muslim Matching uses five written stages with no photos and no private chat, then involves her walī.")}</div>
+<div class="no-print">${ctaBand("qada_tracker_footer", "Looking for marriage? Take the middle path.", "No photos, no open chat, five AI-checked written stages to check compatibility first, then attraction and chemistry in person with her walī.")}</div>
 
 <script>
 (function(){
@@ -349,7 +349,7 @@ ${pageHero({
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about nikah ceremony wording" })}
-<div class="no-print">${ctaBand("nikah_speech_footer", "Get to the nikah step cleanly and modestly", "Muslim Matching replaces endless chatting with five written vetting stages, then hands over to her walī when both confirm yes.")}</div>
+<div class="no-print">${ctaBand("nikah_speech_footer", "Check compatibility first, before her walī gets the call", "Muslim Matching replaces photo browsing and open chat with five AI-checked written stages, then hands over to her walī when both confirm yes.")}</div>
 
 <script>
 (function(){

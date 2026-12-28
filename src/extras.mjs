@@ -5,7 +5,7 @@
 // - the IndexNow key file, so Bing and others accept "this page changed" messages.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { SITE, BRAND, IOS_LIVE } from "./layout.mjs";
+import { SITE, BRAND, PLATFORM_FREE } from "./layout.mjs";
 import { REDIRECTS } from "./redirects.mjs";
 
 // Public by design: the file only proves that we own the site.
@@ -46,7 +46,7 @@ export function writeExtras(root, pages) {
     join(root, "llms.txt"),
     `# ${BRAND}
 
-> Muslim Matching is a marriage app for Muslims with no photos, no chat and no calls. A man and a woman ask each other questions in writing over five stages. If both say yes, the brother gets her walī's number. It is free on ${IOS_LIVE ? "iPhone, Android" : "Android"} and in the browser.
+> Muslim Matching is the middle path between photo dating apps and cold calls to a stranger's father. You never upload a photo and there is no open chat. Matched users ask and answer guided written questions across five stages checked by AI before delivery, and her walī's number is shared only after both say yes so attraction and chemistry are checked last, in person, with her family. ${PLATFORM_FREE}
 
 The full name is "Muslim Matching: Nikah App". Boring Businesses, LLC (Delaware, USA) runs it. Apps and websites with a similar name are not connected to it.
 

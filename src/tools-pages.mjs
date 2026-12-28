@@ -116,7 +116,7 @@ function buildMahrCalculator({ SITE, ORG_SCHEMA, articleSchema, faqSchema, bread
     </div>
 
     <div class="prose-page mt-12">
-      <p class="!mt-0"><strong>Short answer:</strong> In Islam, mahr (<a href="/glossary/sadaq/">sadaq</a>) is the mandatory marital gift owed by the husband directly to his wife (<a href="https://quran.com/4/4" rel="noopener">Qur'an 4:4</a>). There is no fixed global price; scholars use classical silver weights (500 dirhams ≈ 1,487.5g–1,530g for Mahr Fatimi; 10 dirhams ≈ 29.75g–30.6g for the Hanafi minimum) as reference points while emphasizing ease and honest agreement before the <a href="/glossary/qabul/">ijab and qabul</a>. Updated ${UPDATED_HUMAN}.</p>
+      <p class="!mt-0"><strong>Short answer:</strong> In Islam, mahr (<a href="/glossary/sadaq/">sadaq</a>) is the mandatory marital gift owed by the husband directly to his wife (<a href="https://quran.com/4/4" rel="noopener">Qur'an 4:4</a>). There is no fixed global price; scholars use classical silver weights (500 dirhams ≈ 1,487.5g to 1,530g for Mahr Fatimi; 10 dirhams ≈ 29.75g to 30.6g for the Hanafi minimum) as reference points while emphasizing ease and honest agreement before the <a href="/glossary/qabul/">ijab and qabul</a>. Updated ${UPDATED_HUMAN}.</p>
 
       <h2>How to agree on a fair mahr before nikah</h2>
       <p>Mahr should never become a last-minute shock two weeks before the wedding or a source of crushing debt. Discuss mahr openly while checking deal breakers, write the exact total and prompt/deferred terms clearly in the <a href="/blog/nikah-nama/">nikah nama</a>, and ensure both families respect the bride's right to choose. On <a href="/muslim-marriage-app-with-wali/">Muslim Matching</a>, mahr expectations are built right into Stage 1 (Deal breakers) so both sides know where they stand before involving her walī.</p>
@@ -134,7 +134,7 @@ function buildMahrCalculator({ SITE, ORG_SCHEMA, articleSchema, faqSchema, bread
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about calculating mahr" })}
-${ctaBand("mahr_calc_footer", "Discuss mahr in Stage 1, not the night before nikah", "Muslim Matching puts deal breakers first in five written stages, with no photos and no private chat. Free to start.")}
+${ctaBand("mahr_calc_footer", "Settle mahr and deal breakers in Stage 1, before her walī gets the call", "Muslim Matching is the middle path: no photos, no open chat, AI checks every written message before delivery, and her walī enters only after both say yes.")}
 
 <script>
 (function(){
@@ -316,7 +316,7 @@ function buildNikahQuiz({ SITE, ORG_SCHEMA, articleSchema, faqSchema, breadcrumb
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about nikah readiness" })}
-${ctaBand("nikah_quiz_footer", "Ready to skip the talking stage?", "Muslim Matching uses five written question stages starting with deal breakers, with no photos and no private chat. Free to start.")}
+${ctaBand("nikah_quiz_footer", "Check compatibility first, leave attraction for in person with her walī", "No photos, no open chat, five AI-checked written stages starting with deal breakers, and her walī enters only after both say yes.")}
 
 <script>
 (function(){
@@ -472,7 +472,7 @@ function buildIddahCalculator({ SITE, ORG_SCHEMA, articleSchema, faqSchema, brea
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about calculating iddah" })}
-${ctaBand("iddah_calc_footer", "When you are ready for a fresh halal start", "Once your waiting period is complete, Muslim Matching lets divorced and widowed Muslims put deal breakers first with no photos and no private chat.")}
+${ctaBand("iddah_calc_footer", "When your iddah is complete, check compatibility before involving your walī", "You never upload a photo, there is no open chat, AI checks every written message before delivery, and her walī's number is shared only after both say yes.")}
 
 <script>
 (function(){

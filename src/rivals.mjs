@@ -3,8 +3,9 @@
 // - facts only, each with a link to that app's own page, store page or a news report,
 // - say what the other app does better, no attacks, no logos, no invented numbers,
 // - we have not tested the apps as members, and the page says so,
-// - no price of our own Premium (Erik: "3 no").
+// - our US Premium prices appear only on /faq/ and /is-muslim-matching-legit/, not on rival pages.
 // Recheck every few months and change CHECKED.
+import { IOS_LIVE, PLATFORM_FREE } from "./layout.mjs";
 const CHECKED = "19 December 2026";
 const MZ = "https://muzz.com/us/en";
 const AS = (c, id) => `https://apps.apple.com/${c}/app/id${id}`;
@@ -23,9 +24,9 @@ export const RIVAL_LINKS = [
 const OURS = {
   owner: "Boring Businesses, LLC, a small company in Delaware, USA",
   members: "New and small. Fewer people near you than on a big app.",
-  photos: "None. Everyone has an avatar.",
-  chat: "No chat, no calls. Five stages of written questions, and each answer is checked before it's sent.",
-  wali: "The brother gets his number when both are sure.",
+  photos: "You never upload a photo. Everyone has a drawn, eyeless figure.",
+  chat: "No open chat, no calls. Five stages of guided written Q&amp;A checked by AI before delivery.",
+  wali: "The brother receives her walī's number only after both confirm yes.",
   free: "Browsing, 5 requests every 12 hours, all five stages and the walī step.",
   paid: "Premium is optional.",
 };
@@ -133,7 +134,7 @@ export function rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSch
 <h2>What people want to change, and where to go</h2>
 <ul>
   <li><strong>You don't want your face online.</strong> On Muzz a man can't blur his photos. Muslim Matching has no photos at all, only avatars. Sunnah Match has none right now either.</li>
-  <li><strong>You're tired of chats that go nowhere.</strong> On Muslim Matching there's no chat. You both answer the same questions in writing, and the deal breakers come first.</li>
+  <li><strong>You're tired of chats that go nowhere.</strong> On Muslim Matching there is no open chat. Each side picks 3 written questions per round for the other to answer, starting with deal breakers, checked by AI before delivery.</li>
   <li><strong>You want her walī to see more.</strong> On Muzz he gets the chats by email once a week, if you turn that on. On ${a("/pure-matrimony-alternative/", "Pure Matrimony")} he can be in the conversation from the first message.</li>
   <li><strong>You want to meet in person first.</strong> ${a("/half-our-deen-alternative/", "Half Our Deen")} runs events where you sit down with people, mostly in the US.</li>
   <li><strong>You want the same idea from another company.</strong> Salams works in a similar way. Here is ${a("/muzz-vs-salams/", "Muzz and Salams side by side")}.</li>
@@ -152,7 +153,7 @@ export function rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSch
       title: "Salams Alternative: Who Owns It, Cost, Chat and Wali",
       desc: "Salams (once Minder) now belongs to Match Group. See what it costs, what it does well, and which Muslim marriage apps you can use instead.",
       h1: "Looking for a Salams alternative?",
-      lead: "Salams, which was called Minder before, now belongs to Match Group, the company that also runs OkCupid. If you'd like an app for marriage only, with no photos and no swiping, try Muslim Matching, which is ours. If you want the closest thing to Salams, that's Muzz.",
+      lead: "Salams, which was called Minder before, now belongs to Match Group, the company that also runs OkCupid. If you'd like an app for marriage only, with no photos and no open chat, try Muslim Matching, which is ours. If you want the closest thing to Salams, that's Muzz.",
       body: `<h2>Who owns Salams now?</h2>
 <p>The seller on the App Store is Match Group Americas, LLC (${salUS}). The sale became widely known in April 2025. ${src("https://muslimmatters.org/2025/04/09/pro-israeli-dating-company-quietly-buys-out-popular-muslim-marriage-app/", "MuslimMatters")} and ${src("https://www.newarab.com/news/muslim-app-under-fire-after-spotlighting-pro-israel-ceo", "The New Arab")} wrote about it, and some members called for a boycott. Read the reports and decide for yourself.</p>
 <h2>Who should stay with Salams</h2>
@@ -227,7 +228,7 @@ export function rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSch
 <h2>What people want to change, and where to go</h2>
 <ul>
   <li><strong>The price.</strong> Sunnah Match is free to browse and to answer. To send requests you pay £24.99 a month for 10 a month, or £249 once. On Muslim Matching 5 requests every 12 hours are free.</li>
-  <li><strong>You want no chat at all.</strong> On Muslim Matching you both answer the same questions in writing over five stages. You see the other answers when both are in.</li>
+  <li><strong>You want no chat at all.</strong> On Muslim Matching each side picks 3 written questions per round for the other to answer across five stages, checked by AI before delivery.</li>
   <li><strong>You want more people.</strong> Sunnah Match speaks of thousands of members. ${a("/muzz-alternative/", "Muzz")} says 20 million, but it has photos and open chat.</li>
   <li><strong>You want him in the conversation from the first message.</strong> ${a("/pure-matrimony-alternative/", "Pure Matrimony")} has that too.</li>
 </ul>`,
@@ -271,8 +272,8 @@ export function rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSch
 <h2>What people want to change, and where to go</h2>
 <ul>
   <li><strong>You want to start for free.</strong> Half Our Deen has no trial. Muslim Matching is free to browse, send 5 requests every 12 hours and do all five stages.</li>
-  <li><strong>You live far from the events.</strong> Most of them are in the US. Muslim Matching works in 8 languages on iPhone, Android and the web.</li>
-  <li><strong>You like the deal breaker questions.</strong> So do we. On Half Our Deen you put five on your profile. On Muslim Matching the whole first stage is deal breakers, and you both answer the same ones.</li>
+  <li><strong>You live far from the events.</strong> Most of them are in the US. Muslim Matching works in 8 languages on ${IOS_LIVE ? "iPhone, Android and the web" : "Android and in your browser (including iPhone)"}.</li>
+  <li><strong>You like the deal breaker questions.</strong> So do we. On Half Our Deen you put five on your profile. On Muslim Matching the whole first stage is deal breakers, with each side picking 3 questions for the other to answer in writing.</li>
   <li><strong>You want more people.</strong> ${a("/muzz-vs-salams/", "Muzz and Salams")} are the two big ones.</li>
 </ul>
 <p>You live in the US? See ${a("/blog/muslim-population-usa/", "how many Muslims live in each state")}.</p>`,
@@ -327,7 +328,7 @@ ${method}
 </section>
 <div class="mt-20"></div>
 ${faqBlock(p.faq, { heading: `Questions about ${p.name}` })}
-${ctaBand(p.key + "_alt_footer", "Want to try it without photos and chat?", "Muslim Matching is free on iPhone, Android and in your browser.")}`,
+${ctaBand(p.key + "_alt_footer", "Check compatibility first, before her walī gets the call", `Muslim Matching is ${PLATFORM_FREE.charAt(0).toLowerCase() + PLATFORM_FREE.slice(1)}`)}`,
   }));
 
   const VS = [
@@ -357,13 +358,13 @@ ${ctaBand(p.key + "_alt_footer", "Want to try it without photos and chat?", "Mus
 <h3>The rating</h3>
 <p>On 19 December 2026 Muzz had 4.5 out of 5 from 56,189 ratings on the US App Store, and Salams 4.4 from 49,363. That's almost the same.</p>
 <h2>And if you want neither?</h2>
-<p>We make Muslim Matching. It has no photos, no chat and no swiping. You both answer five stages of questions in writing, and then the brother gets her walī's number. It's new and has far fewer people than these two, so you can use it next to one of them. See ${a("/muslim-marriage-app-no-photos/", "how it works without photos or chat")}.</p>
+<p>We make Muslim Matching. You never upload a photo, and there is no open chat and no calls. Matched users go through five guided written stages checked by AI before delivery, and then the brother receives her walī's number so attraction and chemistry are checked in person with her family. It's new and has far fewer people than these two, so you can use it next to one of them. See ${a("/muslim-marriage-app-no-photos/", "how it works without photos or chat")}.</p>
 <p>All apps in one table: ${a(CMP, "nine Muslim marriage apps compared")}.</p>
 ${method}</div>
 </section>
 <div class="mt-20"></div>
 ${faqBlock(VS, { heading: "Questions about Muzz and Salams" })}
-${ctaBand("muzz_salams_footer", "Want to try it without photos and chat?", "Muslim Matching is free on iPhone, Android and in your browser.")}`,
+${ctaBand("muzz_salams_footer", "Check compatibility first, before her walī gets the call", `Muslim Matching is ${PLATFORM_FREE.charAt(0).toLowerCase() + PLATFORM_FREE.slice(1)}`)}`,
   });
   return pages;
 }

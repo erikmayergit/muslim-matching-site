@@ -156,7 +156,7 @@ ${pageHero({
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about calculating Zakat" })}
-<div class="no-print">${ctaBand("zakat_calc_footer", "Purify your wealth and prepare for a blessed home", "Muslim Matching helps practising Muslims vet for marriage through five written stages with no photos and no private chat.")}</div>
+<div class="no-print">${ctaBand("zakat_calc_footer", "Check compatibility first before bringing a match to her walī", "Muslim Matching is the middle path: no photos, no open chat, five AI-checked written stages, and attraction checked last in person with her family.")}</div>
 
 <script>
 (function(){
@@ -372,7 +372,7 @@ ${pageHero({
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about nikah &amp; walimah budgets" })}
-<div class="no-print">${ctaBand("nikah_budget_footer", "Find a spouse who values simplicity and deen", "Muslim Matching puts wedding expectations, mahr and finances in writing before families meet. Free to start.")}</div>
+<div class="no-print">${ctaBand("nikah_budget_footer", "Align on mahr, finances and lifestyle before families meet", "No photos, no open chat, five AI-checked written stages starting with deal breakers, and her walī enters only after both confirm yes.")}</div>
 
 <script>
 (function(){
@@ -450,7 +450,7 @@ ${faqBlock(faq, { heading: "Questions about nikah &amp; walimah budgets" })}
 function buildCompatibilityCheck({ SITE, ORG_SCHEMA, articleSchema, faqSchema, breadcrumbSchema, pageHero, faqBlock, ctaBand }) {
   const path = "/islamic-marriage-compatibility-quiz/";
   const title = "Islamic Marriage Compatibility Check: 12 Deal Breakers";
-  const description = "Map your 12 Islamic marriage deal breakers (children, living with in-laws, hijra, work, polygyny, riba & timeline) and export a clean snapshot.";
+  const description = "Map your 12 Islamic marriage deal breakers (children, living with in-laws, hijra, work, polygyny, riba & timeline) and export a private snapshot.";
 
   const faq = [
     ["How is this different from the nikah readiness quiz?", `Our <a class="text-ultra underline" href="/nikah-readiness-quiz/">nikah readiness quiz</a> checks whether you are personally prepared for marriage across five pillars. This compatibility check maps your 12 concrete Stage-1 deal-breaker positions so you can spot mismatches immediately.`],
@@ -502,7 +502,7 @@ function buildCompatibilityCheck({ SITE, ORG_SCHEMA, articleSchema, faqSchema, b
 ${pageHero({
   eyebrow: "Free Browser Tool · Stage-1 Snapshot",
   h1: "Islamic marriage deal-breaker check",
-  lead: "Lock in your real stance across the 12 core deal breakers that decide whether a Muslim marriage works, then copy or print your private snapshot to compare with a serious match or walī.",
+  lead: "Lock in your real stance across the 12 core deal breakers that decide whether a Muslim marriage works, then copy or print your private snapshot to compare with a vetted match or walī.",
   spot: "",
 })}
 
@@ -542,7 +542,7 @@ ${pageHero({
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about marriage deal breakers" })}
-<div class="no-print">${ctaBand("compat_check_footer", "Test real compatibility in five written stages", "No photos, no private chat, 24-hour move clock, and her walī's number at stage 5. Free to start on Muslim Matching.")}</div>
+<div class="no-print">${ctaBand("compat_check_footer", "Check compatibility first. Leave attraction for in person, with her walī.", "No photos, no open chat, AI checks every written message before delivery on a 24-hour clock, and her walī's number unlocks only after both confirm yes.")}</div>
 
 <script>
 (function(){
