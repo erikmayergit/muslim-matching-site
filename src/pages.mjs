@@ -658,6 +658,7 @@ ${ctaBand("kw_nophoto_footer", "Start with who they are", "It's free on iPhone, 
   <li><strong>Lifestyle.</strong> Money, schooling, family visits, travel.</li>
   <li><strong>Next steps.</strong> The walī, the wedding and the timing.</li>
 </ol>`;
+  const HALAL_SET = [["/halal-dating-app/", "Halal dating apps"], ["/halal-dating-rules/", "Halal dating rules"], ["/halal-relationship-before-marriage/", "Halal relationship before marriage"], ["/talking-stage-in-islam/", "The talking stage"], ["/love-before-marriage-in-islam/", "Love before marriage"], ["/chaperone-in-islam/", "Chaperone in Islam"], ["/taaruf/", "Taaruf"], ["/how-to-propose-in-islam/", "How to propose"], ["/how-to-get-to-know-someone-for-marriage-in-islam/", "Getting to know someone"], ["/muslim-widow-marriage/", "Marrying again as a widow"], ["/is-texting-haram-before-marriage/", "Texting before marriage"], ["/is-it-haram-to-have-a-girlfriend/", "Girlfriends in Islam"], ["/how-to-talk-to-a-girl-in-islam/", "Talking to a girl"], ["/halal-way-to-find-a-spouse/", "Halal ways to find a spouse"], ["/muslim-marriage-app-no-photos/", "App without photos"], ["/free-muslim-marriage-app/", "Free marriage app"], ["/muslim-marriage-app-without-swiping/", "App without swiping"], ["/private-muslim-marriage-app/", "Private marriage app"]];
   const MORE_LIKE = (skip) => `<p>More about how it works: ${[
     ["/muslim-marriage-app-no-photos/", "an app without photos or chat"],
     ["/free-muslim-marriage-app/", "what is free"],
@@ -668,24 +669,23 @@ ${ctaBand("kw_nophoto_footer", "Start with who they are", "It's free on iPhone, 
   // 1. FREE
   const FREE_PATH = "/free-muslim-marriage-app/";
   const FAQ_FREE = [
-    ["Is there a free Muslim marriage app?", "Yes. On Muslim Matching you can browse, send 5 requests every 12 hours, do all five stages of questions and reach her walī without paying."],
+    ["Is there a free Muslim marriage app?", "Yes. On Muslim Matching you can browse, send 5 requests every 12 hours, and when someone accepts, do all five stages and reach her walī without paying. Seeing and accepting requests sent to you is part of Premium."],
     ["What does Premium add?", `Premium shows you who sent you a request and lets you accept it. It also gives you 25 requests every 12 hours. ${PRICE_LINE}`],
     ["Can sisters get Premium for free?", "Yes. Sisters who can't afford Premium can get it for free in the app."],
     ["Are there ads?", "No. There are no ads, and we don't sell your data."],
-    ["Do I need a card to start?", "No. You can sign up and use the free part without a card. You only pay if you choose Premium."],
   ];
   pages.push({
     path: FREE_PATH,
     title: "Free Muslim Marriage App: What You Get Without Paying",
     description: "Muslim Matching is a free Muslim marriage app. Browse, send 5 requests every 12 hours, do all five stages and reach her walī without paying.",
     schema: [APP_SCHEMA, articleSchema("A free Muslim marriage app", FREE_PATH, "2026-12-28"), faqSchema(FAQ_FREE), breadcrumbSchema("Free Muslim marriage app", FREE_PATH)],
-    body: `${pageHero({ eyebrow: "Free to use", h1: "A free Muslim marriage app", lead: "On Muslim Matching you can go all the way from the first request to her walī's number without paying. Premium is there if you want more, but you don't need it to get married.", spot: "kw_free_hero" })}
+    body: `${pageHero({ eyebrow: "Free to use", h1: "A free Muslim marriage app", lead: "Without paying, you can send requests, and when someone accepts, do all five stages and reach her walī's number. To see and accept requests sent to you, you need Premium.", spot: "kw_free_hero" })}
 <section class="wrap mt-16 grid lg:grid-cols-[1.4fr_1fr] gap-12 items-start">
   <div class="prose-page max-w-2xl min-w-0" data-reveal>${byline28}
 <h2>What is free</h2>
 <ul>
   <li>Making a profile and browsing everyone.</li>
-  <li>Sending 5 requests every 12 hours.</li>
+  <li>Sending 5 requests every 12 hours. When someone accepts yours, you match.</li>
   <li>All five stages of questions with every match.</li>
   <li>The last step: when you're both sure, the brother gets her walī's number.</li>
 </ul>
@@ -698,7 +698,8 @@ ${table(["Premium plan", "US price"], PLANS.map(([n, p]) => ({ name: n, cells: [
 ${FIVE_STAGES}
 <h2>Free, but not for everyone</h2>
 <p>There's no chat and nobody has a photo. If you want either, another app will suit you better. We're also new and small, so in some cities you'll find only a few people. Here is <a href="/is-muslim-matching-legit/">who runs Muslim Matching</a>.</p>
-${MORE_LIKE(FREE_PATH)}</div>
+${MORE_LIKE(FREE_PATH)}
+<p class="!text-sm">Getting to know someone the halal way: ${HALAL_SET.slice(0, 14).map(([p, t]) => `<a href="${p}">${t}</a>`).join(" · ")}</p></div>
   <div class="mx-auto w-full max-w-[290px] lg:sticky lg:top-24" data-reveal="2"><div class="phone">${IMG("01-browse", "Browsing profiles on Muslim Matching for free, with avatars instead of photos")}</div></div>
 </section>
 <div class="mt-20"></div>
@@ -752,7 +753,7 @@ ${ctaBand("kw_swipe_footer", "Read first, then ask", "It's free on iPhone, Andro
     ["Is there a private Muslim marriage app?", "Yes. On Muslim Matching nobody has a photo, so people from your masjid or work can't recognise your face. There's no chat, and the app asks for your country, not your city."],
     ["Can people I know find me?", "They can't see your face. They see an avatar and what you write. Leave out details that would give you away, like your job title or your street."],
     ["Does the app track where I am?", "No. It asks for your country only and doesn't use your location."],
-    ["Who sees my phone number?", "Nobody, until the end. When you're both sure, the brother gets her walī's number. Numbers and links in answers get blocked."],
+    ["Who sees my phone number?", "Nobody. The only number the app shares is her walī's, given to the brother at the end. Numbers and links in answers get blocked."],
     ["What happens to my data?", "Our database is in Ireland. We don't sell your data and there are no ads. You can delete your account in the settings at any time."],
   ];
   pages.push({
@@ -769,7 +770,7 @@ ${ctaBand("kw_swipe_footer", "Read first, then ask", "It's free on iPhone, Andro
 <p>The app asks for your country only. It doesn't use your location. To stay private, leave out details that would give you away, like your job title or your street.</p>
 <h2>No chat, no numbers</h2>
 <p>There's no chat and no calls. Matches answer five stages of questions in writing. Each answer is checked before it's sent, and phone numbers, links, flirting and plans to meet get blocked. No check catches everything, so you can report or block someone at any time.</p>
-<p>Numbers only come at the end. When you're both sure, the brother gets her walī's number.</p>
+<p>The only number the app ever shares is her walī's. The brother gets it when you're both sure.</p>
 <h2>Your data</h2>
 <p>Our database is in Ireland. We don't sell your data and there are no ads. An AI model checks what you write before others see it. It gets only the text, not your account. You can delete your account in the settings at any time. Our <a href="/privacy">privacy policy</a> has the details.</p>
 <h2>What we can't promise</h2>
@@ -781,6 +782,405 @@ ${MORE_LIKE(PRIV_PATH)}</div>
 ${faqBlock(FAQ_PRIV, { heading: "About a private Muslim marriage app" })}
 ${ctaBand("kw_private_footer", "Look for a spouse in private", "It's free on iPhone, Android and in your browser.")}`,
   });
+
+  // HALAL DATING AND "GETTING TO KNOW" PAGES (28 Dec 2026). Erik, 28 Dec: "maybe even 10 time more pages like
+  // these" and "a lot around halal dating or things like that". Topics from Google's own search suggestions.
+  // Store rule (Erik, 27 Dec): we may target "halal dating", but the app is never called a dating app.
+  // No Qur'an or hadith quotes here (GL-007: only from checked sources). Rulings stay general: "most scholars".
+  const G = (o) => {
+    pages.push({
+      path: o.path, title: o.title, description: o.desc,
+      schema: [APP_SCHEMA, articleSchema(o.h1, o.path, "2026-12-28"), faqSchema(o.faq), breadcrumbSchema(o.crumb, o.path)],
+      body: `${pageHero({ eyebrow: o.eyebrow, h1: o.h1, lead: o.lead, spot: o.spot + "_hero" })}
+<section class="wrap mt-16 grid lg:grid-cols-[1.4fr_1fr] gap-12 items-start">
+  <div class="prose-page max-w-2xl min-w-0" data-reveal>${byline28}
+${o.body}
+${o.app === false ? "" : `<h2>How Muslim Matching does it</h2>
+<p>Muslim Matching is a marriage app, not a dating app. Nobody has a photo, and there's no chat and no calls. Two people who both say yes answer five stages of questions in writing. When both are sure, the brother gets her walī's number. You can bring your walī or family in at any stage, and it's free to start.</p>`}
+<p>Read next: ${o.next.map(([p, t]) => `<a href="${p}">${t}</a>`).join(", ")}.</p>
+<p class="!text-sm">More on getting to know someone the halal way: ${HALAL_SET.filter(([p]) => p !== o.path).map(([p, t]) => `<a href="${p}">${t}</a>`).join(" · ")}</p></div>
+  <div class="mx-auto w-full max-w-[290px] lg:sticky lg:top-24" data-reveal="2"><div class="phone">${IMG(o.img, o.alt)}</div></div>
+</section>
+<div class="mt-20"></div>
+${faqBlock(o.faq, { heading: o.faqHeading })}
+${ctaBand(o.spot + "_footer", o.cta || "Get to know someone the halal way", "It's free on iPhone, Android and in your browser.")}`,
+    });
+  };
+  const ASK_SCHOLAR = `<p class="!text-sm">This page gives the view most scholars hold, in plain words. For your own case, ask a scholar you trust.</p>`;
+
+  G({ path: "/halal-dating-app/", crumb: "Halal dating app", spot: "kw_hdapp", eyebrow: "Halal dating app",
+    title: "Halal Dating App for Muslims: the Marriage Way",
+    desc: "Looking for a halal dating app? Muslim Matching is a marriage app: no photos, no chat, five stages of written questions, then her walī.",
+    h1: "Looking for a halal dating app?",
+    lead: "Most \"halal dating apps\" are dating apps with a crescent on top: photos, swipes and private chat. If you want to get married the halal way, you need something different. Here's what to look for.",
+    body: `<h2>What makes an app halal</h2>
+<p>No app is halal or haram by itself. What matters is what it makes you do. Most scholars say the problems are being alone with a stranger of the other gender (<a href="/glossary/khalwah/">khalwah</a>), loose talk, and a "relationship" with no plan to marry. So ask these questions about any app:</p>
+<ul>
+  <li><strong>Is the goal marriage?</strong> Or does the app make money from you staying single and chatting?</li>
+  <li><strong>Is there private chat?</strong> Private chat is where most people slip.</li>
+  <li><strong>Does the walī come in?</strong> And when: at the start, at the end, or never?</li>
+  <li><strong>Who sees your photos?</strong> Some apps blur them, some show everyone.</li>
+</ul>
+<h2>Dating apps and a marriage app</h2>
+${table(["", "Most \"halal dating\" apps", "Muslim Matching"], [
+  { name: "Photos", cells: ["Yes, sometimes blurred", "None. Everyone has an avatar."] },
+  { name: "Talking", cells: ["Private chat, often calls", "Set questions, answered in writing"] },
+  { name: "The walī", cells: ["Optional", "At the end of every match that goes ahead"] },
+  { name: "The goal", cells: ["Up to you", "A yes or no to marriage"] },
+], "Halal dating apps and Muslim Matching")}
+<p>The app names and sources are in our <a href="/compare-muslim-marriage-apps/">comparison of Muslim marriage apps</a>.</p>`,
+    faq: [
+      ["Is there a halal dating app?", "Dating with no plan to marry isn't halal, so no app can make it halal. What exists are marriage apps with limits. Muslim Matching has no photos and no chat, and it ends with her walī."],
+      ["Is Muslim Matching a dating app?", "No. It's a marriage app for Muslims aged 18 or older. You answer questions about marriage in writing, then the brother calls her walī."],
+      ["Is it free?", "You can browse, send 5 requests every 12 hours, and when someone accepts, do all five stages and reach her walī without paying. Seeing and accepting requests sent to you needs Premium."],
+      ["Are Muslim dating apps haram?", "Most scholars say the app isn't the issue; private chat, flirting and meeting alone are. An app without those, used for marriage, is a tool like a matchmaker."],
+    ],
+    faqHeading: "About halal dating apps", img: "01-browse", alt: "Browsing profiles on Muslim Matching, a marriage app with avatars instead of photos",
+    next: [["/halal-dating-rules/", "halal dating rules"], ["/halal-dating/", "what to do instead of halal dating"], ["/free-muslim-marriage-app/", "what is free on Muslim Matching"]] });
+
+  G({ path: "/halal-dating-rules/", crumb: "Halal dating rules", spot: "kw_hdrules", eyebrow: "The rules",
+    title: "Halal Dating Rules in Islam: 7 Limits Before Marriage",
+    desc: "Halal dating rules in plain words: a clear goal of marriage, no khalwah, the walī involved, modest talk and a time limit. What's allowed and what isn't.",
+    h1: "Halal dating rules: 7 limits before marriage",
+    lead: "\"Halal dating\" means getting to know someone for marriage within Islam's limits. Here are the rules most scholars agree on, in plain words.",
+    body: `${ASK_SCHOLAR}
+<h2>The 7 rules</h2>
+<ol>
+  <li><strong>Marriage is the goal.</strong> You talk to decide about marriage, not to pass time or have a "relationship".</li>
+  <li><strong>No being alone together.</strong> No <a href="/glossary/khalwah/">khalwah</a>: meet in public or with family.</li>
+  <li><strong>Her walī knows.</strong> Most schools say a woman needs her <a href="/blog/what-is-a-wali/">walī</a> for the nikah, so bring him in early.</li>
+  <li><strong>Talk with a purpose.</strong> Deen, family, money, children, where to live. No flirting.</li>
+  <li><strong>No touching.</strong> Not before the nikah.</li>
+  <li><strong>Lower your gaze.</strong> A look to decide about marriage (<a href="/glossary/nazrah/">nazrah</a>) is allowed. Staring at photos all night isn't the same thing.</li>
+  <li><strong>Keep it short.</strong> Decide in weeks, not years. Long "talking stages" bring <a href="/glossary/fitna/">fitna</a>.</li>
+</ol>
+<h2>What "halal dating" is not</h2>
+<p>It isn't a boyfriend or girlfriend with fewer sins. If there's no plan to marry, or the families can't know, it isn't halal by any name.</p>
+<h2>A simple test</h2>
+<p>Would you be happy for her walī to read every message? If not, change what you write.</p>`,
+    faq: [
+      ["What is halal dating?", "Getting to know someone for marriage within Islam's limits: a clear goal of marriage, no being alone together, modest talk, and her walī involved."],
+      ["Is halal dating allowed in Islam?", "Getting to know someone for marriage is allowed. Dating as a relationship with no plan to marry isn't, according to most scholars."],
+      ["Can we text if we want to get married?", "Many scholars allow talk with a purpose, with no flirting, and with her walī aware. See our page on texting before marriage."],
+      ["How long should halal dating last?", "As short as you can. Weeks to a few months is common. The longer it runs, the harder it gets to keep the limits."],
+    ],
+    faqHeading: "About halal dating rules", img: "game-map", alt: "The five stages of written questions in Muslim Matching",
+    next: [["/is-texting-haram-before-marriage/", "is texting haram before marriage?"], ["/talking-stage-in-islam/", "the talking stage in Islam"], ["/halal-dating-app/", "halal dating apps"]] });
+
+  G({ path: "/halal-relationship-before-marriage/", crumb: "Halal relationship before marriage", spot: "kw_hrel", eyebrow: "Before the nikah",
+    title: "Halal Relationship Before Marriage: What Islam Allows",
+    desc: "Can you have a halal relationship before marriage? What Islam allows: getting to know someone for nikah, with limits, the walī and a clear end.",
+    h1: "A halal relationship before marriage: what Islam allows",
+    lead: "In Islam the only halal relationship between a man and a woman who aren't mahram is marriage. Before that, you may get to know someone for marriage. Here's the difference.",
+    body: `${ASK_SCHOLAR}
+<h2>Relationship or getting to know?</h2>
+${table(["", "A \"relationship\"", "Getting to know for marriage"], [
+  { name: "Goal", cells: ["Being together", "A yes or no to nikah"] },
+  { name: "How long", cells: ["Open-ended", "Short, with a decision"] },
+  { name: "Family", cells: ["Often kept secret", "Her walī knows"] },
+  { name: "Being alone", cells: ["Normal", "Avoided"] },
+], "A relationship and getting to know someone for marriage")}
+<h2>What you can do before the nikah</h2>
+<p>Ask the big questions, meet without being alone, and make <a href="/blog/istikhara/">istikhāra</a>. The limits are in our <a href="/halal-dating-rules/">halal dating rules</a>.</p>
+<h2>When it becomes a halal relationship</h2>
+<p>At the nikah. Before that, an <a href="/halal-engagement-rules-in-islam/">engagement</a> is a promise, not a marriage, so the same limits still apply.</p>`,
+    faq: [
+      ["Is a halal relationship before marriage possible?", "Most scholars say the only halal relationship is marriage. Before it, getting to know someone for marriage is allowed, with limits."],
+      ["Is being engaged a halal relationship?", "An engagement is a promise to marry. Most scholars say the couple is still not allowed to be alone or touch until the nikah."],
+      ["Can we keep it secret from our families?", "Hiding it is a sign something is wrong. Her walī should know, and most schools need him for the nikah."],
+    ],
+    faqHeading: "About halal relationships before marriage", img: "game-answer", alt: "Answering a marriage question in writing on Muslim Matching",
+    next: [["/halal-dating-rules/", "halal dating rules"], ["/halal-engagement-rules-in-islam/", "engagement rules in Islam"], ["/love-before-marriage-in-islam/", "love before marriage in Islam"]] });
+
+  G({ path: "/talking-stage-in-islam/", crumb: "Talking stage in Islam", spot: "kw_talking", eyebrow: "The talking stage",
+    title: "The Talking Stage in Islam: Is It Haram? How to Keep It Halal",
+    desc: "Is the talking stage haram? What Islam allows when you talk to someone for marriage, how long it should last, and the questions to ask.",
+    h1: "The talking stage in Islam",
+    lead: "The \"talking stage\" is the time two people talk before they decide about marriage. In Islam it can be fine or it can go wrong. It depends on why you talk, how, and for how long.",
+    body: `${ASK_SCHOLAR}
+<h2>Is the talking stage haram?</h2>
+<p>Most scholars say talking to decide about marriage is allowed, if it has a purpose, stays modest, and her walī knows. It goes wrong when it turns into daily chatting with no end, flirting, or secret calls late at night.</p>
+<h2>How to keep it halal</h2>
+<ul>
+  <li><strong>Agree on the goal.</strong> You're both deciding about marriage.</li>
+  <li><strong>Start with the deal breakers.</strong> Children, where to live, polygyny, past marriages, the mahr.</li>
+  <li><strong>Let someone else read along.</strong> Her walī or a family member.</li>
+  <li><strong>Set an end date.</strong> A few weeks, then a yes or a no.</li>
+</ul>
+<h2>Questions for the talking stage</h2>
+<p>Start with our <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>, or make a list with the <a href="/nikah-question-generator/">marriage question generator</a>.</p>
+<h2>How long should it last?</h2>
+<p>As short as you can make it. Once the big questions are answered, the next step is the families, not more chatting.</p>`,
+    faq: [
+      ["Is the talking stage haram in Islam?", "Talking to decide about marriage is allowed by most scholars, with a purpose, modest words and her walī aware. Open-ended chatting and flirting are not."],
+      ["How long should the talking stage be?", "A few weeks is enough for most people. Answer the big questions, then move to the families."],
+      ["What should we talk about?", "Deen, family, money, children, where to live, the mahr and how the walī comes in."],
+    ],
+    faqHeading: "About the talking stage in Islam", img: "game-ask", alt: "Choosing marriage questions to ask on Muslim Matching",
+    next: [["/muslim-marriage-app-no-chat/", "an app with no chat"], ["/is-texting-haram-before-marriage/", "texting before marriage"], ["/how-to-get-to-know-someone-for-marriage-in-islam/", "getting to know someone for marriage"]] });
+
+  G({ path: "/love-before-marriage-in-islam/", crumb: "Love before marriage in Islam", spot: "kw_love", eyebrow: "Love and marriage",
+    title: "Love Before Marriage in Islam: Is a Love Marriage Allowed?",
+    desc: "Is love before marriage haram? Is a love marriage allowed in Islam? Feelings, actions and how to turn love into a halal nikah.",
+    h1: "Love before marriage in Islam",
+    lead: "Can Muslims fall in love before marriage? Is a love marriage allowed? Most scholars make one simple split: feelings are one thing, what you do with them is another.",
+    body: `${ASK_SCHOLAR}
+<h2>Feelings aren't a sin</h2>
+<p>You can't always choose who you like. Most scholars say a feeling you didn't seek isn't a sin. What counts is what you do next: chasing it in private, or taking it to marriage.</p>
+<h2>Is a love marriage allowed?</h2>
+<p>Yes. Marrying someone you like is allowed, and both must agree to the nikah. What isn't allowed is the haram on the way: a secret relationship, being alone together, touching.</p>
+<h2>How to turn it into a nikah</h2>
+<ol>
+  <li>Stop the private talk.</li>
+  <li>The brother goes to her <a href="/blog/what-is-a-wali/">walī</a>, or his family does. Our <a href="/wali-intro-template/">walī intro template</a> helps.</li>
+  <li>Both families ask their questions.</li>
+  <li>Make <a href="/blog/istikhara/">istikhāra</a>, then decide.</li>
+</ol>
+<h2>If the families say no</h2>
+<p>Listen to the reason first. If you think it's unfair, ask a scholar or an imam both sides respect to help.</p>`,
+    faq: [
+      ["Is love before marriage haram?", "Most scholars say feelings you didn't seek aren't a sin. A secret relationship, being alone together and touching are."],
+      ["Is a love marriage allowed in Islam?", "Yes. Both must agree to the nikah, and most schools need her walī. Liking each other is fine."],
+      ["Can a Muslim fall in love with a Christian?", `Feelings can happen to anyone. Who a Muslim may marry is a separate question. See <a class="text-ultra underline" href="/blog/can-a-muslim-marry-a-christian/">can a Muslim marry a Christian?</a>`],
+    ],
+    faqHeading: "About love before marriage in Islam", img: "game-wali", alt: "The walī step at the end of a match on Muslim Matching",
+    next: [["/how-to-propose-in-islam/", "how to propose in Islam"], ["/halal-relationship-before-marriage/", "a halal relationship before marriage"], ["/dua-for-marriage/", "dua for marriage"]] });
+
+  G({ path: "/chaperone-in-islam/", crumb: "Chaperone in Islam", spot: "kw_chaperone", eyebrow: "The third person",
+    title: "Chaperone in Islam: Who Can Be One and When You Need One",
+    desc: "What a chaperone is in Islam, who can be one (usually a mahram), and when you need one while getting to know someone for marriage.",
+    h1: "A chaperone in Islam",
+    lead: "When a man and a woman meet to decide about marriage, Islam says they shouldn't be alone. A chaperone is the third person who means you're never alone together.",
+    body: `${ASK_SCHOLAR}
+<h2>Why a chaperone</h2>
+<p>Most scholars say a man and a woman who aren't <a href="/blog/mahram/">mahram</a> to each other shouldn't be alone together (<a href="/glossary/khalwah/">khalwah</a>). A third person changes that.</p>
+<h2>Who can be the chaperone</h2>
+<ul>
+  <li>Her father, brother or another <a href="/blog/what-is-a-wali/">walī</a>.</li>
+  <li>Another mahram of hers, like an uncle.</li>
+  <li>Family from both sides, at a family meeting.</li>
+</ul>
+<p>Not sure who counts as mahram? Use our <a href="/mahram-checker/">mahram checker</a>.</p>
+<h2>What about online?</h2>
+<p>Being alone isn't only about a room. Late-night private chat can lead to the same things. Many families ask that a walī can read along, or that there's no private chat at all.</p>
+<h2>A first meeting with a chaperone</h2>
+<p>Pick a public place or a family home, keep it short, and bring your questions. Our guide to the <a href="/blog/first-meeting-for-marriage/">first meeting for marriage</a> has a list.</p>`,
+    faq: [
+      ["Do you need a chaperone to meet for marriage?", "Most scholars say yes, so the two aren't alone together. It's usually her walī or another mahram."],
+      ["Can a friend be a chaperone?", "Many scholars prefer a mahram or family member. Ask a scholar for your case."],
+      ["Do I need a chaperone online?", "Private chat can lead to the same problems as being alone. Let her walī read along, or use an app without private chat."],
+    ],
+    faqHeading: "About a chaperone in Islam", img: "05-safety", alt: "Safety on Muslim Matching: no private chat, report and block",
+    next: [["/halal-dating-rules/", "halal dating rules"], ["/blog/first-meeting-for-marriage/", "the first meeting for marriage"], ["/muslim-marriage-app-with-wali/", "an app with the walī built in"]] });
+
+  G({ path: "/taaruf/", crumb: "Taaruf", spot: "kw_taaruf", eyebrow: "Ta'āruf",
+    title: "Taaruf Meaning: How Ta'aruf for Marriage Works, Step by Step",
+    desc: "Taaruf (ta'āruf) means getting to know each other for marriage. What it means, the steps, the CV, the meeting, and how long it takes.",
+    h1: "Taaruf: getting to know each other for marriage",
+    lead: "Ta'āruf is an Arabic word for getting to know each other. In Indonesia, Malaysia and Singapore, \"taaruf\" means getting to know someone for marriage, with limits and with the family involved.",
+    body: `<h2>The steps of taaruf</h2>
+<ol>
+  <li><strong>The CV.</strong> Both write a short marriage CV: deen, family, education, work, what you're looking for. Our <a href="/blog/muslim-marriage-cv/">marriage CV maker</a> and <a href="/muslim-marriage-biodata-examples/">biodata examples</a> help.</li>
+  <li><strong>Through a go-between.</strong> A teacher, an ustadh or family passes the CVs on, so the two don't talk alone.</li>
+  <li><strong>Questions.</strong> Each side asks what matters to them.</li>
+  <li><strong>Seeing each other.</strong> A meeting, usually with family present, to decide (<a href="/glossary/nazrah/">nazrah</a>).</li>
+  <li><strong>The proposal.</strong> If both say yes, the <a href="/glossary/khitbah/">khitbah</a>, then the nikah.</li>
+</ol>
+<h2>How long does taaruf take?</h2>
+<p>Often a few weeks to a few months. Either side can say no at any step, without hard feelings.</p>
+<h2>Taaruf and dating</h2>
+<p>Dating has no end point and often no family. Taaruf has one goal, a yes or no to marriage, and the family is there from the start.</p>`,
+    faq: [
+      ["What does taaruf mean?", "Ta'āruf is Arabic for getting to know each other. In Southeast Asia it means getting to know someone for marriage, with limits and family involved."],
+      ["Is there a taaruf app?", "Several apps call themselves that. Muslim Matching follows the same idea: no photos, no chat, written questions, then the walī. The app is in Indonesian, English and six other languages."],
+      ["Can you see each other during taaruf?", "Yes. Seeing each other to decide is allowed (the nazrah), as long as you aren't alone. Usually family is there."],
+    ],
+    faqHeading: "About taaruf", img: "03-full-profile", alt: "A Muslim Matching profile that works like a taaruf CV: deen, roots and goals",
+    next: [["/blog/muslim-marriage-cv/", "make a marriage CV"], ["/glossary/khitbah/", "khitbah, the proposal"], ["/how-to-get-to-know-someone-for-marriage-in-islam/", "getting to know someone for marriage"]] });
+
+  G({ path: "/how-to-propose-in-islam/", crumb: "How to propose in Islam", spot: "kw_propose", eyebrow: "The proposal",
+    title: "How to Propose in Islam: the Islamic Way, Step by Step",
+    desc: "How to propose in Islam, for brothers and sisters: who to ask, what to say to her walī, and what happens after a yes.",
+    h1: "How to propose in Islam",
+    lead: "In Islam a proposal (khitbah) usually goes to the family, not to the person alone. Here's how to do it as a brother, and how a sister can do it too.",
+    body: `<h2>For brothers: propose to her walī</h2>
+<ol>
+  <li><strong>Find out who her walī is.</strong> Usually her father. See <a href="/blog/what-is-a-wali/">what a walī is</a>.</li>
+  <li><strong>Make contact.</strong> Call him, or ask your father or an imam to. Our <a href="/wali-intro-template/">walī intro template</a> gives you the words.</li>
+  <li><strong>Tell him who you are.</strong> Your deen, family, work and plans. Bring a <a href="/blog/muslim-marriage-cv/">marriage CV</a>.</li>
+  <li><strong>Expect questions.</strong> Here are the <a href="/muslim-marriage-questions-for-wali/">questions a walī often asks</a>.</li>
+  <li><strong>Give them time.</strong> They will ask about you and make istikhāra.</li>
+</ol>
+<h2>For sisters: you can propose too</h2>
+<p>A woman may let a man know she's interested, through her walī or someone she trusts. Khadījah, may Allah be pleased with her, sent word to the Prophet ﷺ that she wished to marry him.</p>
+<h2>After a yes</h2>
+<p>The families agree on the <a href="/blog/mahr-islam/">mahr</a>, the date and the <a href="/nikah-nama-conditions-builder/">conditions</a>. An engagement is a promise, so the <a href="/halal-engagement-rules-in-islam/">engagement rules</a> still apply until the nikah.</p>`,
+    faq: [
+      ["How do you propose to a girl the Islamic way?", "Go to her walī, usually her father, yourself or through your family or an imam. Tell him who you are and that you want to marry her."],
+      ["Can a woman propose to a man in Islam?", "Yes. She can let him know through her walī or someone she trusts. Khadījah, may Allah be pleased with her, did so with the Prophet ﷺ."],
+      ["Do I need a ring to propose?", "No. A ring is a custom, not part of the Islamic proposal."],
+    ],
+    faqHeading: "About proposing in Islam", img: "game-wali", alt: "On Muslim Matching the brother gets her walī's number when both are sure",
+    next: [["/questions-to-ask-her-wali/", "questions to ask her walī"], ["/halal-engagement-rules-in-islam/", "engagement rules"], ["/nikah-checklist/", "the nikah checklist"]] });
+
+  G({ path: "/how-to-get-to-know-someone-for-marriage-in-islam/", crumb: "Getting to know someone for marriage", spot: "kw_gettoknow", eyebrow: "Before you say yes",
+    title: "How to Get to Know Someone for Marriage in Islam",
+    desc: "How to get to know someone before marriage in Islam: who to ask about the person, what to ask, and the red flags to watch for.",
+    h1: "How to get to know someone for marriage in Islam",
+    lead: "You can't marry a stranger, and you can't date. So how do you get to know someone for marriage in Islam? With clear questions, the family and a time limit.",
+    body: `<h2>Ask around before you say yes</h2>
+<p>What someone writes about themselves is only half the picture. The other half comes from people who know the person.</p>
+<ul>
+  <li><strong>The imam or a teacher.</strong> How does the person practise, and how do others see them?</li>
+  <li><strong>Friends and colleagues.</strong> Honest, reliable, kind under stress?</li>
+  <li><strong>Family.</strong> How does the person treat parents and siblings?</li>
+  <li><strong>Past marriages.</strong> If there was one, ask kindly what happened.</li>
+</ul>
+<h2>What to ask the people you ask</h2>
+<p>Keep it to facts: prayer, work, debts, temper, how the person treats family. Islam allows this kind of asking for marriage, and the people asked should answer honestly.</p>
+<h2>Ask the person too</h2>
+<p>Start with the deal breakers. Here are <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>. For how long to keep talking, see <a href="/talking-stage-in-islam/">the talking stage in Islam</a>.</p>
+<h2>Red flags</h2>
+<p>Pushing to keep it secret, avoiding the walī, or asking for money. More in our <a href="/muslim-marriage-red-flags/">list of marriage red flags</a>.</p>`,
+    faq: [
+      ["How do you get to know someone before marriage in Islam?", "Ask direct questions about the big things, ask people who know the person, meet with family present, and keep it short."],
+      ["Is it allowed to ask others about someone for marriage?", "Yes. Most scholars say asking about a possible spouse is allowed, and people should answer honestly about things that matter for the marriage."],
+      ["What questions should I ask?", "Start with deal breakers: children, where to live, polygyny, past marriages and the mahr. Then deen, roles at home and money."],
+    ],
+    faqHeading: "About getting to know someone for marriage", img: "game-notes", alt: "Private notes on a match's written answers in Muslim Matching",
+    next: [["/talking-stage-in-islam/", "the talking stage in Islam"], ["/taaruf/", "taaruf"], ["/islamic-marriage-compatibility-quiz/", "the deal-breaker check"]] });
+
+  G({ path: "/muslim-widow-marriage/", crumb: "Muslim widow marriage", spot: "kw_widow", eyebrow: "Marrying again",
+    title: "Muslim Widow Marriage: Remarrying After Your Spouse Dies",
+    desc: "Remarriage for Muslim widows and widowers: the iddah, what Islam says, how to talk about children and the past, and a marriage app without photos.",
+    h1: "Marrying again as a Muslim widow or widower",
+    lead: "Losing a spouse is hard, and thinking about marriage again can feel strange. Islam allows it and many companions of the Prophet ﷺ remarried. Here's what to know.",
+    body: `<h2>The iddah first</h2>
+<p>A widow waits an <a href="/glossary/iddah/">iddah</a> before she can marry again: four months and ten days, or until she gives birth if she's pregnant. Our <a href="/iddah-calculator/">iddah calculator</a> works out the date.</p>
+<h2>What to talk about early</h2>
+<ul>
+  <li><strong>Children.</strong> Who they live with, and how a new spouse fits in.</li>
+  <li><strong>The late spouse's family.</strong> How close you stay.</li>
+  <li><strong>Money and inheritance.</strong> What belongs to the children.</li>
+  <li><strong>Where to live.</strong> Your home, or a new one.</li>
+</ul>
+<h2>Her walī</h2>
+<p>A widow still has a walī in most schools, usually her father or brother. She has more say than a woman marrying for the first time, and her clear yes is needed.</p>
+<h2>On Muslim Matching</h2>
+<p>The first stage of questions covers past marriages and children, so it comes up early, not months in. More for sisters in <a href="/remarriage-for-muslim-women/">remarriage for Muslim women</a>.</p>`,
+    faq: [
+      ["Can a Muslim widow remarry?", "Yes. After her iddah of four months and ten days, she may marry again. Many women companions did."],
+      ["Does a widow need a walī to remarry?", "Most schools say yes, though her own clear yes is required and her say carries more weight."],
+      ["Can widowers use Muslim Matching?", "Yes. It's for any Muslim aged 18 or older looking for marriage."],
+    ],
+    faqHeading: "About remarrying as a widow or widower", img: "game-map", alt: "The first stage of questions on Muslim Matching covers children and past marriages",
+    next: [["/remarriage-for-muslim-women/", "remarriage for Muslim women"], ["/muslim-marriage-app-for-single-parents/", "for single parents"], ["/iddah-calculator/", "the iddah calculator"]] });
+
+  G({ path: "/is-texting-haram-before-marriage/", crumb: "Is texting haram before marriage?", spot: "kw_texting", eyebrow: "Texting",
+    title: "Is Texting Haram Before Marriage? Texting a Girl or Boy in Islam",
+    desc: "Is it haram to text a girl you want to marry? What most scholars say about texting the opposite gender, and how to keep it halal.",
+    h1: "Is texting haram before marriage?",
+    lead: "Is it haram to text a girl or a boy? Most scholars say it depends on why you text and what you write. Here's the line, in plain words.",
+    body: `${ASK_SCHOLAR}
+<h2>When texting is allowed</h2>
+<p>Most scholars allow messages that have a real need: work, study, or deciding about marriage. The words stay modest, and the chat could be read by her walī without shame.</p>
+<h2>When it isn't</h2>
+<ul>
+  <li>Chatting for fun with no plan to marry.</li>
+  <li>Flirting, compliments about looks, "good night" messages.</li>
+  <li>Secret chats her family can't know about.</li>
+  <li>Late-night talk that you'd never have in front of others.</li>
+</ul>
+<h2>Texting a girl you want to marry</h2>
+<p>Keep it short and to the point, and tell her walī early. Better still, go to him first. Our <a href="/wali-intro-template/">walī intro template</a> gives you the words.</p>
+<h2>Without texting at all</h2>
+<p>Some people want no private chat, so nothing can slip. That's why Muslim Matching has <a href="/muslim-marriage-app-no-chat/">no chat</a>: you answer set questions in writing, and phone numbers, links and flirting get blocked.</p>`,
+    faq: [
+      ["Is it haram to text a girl you want to marry?", "Most scholars allow messages about marriage if they're modest and her walī knows. Flirting and secret chats aren't allowed."],
+      ["Can her walī read our messages?", "That's a good test. If you wouldn't want him to read it, don't send it."],
+    ],
+    faqHeading: "About texting before marriage", img: "05-safety", alt: "On Muslim Matching answers are checked and numbers, links and flirting are blocked",
+    next: [["/talking-stage-in-islam/", "the talking stage"], ["/how-to-talk-to-a-girl-in-islam/", "how to talk to a girl in Islam"], ["/halal-dating-rules/", "halal dating rules"]] });
+
+  G({ path: "/is-it-haram-to-have-a-girlfriend/", crumb: "Is it haram to have a girlfriend?", spot: "kw_girlfriend", eyebrow: "Girlfriends and boyfriends",
+    title: "Is It Haram to Have a Girlfriend or Boyfriend in Islam?",
+    desc: "Is it haram to have a girlfriend, even without touching? What most scholars say, why, and what to do if you want to marry her.",
+    h1: "Is it haram to have a girlfriend in Islam?",
+    lead: "Most scholars say yes: a girlfriend or boyfriend relationship is haram, even without touching. But if you like someone, there's a halal way forward.",
+    body: `${ASK_SCHOLAR}
+<h2>Why it's haram</h2>
+<p>Islam allows one kind of relationship between a man and a woman who aren't mahram: marriage. A girlfriend or boyfriend is a relationship without the nikah, so most scholars count it as haram, even with no touching and no zina. Being alone together and loose talk lead to more.</p>
+<h2>"But we don't do anything"</h2>
+<p>The relationship itself is the problem, not only the touching. Secret calls and messages bring <a href="/glossary/fitna/">fitna</a>, and hearts get tied without any rights or duties.</p>
+<h2>If you're in one now</h2>
+<ol>
+  <li>Make tawbah, and stop the private contact.</li>
+  <li>If you want to marry, go to her walī. See <a href="/how-to-propose-in-islam/">how to propose in Islam</a>.</li>
+  <li>If marriage isn't possible yet, end it kindly and wait.</li>
+</ol>
+<h2>Too young to marry?</h2>
+<p>Then it's too early for a relationship. Fast, keep busy, and talk to someone you trust. Muslim Matching is only for people aged 18 or older.</p>`,
+    faq: [
+      ["Is it haram to have a girlfriend without touching?", "Most scholars say yes. The relationship outside marriage is the problem, not only the touching."],
+      ["Is it haram to have a boyfriend in Islam?", "The same rule applies to both. Most scholars say it's haram."],
+      ["What if I want to marry my girlfriend?", "Stop the private contact and go to her walī with a proposal. Only the nikah makes the relationship halal."],
+    ],
+    faqHeading: "About girlfriends and boyfriends in Islam", img: "game-wali", alt: "The walī step on Muslim Matching",
+    next: [["/love-before-marriage-in-islam/", "love before marriage"], ["/how-to-propose-in-islam/", "how to propose in Islam"], ["/halal-relationship-before-marriage/", "a halal relationship before marriage"]] });
+
+  G({ path: "/how-to-talk-to-a-girl-in-islam/", crumb: "How to talk to a girl in Islam", spot: "kw_talkgirl", eyebrow: "For brothers",
+    title: "How to Talk to a Girl in Islam (When You Want to Marry Her)",
+    desc: "Can you talk to a girl in Islam? How to talk to a Muslim girl you want to marry: through her walī, with purpose and with haya.",
+    h1: "How to talk to a girl in Islam",
+    lead: "Can you talk to a girl in Islam? For a real need, yes, with modesty. If you want to marry her, the halal way starts with her family.",
+    body: `${ASK_SCHOLAR}
+<h2>Talking with a need</h2>
+<p>Most scholars allow talk between men and women for a real need: work, study, buying and selling, or marriage. Keep it short, polite and without flirting, and lower your gaze.</p>
+<h2>If you want to marry her</h2>
+<ol>
+  <li>Don't start a private chat. Ask a sister, your mother or an imam to find out if she's open to marriage.</li>
+  <li>Contact her <a href="/blog/what-is-a-wali/">walī</a>. Our <a href="/wali-intro-template/">walī intro template</a> helps.</li>
+  <li>Talk with a purpose, with family around. Here are <a href="/blog/questions-to-ask-before-marriage-islam/">questions to ask</a>.</li>
+</ol>
+<h2>What sisters notice</h2>
+<p>A brother who goes to her family shows he's serious about marriage. One who hides it, or pushes for photos and calls, shows the opposite. Read <a href="/blog/is-he-serious-about-marriage/">how to tell if he's serious</a>.</p>`,
+    faq: [
+      ["Can I talk to a girl in Islam?", "Yes, for a real need such as work, study or marriage, with modest words and no flirting."],
+      ["Is it haram to talk to a girl as a friend?", "Most scholars advise against friendships with the opposite gender with no need, because they lead to fitna."],
+      ["How do I tell a Muslim girl I want to marry her?", "Through her walī or her family, not in a private message. Our walī intro template gives you the words."],
+    ],
+    faqHeading: "About talking to a girl in Islam", img: "game-ask", alt: "Asking set marriage questions on Muslim Matching instead of chatting",
+    next: [["/how-to-propose-in-islam/", "how to propose in Islam"], ["/is-texting-haram-before-marriage/", "is texting haram before marriage?"], ["/muslim-marriage-app-for-brothers/", "Muslim Matching for brothers"]] });
+
+  G({ path: "/halal-way-to-find-a-spouse/", crumb: "Halal way to find a spouse", spot: "kw_findspouse", eyebrow: "Finding a spouse",
+    title: "The Halal Way to Find a Spouse: 6 Ways That Work",
+    desc: "Is there a halal way to date? Six halal ways to find a husband or wife: family, the masjid, friends, matchmakers, events and marriage apps.",
+    h1: "The halal way to find a spouse",
+    lead: "Is there a halal way to date? Not as dating, but there are many halal ways to find a husband or wife. Here are six that work, and what to watch for in each.",
+    body: `<h2>Six halal ways</h2>
+${table(["Way", "Good for", "Watch for"], [
+  { name: "Family", cells: ["People they know well", "A small circle"] },
+  { name: "The masjid and imam", cells: ["A good word about someone", "Busy imams"] },
+  { name: "Friends", cells: ["Honest opinions", "Awkwardness if it fails"] },
+  { name: "A matchmaker", cells: ["Someone does the search for you", "Cost and their judgement. See <a href=\"/blog/free-matchmakers/\">free matchmakers</a>"] },
+  { name: "Marriage events", cells: ["Meeting many in one day", "Few events in many cities"] },
+  { name: "A marriage app", cells: ["A big pool beyond your city", "Photos and private chat on most apps"] },
+], "Six halal ways to find a spouse")}
+<h2>Whatever way you choose</h2>
+<ul>
+  <li>Know what you're looking for. The <a href="/islamic-marriage-compatibility-quiz/">deal-breaker check</a> helps.</li>
+  <li>Keep it short and focused on marriage.</li>
+  <li>Bring in the <a href="/blog/what-is-a-wali/">walī</a> and the families early.</li>
+  <li>Make <a href="/blog/istikhara/">istikhāra</a>.</li>
+</ul>
+<p>More for each side: <a href="/blog/how-to-find-a-muslim-husband/">how to find a Muslim husband</a> and <a href="/blog/how-to-find-a-muslim-wife/">how to find a Muslim wife</a>.</p>`,
+    faq: [
+      ["Is there a halal way to date?", "Dating as a relationship isn't halal, but getting to know someone for marriage is, with limits and the walī involved."],
+      ["What is the best halal way to find a spouse?", "Usually a mix: family and friends, the masjid, and a marriage app to reach beyond your city."],
+      ["Are marriage apps a halal way?", "An app is a tool. One without photos and private chat, ending with the walī, keeps you within the limits."],
+    ],
+    faqHeading: "About finding a spouse the halal way", img: "02-matches", alt: "Matches on Muslim Matching, each one heading for a yes or no to marriage",
+    next: [["/halal-dating-app/", "halal dating apps"], ["/halal-matchmaking-service/", "halal matchmaking"], ["/taaruf/", "taaruf"]] });
 
   // IS IT LEGIT (19 Dec 2026): AI answers asked about our name mixed us up with other apps or did
   // not know us. Never name those apps here: only the comparison page may name other apps.
