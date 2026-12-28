@@ -52,10 +52,10 @@
   @media (min-width: 1024px) {
     .hero { --gh: 200px; }
     .hero-copy { padding-top: 124px; padding-bottom: calc(var(--gh) + 24px); }
-    .hero-art { height: 600px; max-width: none; margin: 0; align-self: end; }
-    .hero-sun { width: 360px; height: 360px; left: -30px; bottom: calc(var(--gh) * .3); }
-    .hero-couple { height: 430px; left: 0; }
-    .hero-phone { width: 262px; top: 0; right: 6px; }
+    .hero-art { height: auto; min-height: 640px; max-width: none; margin: 0; align-self: stretch; }
+    .hero-sun { width: 400px; height: 400px; left: -40px; bottom: calc(var(--gh) * .3); }
+    .hero-couple { height: 500px; left: -10px; }
+    .hero-phone { width: 300px; top: 104px; right: 0; }
   }
   /* Very large screens: the whole page grows, so it does not sit small in the middle. */
   @media (min-width: 1800px) { html { zoom: 1.15; } }
