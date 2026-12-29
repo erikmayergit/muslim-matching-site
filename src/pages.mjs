@@ -346,8 +346,8 @@ const web = row({
 const LANGS = ["English", "العربية", "اردو", "Türkçe", "Bahasa Indonesia", "Français", "Español", "Deutsch"];
 const langs = `<section class="py-16 sm:py-20" aria-label="Languages">
   <div class="wrap">
-    ${sectionHead("In your language", "Available in eight languages")}
-    <div class="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-3" data-reveal>${LANGS.map((l) => `<span class="card !rounded-full px-5 py-2.5 font-display text-lg font-bold tracking-tight">${l}</span>`).join("")}</div>
+    ${sectionHead("In your language", "Use it in your own language")}
+    <div class="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-3" data-reveal>${LANGS.map((l) => `<span class="card !rounded-full px-5 py-2.5 font-display text-lg font-bold tracking-tight">${l}</span>`).join("")}<span class="pill !text-base !px-5 !py-2.5">More languages on the way</span></div>
   </div>
 </section>`;
 
