@@ -205,7 +205,7 @@ const broke = `<section class="pt-6 pb-16 sm:pt-10 sm:pb-24">
       </div>
     </div>
     <div class="mt-12 sm:mt-16 max-w-2xl border-l-4 border-sun pl-5" data-reveal>
-      <p class="text-[15px] sm:text-base leading-relaxed text-ink/70">The Prophet ﷺ said that when a man marries, he has fulfilled half of the religion. That is why compatibility comes first and her walī’s contact unlocks before attraction is checked.</p>
+      <p class="text-[15px] sm:text-base leading-relaxed text-ink/70">The Prophet ﷺ said that when a man marries, he has fulfilled half of the religion.</p>
       <p class="mt-2 text-xs text-ink/45">Mishkat al-Masabih 3096, graded sound by al-Albani (Sahih al-Targhib 1916).</p>
     </div>
   </div>
@@ -306,15 +306,15 @@ const invite = row({
   visual: phoneStage("invite", "The app page for someone you already met: make an invite link and walk the five stages together", null, null, { g: true, s: "s4", tilt: "3deg" }),
 });
 
-const safety = row({
-  eyebrow: "Protection &amp; AI check",
-  title: "No photos. No open chat. AI checks every written message before delivery.",
-  h: "h2",
-  alt: true,
-  body: `<p class="lead mt-5 max-w-lg">We do not ask you to trust a promise. We removed photo uploads, open chat and calls from the app, and every written submission is screened by automated rules and AI before the other person ever sees it.</p>`,
-  points: ["AI checks every written message before delivery and blocks flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive.", "You never upload a photo, so no picture of your face exists on the app to screenshot or save.", "Report or block any profile at any time. Reporting blocks the other person immediately.", "Only people aged 18 or older can join. Zero ads and no tracking inside the app."],
-  visual: phoneStage("safety", "The report and block menu on a profile", null, null, { g: true, s: "s2", tilt: "2deg" }),
-}).replace("</div>\n    <div class=\"min-w-0", `<a href="/safety/" class="btn-ghost mt-7">Read how protection &amp; AI checks work ${arrowIcon}</a></div>\n    <div class="min-w-0`);
+// Short form (Erik, 29 Dec 2026: "ok on both"): one line and a link; the full list of what AI blocks stays in the five stages.
+const safety = `<section class="py-10 sm:py-12 bg-alt">
+  <div class="wrap">
+    <div class="card flex flex-col gap-5 p-6 sm:p-8 md:flex-row md:items-center md:justify-between" data-reveal>
+      <div class="min-w-0"><p class="eyebrow">Protection &amp; AI check</p><h2 class="h-row mt-3 !text-2xl sm:!text-3xl">No photos. No open chat. AI checks every written message before delivery.</h2></div>
+      <a href="/safety/" class="btn-ghost shrink-0">Read how protection &amp; AI checks work ${arrowIcon}</a>
+    </div>
+  </div>
+</section>`;
 
 const wali = `<section class="py-16 sm:py-20">
   <div class="wrap">
@@ -426,7 +426,6 @@ ${broke}
 ${story()}
 ${rounds}
 ${sides}
-${chatTrap}
 ${invite}
 ${safety}
 ${wali}
