@@ -306,7 +306,7 @@ export function ctaBand(spot, heading = "Check compatibility first, before her w
     </div>
     <div class="relative hidden lg:block w-[300px] h-[400px] mr-6" aria-hidden="true">
       <div class="sun" style="left:-10px;right:-10px;bottom:92px;aspect-ratio:1"></div>
-      <img src="/assets/garden/couple-flowers.webp" alt="" width="675" height="1019" loading="lazy" decoding="async" class="absolute bottom-[34px] left-1/2 h-[380px] w-auto max-w-none -translate-x-1/2" />
+      <img src="/assets/garden/couple-flowers.webp" alt="" width="679" height="1017" loading="lazy" decoding="async" class="absolute bottom-[34px] left-1/2 h-[380px] w-auto max-w-none -translate-x-1/2" />
     </div>
   </div>
 </section>`;
