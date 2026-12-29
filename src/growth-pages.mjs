@@ -1491,7 +1491,7 @@ function buildGlossaryHub(helpers) {
 </section>
 
 <div class="mt-16"></div>
-${ctaBand("glossary_footer", "Put these principles into practice", "Muslim Matching has no photos and no chat. Five stages of written questions, then her walī steps in. Free.")}`;
+${ctaBand("glossary_footer", "Put these principles into practice", "Muslim Matching has no photos and no chat. Five stages of written questions, then her walī’s contact unlocks. Free.")}`;
 
   return {
     path,

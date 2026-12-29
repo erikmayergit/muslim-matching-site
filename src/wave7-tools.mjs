@@ -372,7 +372,7 @@ ${pageHero({
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about nikah &amp; walimah budgets" })}
-<div class="no-print">${ctaBand("nikah_budget_footer", "Align on mahr, finances and lifestyle before families meet", "No photos, no open chat, five AI-checked written stages starting with deal breakers, and her walī enters only after both confirm yes.")}</div>
+<div class="no-print">${ctaBand("nikah_budget_footer", "Align on mahr, finances and lifestyle before families meet", "No photos, no open chat, five AI-checked written stages starting with deal breakers, and her walī’s contact unlocks only after both confirm yes.")}</div>
 
 <script>
 (function(){

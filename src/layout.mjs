@@ -96,7 +96,7 @@ export function footer() {
   <div class="wrap grid gap-10 grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_0.8fr]">
     <div class="col-span-2 md:col-span-4 lg:col-span-1 max-w-sm">
       <a href="/" class="flex items-center gap-2.5"><img src="/assets/logo.png" alt="" width="34" height="34" class="h-[34px] w-auto rounded-lg" /><span class="font-display font-bold text-[17px] tracking-tight">${BRAND}</span></a>
-      <p class="mt-4 text-sm leading-relaxed text-ink/55">The middle path between photo dating apps and cold calls to a stranger's father. You never upload a photo, there is no open chat, AI checks every written message before delivery, and her walī enters only after both say yes.</p>
+      <p class="mt-4 text-sm leading-relaxed text-ink/55">The middle path between photo dating apps and cold calls to a stranger's father. You never upload a photo, there is no open chat, AI checks every written message before delivery, and her walī’s contact unlocks only after both say yes.</p>
       <div class="mt-6">${storeButtons("footer")}</div>
     </div>
     ${col("The app", [
@@ -186,7 +186,7 @@ export const CTA_SCRIPT = `<script>
   document.querySelectorAll("[data-share]").forEach(function(b){
     b.addEventListener("click",function(){
       var url=location.origin+location.pathname+"?utm_source=share&utm_medium=wali_page";
-      var text="Have a look at Muslim Matching. No photos, no open chat, AI checks every written message before delivery, and her walī enters only after both confirm yes.";
+      var text="Have a look at Muslim Matching. No photos, no open chat, AI checks every written message before delivery, and her walī’s contact unlocks only after both confirm yes.";
       if(navigator.share){navigator.share({title:document.title,text:text,url:url}).catch(function(){});}
       else{window.open("https://wa.me/?text="+encodeURIComponent(text+" "+url),"_blank","noopener");}
     });

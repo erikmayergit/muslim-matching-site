@@ -135,7 +135,7 @@ Meals required: 30 | Per day: $12.00 | Total: $360.00</div>
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about Fidyah and Kaffarah in Islam" })}
-<div class="no-print">${ctaBand("fidyah_footer", "Looking for marriage? Check compatibility first.", "Muslim Matching is the middle path: no photos, no open chat, five AI-checked written stages, and her walī enters only after both confirm yes.")}</div>
+<div class="no-print">${ctaBand("fidyah_footer", "Looking for marriage? Check compatibility first.", "Muslim Matching is the middle path: no photos, no open chat, five AI-checked written stages, and her walī’s contact unlocks only after both confirm yes.")}</div>
 
 <script>
 (function(){

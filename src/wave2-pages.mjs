@@ -355,7 +355,7 @@ export const WAVE2_GLOSSARY_TERMS = [
     faq: [
       ["Can a couple meet in a public cafe without a mahram?", "Scholars note that even in a public place, sitting privately together for romantic conversation still opens the door to fitna. Bringing her walī or a mahram nearby keeps the meeting dignified and clear."],
       ["Is talking to a prospect during khitbah allowed?", `Yes, for the genuine purpose of assessing marriage compatibility, modestly and with her walī informed. See our guide on <a class="text-ultra underline" href="/glossary/khitbah/">khitbah (Islamic engagement)</a> and <a class="text-ultra underline" href="/halal-dating/">what to do instead of halal dating</a>.`],
-      ["Why does Muslim Matching have no private chat?", "Because private chat is where months go by and attachment builds before deal breakers are even checked. Five stages of written questions get you to a clear yes or no before her walī steps in."],
+      ["Why does Muslim Matching have no private chat?", "Because private chat is where months go by and attachment builds before deal breakers are even checked. Five stages of written questions get you to a clear yes or no before her walī’s contact unlocks."],
     ],
     related: [
       ["/glossary/fitna/", "Fitna meaning"],

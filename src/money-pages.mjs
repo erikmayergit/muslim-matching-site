@@ -389,7 +389,7 @@ function buildPages(IOS_LIVE) {
   <li>Also see: <a href="/muslim-marriage-app-no-chat/">no-chat marriage app</a> · <a href="/muslim-marriage-app-canada/">Canada</a> · <a href="/muslim-marriage-app-australia/">Australia</a> · <a href="/nikah-readiness-quiz/">nikah readiness quiz</a>.</li>
 </ul>`,
       faq: [
-        ["Can a walī create an account on Muslim Matching for his daughter?", "Accounts belong to the single Muslim looking to marry (18+). The sister completes the five written stages herself, and her walī steps in at stage 5 when the brother receives his phone number to continue off the app."],
+        ["Can a walī create an account on Muslim Matching for his daughter?", "Accounts belong to the single Muslim looking to marry (18+). The sister completes the five written stages herself, and her walī’s contact unlocks after stage 5, when the brother receives his phone number to continue off the app."],
         ["Does a brother ever see the sister's personal phone number?", "No. Phone numbers, links and off-app meet-up plans are blocked inside the written answers, and at stage 5 only her walī's name and phone number are shared."],
         ["What if a revert sister does not have a Muslim father to act as walī?", `Many scholars explain that a trusted local imam or masjid leader may serve as her walī; confirm with a scholar or imam you trust. Read our dedicated guide on <a class="text-ultra underline" href="/muslim-marriage-app-for-reverts/">Muslim Matching for reverts and new Muslims</a>.`],
       ],
@@ -832,7 +832,7 @@ function buildPages(IOS_LIVE) {
       <tr><th scope="row">Guarding the gaze</th><td>Constant feed of non-mahram photos</td><td>Zero photos; drawn eyeless avatars only</td></tr>
       <tr><th scope="row">Time efficiency</th><td>Weeks of texting before checking deal breakers</td><td>Stage 1 covers deal breakers immediately on a 24h clock</td></tr>
       <tr><th scope="row">Walī involvement</th><td>Often delayed or avoided</td><td>Built-in Stage 5 reveal of her walī's phone number</td></tr>
-      <tr><th scope="row">Honour &amp; clarity</th><td>Ambiguous talking stages</td><td>AI-checked written Q&amp;A, then her walī enters</td></tr>
+      <tr><th scope="row">Honour &amp; clarity</th><td>Ambiguous talking stages</td><td>AI-checked written Q&amp;A, then her walī’s contact unlocks</td></tr>
     </tbody>
   </table>
 </div>

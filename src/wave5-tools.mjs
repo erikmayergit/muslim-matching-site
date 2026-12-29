@@ -182,7 +182,7 @@ ${pageHero({
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about preparing for nikah" })}
-${ctaBand("nikah_checklist_footer", "Check compatibility in writing before families meet", "Muslim Matching is the middle path: no photos, no open chat, five AI-checked written stages, and her walī enters only after both confirm yes.")}
+${ctaBand("nikah_checklist_footer", "Check compatibility in writing before families meet", "Muslim Matching is the middle path: no photos, no open chat, five AI-checked written stages, and her walī’s contact unlocks only after both confirm yes.")}
 
 <script>
 (function(){

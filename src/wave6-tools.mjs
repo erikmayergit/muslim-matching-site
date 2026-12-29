@@ -190,7 +190,7 @@ ${pageHero({
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about nikah nama conditions" })}
-<div class="no-print">${ctaBand("nikah_conditions_footer", "Settle every deal breaker in writing before her walī gets the call", "Muslim Matching is the middle path: no photos, no open chat, five AI-checked written stages, and her walī enters only after both confirm yes.")}</div>
+<div class="no-print">${ctaBand("nikah_conditions_footer", "Settle every deal breaker in writing before her walī gets the call", "Muslim Matching is the middle path: no photos, no open chat, five AI-checked written stages, and her walī’s contact unlocks only after both confirm yes.")}</div>
 
 <script>
 (function(){

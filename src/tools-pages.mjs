@@ -134,7 +134,7 @@ function buildMahrCalculator({ SITE, ORG_SCHEMA, articleSchema, faqSchema, bread
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about calculating mahr" })}
-${ctaBand("mahr_calc_footer", "Settle mahr and deal breakers in Stage 1, before her walī gets the call", "Muslim Matching is the middle path: no photos, no open chat, AI checks every written message before delivery, and her walī enters only after both say yes.")}
+${ctaBand("mahr_calc_footer", "Settle mahr and deal breakers in Stage 1, before her walī gets the call", "Muslim Matching is the middle path: no photos, no open chat, AI checks every written message before delivery, and her walī’s contact unlocks only after both say yes.")}
 
 <script>
 (function(){
@@ -316,7 +316,7 @@ function buildNikahQuiz({ SITE, ORG_SCHEMA, articleSchema, faqSchema, breadcrumb
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about nikah readiness" })}
-${ctaBand("nikah_quiz_footer", "Check compatibility first, leave attraction for in person with her walī", "No photos, no open chat, five AI-checked written stages starting with deal breakers, and her walī enters only after both say yes.")}
+${ctaBand("nikah_quiz_footer", "Check compatibility first, leave attraction for in person with her walī", "No photos, no open chat, five AI-checked written stages starting with deal breakers, and her walī’s contact unlocks only after both say yes.")}
 
 <script>
 (function(){
