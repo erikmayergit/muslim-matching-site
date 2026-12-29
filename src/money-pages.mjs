@@ -220,7 +220,7 @@ function buildPages(IOS_LIVE) {
       faq: [
         ["Is Muslim Matching only for people over 30?", "No. Muslim Matching is open to practising Muslims aged 18 and over, and you can set age and core preferences. Singles in their 30s and 40s often prefer it because it eliminates the talking stage."],
         ["How do we check physical attraction if there are no photos?", "Profiles show a drawn eyeless avatar built from real look facts (height, build, covering or beard) so there are no surprises, and attraction is assessed properly in person during the chaperoned meeting with her walī."],
-        ["Can I use Muslim Matching on iPhone, Android and web?", IOS_LIVE ? "Yes. It works on iPhone via the App Store, on Android via Google Play, and in any browser at app.muslim-matching.com in 8 languages." : "Yes. It works on Android via Google Play and on iPhone and desktop via the web app at app.muslim-matching.com in 8 languages."],
+        ["Can I use Muslim Matching on iPhone, Android and web?", IOS_LIVE ? "Yes. It works on iPhone via the App Store, on Android via Google Play, and in any browser at app.muslim-matching.com in many languages." : "Yes. It works on Android via Google Play and on iPhone and desktop via the web app at app.muslim-matching.com in many languages."],
       ],
       ctaSub,
     },
@@ -414,7 +414,7 @@ function buildPages(IOS_LIVE) {
 <h2>Why Canadian Muslims want a structured alternative to photo apps</h2>
 <p>According to the 2021 Statistics Canada Census, <strong>1,775,715 Muslims</strong> live in Canada (4.9% of the population), led by Greater Toronto (626,010), Montréal (365,670), Ottawa-Gatineau (114,780), Vancouver (110,645), Calgary (100,825) and Edmonton (86,120). Across both English-speaking and French-speaking Canadian Muslim communities, practising singles often struggle with photo privacy and months wasted in open chat. See our full <a href="/blog/muslim-population-canada/">Muslim population in Canada breakdown</a>.</p>
 <ul>
-  <li><strong>Available in English, French, Arabic &amp; Urdu:</strong> Muslim Matching runs in 8 languages with one-tap bio translation, making it easy for bilingual Canadian families across Ontario, Quebec and Alberta.</li>
+  <li><strong>Available in English, French, Arabic &amp; Urdu:</strong> Muslim Matching runs in many languages with one-tap bio translation, making it easy for bilingual Canadian families across Ontario, Quebec and Alberta.</li>
   <li><strong>Built for inter-city clarity:</strong> before two families arrange flights between Toronto, Calgary or Montréal, both sides answer five written stages on relocation, work, children, prayer and <a href="/mahr-calculator/">mahr</a>.</li>
   <li><strong>No photos and no private chat:</strong> every profile uses an eyeless avatar and every written answer is checked before sending.</li>
 </ul>
@@ -444,7 +444,7 @@ function buildPages(IOS_LIVE) {
   <li>Also see: <a href="/muslim-marriage-app-usa/">Muslim marriage app USA</a> and <a href="/muslim-marriage-app-uk/">Muslim marriage app UK</a>.</li>
 </ul>`,
       faq: [
-        ["Does Muslim Matching support French for Muslims in Quebec and Montréal?", "Yes. Muslim Matching works in 8 languages including French, English, Arabic and Urdu, and member bios include one-tap translation."],
+        ["Does Muslim Matching support French for Muslims in Quebec and Montréal?", "Yes. Muslim Matching works in many languages, including French, English, Arabic and Urdu, and member bios include one-tap translation."],
         ["Can Canadian Muslims match with practising spouses in the US or UK?", "Yes. Profiles show country of residence and Stage 1 (Deal breakers) covers relocation and hijra upfront so both sides agree early."],
         ["Is Muslim Matching free to use in Canada?", "Browsing, sending 5 requests every 12 hours, completing all five written stages on a mutual match and reaching her walī's number are free. Premium is optional."],
       ],
@@ -685,16 +685,16 @@ function buildPages(IOS_LIVE) {
       crumb: "Muslim marriage app Europe",
       faqHeading: "Questions about Muslim marriage in Europe",
       spot: "money_europe",
-      eyebrow: "European Muslims · 8 Languages",
-      title: "Muslim Marriage App in Europe: Halal, Wali-Led & 8 Languages",
-      desc: "Halal Muslim marriage app for European Muslims in France, Germany, Netherlands, Belgium, Sweden, Austria, Switzerland & Ireland. No photos, 8 languages.",
+      eyebrow: "European Muslims · Many Languages",
+      title: "Muslim Marriage App in Europe: Halal, Wali-Led & Many Languages",
+      desc: "Halal Muslim marriage app for European Muslims in France, Germany, Netherlands, Belgium, Sweden, Austria, Switzerland & Ireland. No photos, many languages.",
       h1: "A halal Muslim marriage app built for European Muslims",
-      lead: "Whether you live in Paris, Berlin, Frankfurt, Amsterdam, Brussels, Stockholm, Munich, Vienna, Zurich or Dublin, Muslim Matching lets you vet seriously in 8 languages with no photos, no chat and your walī at the end.",
+      lead: "Whether you live in Paris, Berlin, Frankfurt, Amsterdam, Brussels, Stockholm, Munich, Vienna, Zurich or Dublin, Muslim Matching lets you vet seriously in many languages with no photos, no chat and your walī at the end.",
       img1: "01-browse",
       alt1: "Browsing European Muslim profiles on Muslim Matching without photos",
       img2: "game-map",
       alt2: "Five-stage written vetting map on Muslim Matching for European Muslims",
-      introAnswer: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a free-to-start halal marriage app available across Europe on ${platforms} in 8 languages (English, French, German, Turkish, Arabic, Urdu, Indonesian and Spanish). Instead of looks-first photo browsing or endless private chat, matches complete five structured written stages starting with deal breakers before the brother receives her walī's phone number. Updated ${UPDATED_HUMAN}.</p>`,
+      introAnswer: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a free-to-start halal marriage app available across Europe on ${platforms} in many languages (including English, French, German, Turkish, Arabic, Urdu, Indonesian and Spanish). Instead of looks-first photo browsing or endless private chat, matches complete five structured written stages starting with deal breakers before the brother receives her walī's phone number. Updated ${UPDATED_HUMAN}.</p>`,
       sections: `
 <h2>Why European Muslims struggle on mainstream apps</h2>
 <p>Muslims across Western and Central Europe often navigate cross-border searches, language differences between generations, and dating-style apps that feel out of step with Islamic family values. Muslim Matching focuses on practising singles across Europe who want structured written clarity before involving families.</p>
@@ -705,14 +705,14 @@ function buildPages(IOS_LIVE) {
 </ul>
 
 <h2>How Muslim Matching works across Europe</h2>
-<p>Muslim Matching supports European singles in 8 languages (English, French, German, Turkish, Arabic, Urdu, Indonesian and Spanish) while putting cross-border relocation and family deal breakers into Stage 1, protecting local privacy with eyeless avatars, and handing off to her walī after Stage 5.</p>
+<p>Muslim Matching supports European singles in many languages (including English, French, German, Turkish, Arabic, Urdu, Indonesian and Spanish) while putting cross-border relocation and family deal breakers into Stage 1, protecting local privacy with eyeless avatars, and handing off to her walī after Stage 5.</p>
 <p class="!mt-2 !mb-1 !text-xs !text-ink/60 sm:hidden">Swipe sideways to see all columns →</p>
 <div class="cmp-wrap" tabindex="0" role="region" aria-label="Muslim Matching features for European Muslims">
   <table class="cmp cmp-3">
     <caption class="sr-only">Muslim Matching features for European Muslims</caption>
     <thead><tr><th scope="col">Need in Europe</th><th scope="col">Typical photo-chat apps</th><th scope="col">Muslim Matching</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Languages</th><td>Mostly English-only prompts</td><td>8 languages including French, German, Turkish &amp; Arabic</td></tr>
+      <tr><th scope="row">Languages</th><td>Mostly English-only prompts</td><td>many languages, including French, German, Turkish &amp; Arabic</td></tr>
       <tr><th scope="row">Relocation / country</th><td>Left vague for months of chat</td><td>Asked directly in Stage 1 deal breakers</td></tr>
       <tr><th scope="row">Community privacy</th><td>Photos visible to local acquaintances</td><td>Zero photos; drawn eyeless avatars only</td></tr>
       <tr><th scope="row">Walī involvement</th><td>Often awkward to introduce late</td><td>Built-in Stage 5 handoff to her walī's number</td></tr>
@@ -732,7 +732,7 @@ function buildPages(IOS_LIVE) {
   <li><a href="/muslim-population-world/">World Muslim population hub</a> · <a href="/glossary/">Islamic marriage glossary</a></li>
 </ul>`,
       faq: [
-        ["Which European languages does Muslim Matching support?", "Muslim Matching supports 8 languages: English, French, German, Turkish, Arabic, Urdu, Indonesian and Spanish."],
+        ["Which European languages does Muslim Matching support?", "Muslim Matching supports many languages, including English, French, German, Turkish, Arabic, Urdu, Indonesian and Spanish."],
         ["Can I match with Muslims in neighbouring European countries?", "Yes. You can filter and match across borders, and Stage 1 deal breakers let both people clarify relocation and living arrangements right at the start."],
         ["Does a masjid nikah count as a legal marriage in Europe?", "In most European countries (including France, Germany, the Netherlands, Belgium, Austria and Switzerland), a civil marriage at the municipality is legally required separately from or prior to a religious nikah. Always check your local municipal law."],
       ],
@@ -1044,7 +1044,7 @@ function buildPages(IOS_LIVE) {
       alt1: "Modest eyeless profiles on Muslim Matching for Muslims across the UAE, Saudi Arabia and GCC",
       img2: "game-wali",
       alt2: "Wali phone number handoff in Muslim Matching respecting Middle Eastern family traditions",
-      introAnswer: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a free-to-start halal marriage app available across the UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain, Jordan and Egypt on ${platforms} in 8 languages including Arabic, English, Urdu and Turkish. It uses eyeless avatars with zero profile photos, no private chat, five written vetting stages, and hands over to her walī once both confirm yes. Updated ${UPDATED_HUMAN}.</p>`,
+      introAnswer: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a free-to-start halal marriage app available across the UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain, Jordan and Egypt on ${platforms} in many languages, including Arabic, English, Urdu and Turkish. It uses eyeless avatars with zero profile photos, no private chat, five written vetting stages, and hands over to her walī once both confirm yes. Updated ${UPDATED_HUMAN}.</p>`,
       sections: `
 <h2>Why GCC &amp; Middle East residents prefer no-photo, walī-led vetting</h2>
 <p>Across the Gulf and Middle East, family honour, community privacy and expat mobility make public selfie-based dating apps unacceptable for most practising families. Muslim Matching keeps profiles modest and photo-free while letting both sides check relocation, family expectations and <a href="/blog/mahr-islam/">mahr</a> clearly in writing.</p>
@@ -1082,7 +1082,7 @@ function buildPages(IOS_LIVE) {
   <li><a href="/wali-intro-template/">Walī introduction message builder</a> · <a href="/mahram-checker/">Islamic mahram checker</a></li>
 </ul>`,
       faq: [
-        ["Is Muslim Matching available in Arabic?", "Yes. Muslim Matching works in 8 languages: Arabic, English, Urdu, Turkish, Indonesian, French, Spanish and German."],
+        ["Is Muslim Matching available in Arabic?", "Yes. Muslim Matching works in many languages, including Arabic, English, Urdu, Turkish, Indonesian, French, Spanish and German."],
         ["Can expats in Dubai, Riyadh or Doha match with Muslims in the UK, US or home countries?", "Yes. You can filter by location and background, and Stage 1 deal breakers immediately clarify relocation and long-term living plans."],
         ["Are profile photos ever shown on Muslim Matching?", "No. Nobody uploads face photos on Muslim Matching. Every member uses a drawn, eyeless avatar, and families arrange offline meetings once both people confirm yes at Stage 5."],
       ],

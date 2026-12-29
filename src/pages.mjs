@@ -1612,7 +1612,7 @@ ${ctaBand(o.spot + "_footer", o.cta || "Check compatibility first, before her wa
   <li><strong>Her walī’s contact unlocks after both say yes.</strong> Only then does the brother receive her walī's phone number.</li>
 </ul>
 <h2>Who it is for</h2>
-<p>Muslim Matching is for practising Muslims aged 18 or older, born Muslim or revert, in 8 languages on ${IOS_LIVE ? "iPhone, Android and the web" : "Android and in your browser (including iPhone)"}. If you want open chat or face photos first, this app is not built for that.</p>
+<p>Muslim Matching is for practising Muslims aged 18 or older, born Muslim or revert, in many languages on ${IOS_LIVE ? "iPhone, Android and the web" : "Android and in your browser (including iPhone)"}. If you want open chat or face photos first, this app is not built for that.</p>
 ${linkDirectory("Explore guides and tools", [
   ["By background &amp; role", [
     ["For brothers", "/for-brothers/"],

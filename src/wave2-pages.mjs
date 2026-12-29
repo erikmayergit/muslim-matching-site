@@ -178,7 +178,7 @@ function buildWorldPopulationHub(helpers) {
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about the world Muslim population" })}
-${ctaBand("world_pop_footer", "Looking for a practising spouse anywhere in the world?", "Muslim Matching works in 8 languages with no photos and no chat. Answer five stages of real questions, then involve her walī. Free.")}
+${ctaBand("world_pop_footer", "Looking for a practising spouse anywhere in the world?", "Muslim Matching works in many languages with no photos and no chat. Answer five stages of real questions, then involve her walī. Free.")}
 
 <script>
 (function(){

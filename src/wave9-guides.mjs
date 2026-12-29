@@ -75,7 +75,7 @@ const GUIDES = [
     h1: "A halal Muslim marriage app for Pakistani, Indian and Bangladeshi families",
     lead: "Static WhatsApp rishta PDFs list degrees and family height while hiding real deen practice, in-law expectations and deal breakers. Muslim Matching combines family-respectful privacy with five written vetting stages in English and Urdu before her walī speaks to him.",
     spot: "money_south_asia",
-    body: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a halal Muslim marriage app used by practising Pakistani, Indian and Bangladeshi Muslims across the UK, USA, Canada, Australia, the Gulf and South Asia. It runs in 8 languages including English and Urdu, uses zero face photos and zero private chat, settles deal breakers like living with in-laws and mahr in five written stages, and ends by giving the brother her walī's phone number after Stage 5.</p>
+    body: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a halal Muslim marriage app used by practising Pakistani, Indian and Bangladeshi Muslims across the UK, USA, Canada, Australia, the Gulf and South Asia. It runs in many languages, including English and Urdu, uses zero face photos and zero private chat, settles deal breakers like living with in-laws and mahr in five written stages, and ends by giving the brother her walī's phone number after Stage 5.</p>
 <h2>Fixing what fails in traditional rishta groups and photo-first apps</h2>
 <p>Muslim Matching gives Desi families the honour of a traditional <a href="/glossary/rishta/">rishta</a> without circulating a sister's photos across dozens of WhatsApp groups or leaving singles alone in unsupervised chat apps.</p>
 <ul>

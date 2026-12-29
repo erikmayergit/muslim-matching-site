@@ -272,7 +272,7 @@ export function rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSch
 <h2>What people want to change, and where to go</h2>
 <ul>
   <li><strong>You want to start for free.</strong> Half Our Deen has no trial. Muslim Matching is free to browse, send 5 requests every 12 hours and do all five stages.</li>
-  <li><strong>You live far from the events.</strong> Most of them are in the US. Muslim Matching works in 8 languages on ${IOS_LIVE ? "iPhone, Android and the web" : "Android and in your browser (including iPhone)"}.</li>
+  <li><strong>You live far from the events.</strong> Most of them are in the US. Muslim Matching works in many languages on ${IOS_LIVE ? "iPhone, Android and the web" : "Android and in your browser (including iPhone)"}.</li>
   <li><strong>You like the deal breaker questions.</strong> So do we. On Half Our Deen you put five on your profile. On Muslim Matching the whole first stage is deal breakers, with each side picking 3 questions for the other to answer in writing.</li>
   <li><strong>You want more people.</strong> ${a("/muzz-vs-salams/", "Muzz and Salams")} are the two big ones.</li>
 </ul>
