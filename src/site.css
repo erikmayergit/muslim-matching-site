@@ -119,8 +119,8 @@
 
   /* Phone frame, as in the store pictures */
   .phone { @apply relative bg-white overflow-hidden; border-radius: 2.4rem; border: 8px solid #08080a; box-shadow: 0 0 0 1.5px #55565e, 0 0 0 3.5px #a9abb5, 0 0 0 4.5px #6b6d77, 0 34px 60px -18px rgba(10, 10, 42, .55), 0 12px 24px rgba(10, 10, 42, .22); }
-  .phone::before { content: ""; position: absolute; z-index: 2; top: 9px; left: 50%; transform: translateX(-50%); width: 30%; height: 18px; border-radius: 999px; background: #08080a; }
-  .phone img { padding-top: 24px; background: #fff; }
+  /* The new app pages draw their own top notch. */
+  .phone img { padding-top: 0; background: #fff; }
   .phone.np img { padding-top: 0; }
   .float-card { @apply absolute bg-white rounded-2xl p-3; box-shadow: 0 18px 34px -8px rgba(10, 10, 42, .4), 0 4px 10px rgba(10, 10, 42, .15); }
   .float-card img { @apply block w-full h-auto; }

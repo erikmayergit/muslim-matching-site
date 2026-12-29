@@ -44,9 +44,11 @@ import {
   breadcrumbSchema, arrowIcon, appStoreUrl, playUrl, webAppUrl, sparkles, heroGlow,
 } from "./layout.mjs";
 
+// Old picture names point at the pages of the new app design (final pass, 29 Dec 2026).
+const NEW_SCREEN = { "01-browse": "browse", "02-matches": "matches", "03-full-profile": "profile", "04-avatar": "nos", "05-safety": "safety", "06-features": "order", "game-answer": "answer", "game-ask": "pick", "game-map": "map", "game-notes": "notes", "game-rate": "read", "game-round-done": "round", "game-wali": "wali" };
 const IMG = (name, alt, cls = "", eager = false) =>
-  `<img src="/assets/screens/${name}.webp" alt="${esc(alt)}" width="620" height="${name.startsWith("game-") ? 1344 : 1210}" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" class="block w-full h-auto ${cls}" />`;
-// Real app pages of 21 Dec 2026 (the captures behind the live store pictures), 660 x 1434.
+  `<img src="/assets/garden/${NEW_SCREEN[name] || name}.webp" alt="${esc(alt)}" width="660" height="1434" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" class="block w-full h-auto ${cls}" />`;
+// Pages of the new app design (final pass, 29 Dec 2026; made by its shoot.mjs), 660 x 1434.
 const GIMG = (name, alt, eager = false) =>
   `<img src="/assets/garden/${name}.webp" alt="${esc(alt)}" width="660" height="1434" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" class="block w-full h-auto" />`;
 const PIECE = (name, alt) => `<img src="/assets/pieces/${name}.webp" alt="${esc(alt)}" loading="lazy" decoding="async" />`;
@@ -157,10 +159,18 @@ const FACTS = [
   ["1st", "compatibility", "Stage 1 puts deal breakers on the table immediately: polygyny, hijra, children, living with in-laws, work and home, and the mahr."],
   ["Last", "attraction &amp; walī", "Her walī's number is shared only after both say yes. Attraction and chemistry are checked in person with her family."],
 ];
-const facts = `<div class="wrap py-10 sm:py-14" data-reveal>
-  <div class="card grid grid-cols-2 lg:grid-cols-4 overflow-hidden">
-  ${FACTS.map(([n, l, d], i) => `<div class="p-4 sm:p-7 border-line ${i > 1 ? "border-t lg:border-t-0" : ""} ${i % 2 ? "border-l" : ""} ${i === 2 ? "lg:border-l" : ""}"><p class="font-display font-bold leading-none text-ultra text-4xl sm:text-5xl" style="letter-spacing:-0.04em">${n}</p><p class="mt-3 font-display font-bold text-lg tracking-tight">${l}</p><p class="mt-1.5 text-sm leading-relaxed text-ink/60">${d}</p></div>`).join("\n  ")}
-  </div>
+const STEPS3 = [
+  ["matches", "s1", "Match", "No photos. When you both send a request, it is a match.", "The matches list in the app"],
+  ["read", "s2", "Vet", "Five stages of written questions. You rate each answer in private.", "Reading a written answer in the app and rating it"],
+  ["wali", "s4", "Connect", "Both say yes, and her walī’s contact unlocks. You write to him.", "The app page that shows her walī’s contact after both said yes"],
+];
+const facts = `<div class="wrap py-10 sm:py-14">
+  <ol class="grid gap-4 sm:gap-5 md:grid-cols-3">
+  ${STEPS3.map(([img, sl, w, d, alt], i) => `<li class="card overflow-hidden !p-0 flex md:block" data-reveal="${i + 1}">
+    <div class="stage ${sl} !rounded-none shrink-0 w-[128px] h-[150px] md:w-auto md:h-[250px]"><div class="absolute left-1/2 top-4 md:top-7 w-[96px] md:w-[190px] -translate-x-1/2"><div class="phone np">${GIMG(img, alt)}</div></div></div>
+    <div class="p-5 md:p-7 flex flex-col justify-center"><div class="flex items-center gap-3"><span class="num" aria-hidden="true">${i + 1}</span><h2 class="font-display font-bold text-ink text-3xl md:text-4xl" style="letter-spacing:-0.04em">${w}</h2></div><p class="mt-3 text-[15px] md:text-base leading-relaxed text-ink/70">${d}</p></div>
+  </li>`).join("\n  ")}
+  </ol>
 </div>`;
 
 // The three paths (locked strategy, 25 Dec): two broken orders, then ours. The order lists under each
@@ -190,7 +200,7 @@ const broke = `<section class="pt-6 pb-16 sm:pt-10 sm:pb-24">
       <div class="grad rounded-3xl p-7 flex flex-col lg:-my-4 lg:py-11" style="box-shadow:0 30px 60px -28px rgba(30,63,245,.7)" data-reveal="3">
         <p><span class="pill">Path 3 · The middle path</span></p>
         <h3 class="mt-4 flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight text-white"><img src="/assets/logo.png" alt="" width="34" height="34" class="h-[34px] w-auto rounded-lg bg-white p-0.5" />${BRAND}</h3>
-        ${order(["Deal breakers first", "Five guided written stages", "Both say yes", "Her walī steps in", "Attraction and chemistry, in person"], true)}
+        ${order(["Deal breakers first", "Five guided written stages", "Both say yes", "Her walī’s contact unlocks", "Attraction and chemistry, in person"], true)}
         <p class="mt-5 text-[15px] leading-relaxed text-white/90">Compatibility comes first so nobody wastes months. Attraction and chemistry come last, in person, with her walī involved. No photos and no open chat. Matched users communicate only through guided written stages checked by AI before messages go out, and her walī enters only after both confirm yes.</p>
       </div>
     </div>
@@ -203,8 +213,8 @@ const broke = `<section class="pt-6 pb-16 sm:pt-10 sm:pb-24">
 
 const STORY = [
   ["browse", "Browse", "Browse without photos", "You never upload a photo. Profiles show a drawn, eyeless figure built from real details (covering or beard, height, build, hair and skin), paired with deen, family, roots and background. Send up to 5 requests every 12 hours for free.", "following", "What she follows", "-3deg", true],
-  ["02-matches", "Match", "When both send a request, it is a match", "No stranger can message you out of nowhere. When both people send each other a request, it is a match and full profiles open.", null, null, "3deg", false],
-  ["game-ask", "Five stages", "Five guided written stages checked by AI", "You move through five stages in order: deal breakers, worldview, marriage views, lifestyle and next steps. In each round, you pick 3 questions for your match to answer in writing (from our list or your own), and your match picks 3 for you. You never answer your own questions. Rate each answer privately as good, neutral or bad on a 24-hour clock. Before any written message is delivered, AI checks it and blocks flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive.", null, null, "-3deg", false],
+  ["matches", "Match", "When both send a request, it is a match", "No stranger can message you out of nowhere. When both people send each other a request, it is a match and full profiles open.", null, null, "3deg", false],
+  ["pick", "Five stages", "Five guided written stages checked by AI", "You move through five stages in order: deal breakers, worldview, marriage views, lifestyle and next steps. In each round, you pick 3 questions for your match to answer in writing (from our list or your own), and your match picks 3 for you. You never answer your own questions. Rate each answer privately as good, neutral or bad on a 24-hour clock. Before any written message is delivered, AI checks it and blocks flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive.", null, null, "-3deg", false],
   ["wali", "The walī", "Her walī enters only after both say yes", "After stage 5, both sides review their notes and decide. Only when both say yes does the brother receive her walī's name and phone number. Compatibility is settled, and attraction and chemistry are checked in person with her family.", null, null, "3deg", true],
 ];
 const waliCard = `<div class="flex items-center gap-3"><span class="inline-flex w-10 h-10 rounded-full items-center justify-center text-white text-lg shrink-0" style="background:#1E3FF5">&#10003;</span><div><div class="font-semibold text-[15px]">Stage 5 done, you're both sure</div><div class="text-[13px] text-ink/50">Over to her walī</div></div></div>`;
@@ -226,7 +236,7 @@ ${STORY.map(([img, badge, t, d, piece, alt, r, g], i) =>
     body: `<p class="lead mt-5 max-w-lg">${d}</p>`,
     flip: i % 2 === 1,
     alt: false,
-    visual: phoneStage(img, t, piece, alt, { g, s: "s" + (i + 1), tilt: i % 2 ? "-3deg" : "3deg", cardTilt: r, card: i % 2 ? "right-4 bottom-8 w-[64%]" : "left-4 bottom-8 w-[64%]" }),
+    visual: phoneStage(img, t, null, null, { g: true, s: "s" + (i + 1), tilt: i % 2 ? "-3deg" : "3deg", cardTilt: r, card: i % 2 ? "right-4 bottom-8 w-[64%]" : "left-4 bottom-8 w-[64%]" }),
   }).replace('class="py-14 sm:py-16 "', 'class="py-8 sm:py-10"'),
 ).join("\n")}
 ${ctaRow(spot, "Ready to start? It's free.")}`;
@@ -283,9 +293,8 @@ const chatTrap = row({
   h: "h2",
   alt: true,
   body: `<p class="lead mt-5 max-w-lg">Open chat runs marriage backwards. Texting every day builds attachment before deal breakers come up, and even when a walī sits in a chat room, a blank text box leaves most practising Muslims unsure what to ask or how to vet.</p>
-      <p class="lead mt-4 max-w-lg">In ${BRAND}, matched users communicate only inside guided written Q&amp;A. Before any message goes out, AI checks it and blocks flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive.</p>
-      <div class="card mt-6 max-w-lg !p-5"><p class="text-[11px] font-bold uppercase tracking-wider text-rose">Blocked before delivery</p><ul class="mt-2.5 flex flex-wrap gap-1.5">${["flirting", "phone numbers", "social handles", "links", "plans to meet"].map((t) => `<li class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold" style="background:#FDECF1;color:#B0244F">${xMark.replace('width="14" height="14"', 'width="11" height="11"')}${t}</li>`).join("")}</ul></div>`,
-  visual: phoneStage("read", "Reading a written answer to a guided question and rating it, instead of open chat", null, null, { g: true, s: "s3", tilt: "-3deg"  }),
+      <p class="lead mt-4 max-w-lg">In ${BRAND}, matched users communicate only inside guided written Q&amp;A. Before any message goes out, AI checks it and blocks flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive.</p>`,
+  visual: phoneStage("checked", "The app page that shows a message held back before it is sent, because it has a social handle and a plan to meet", null, null, { g: true, s: "s3", tilt: "-3deg" }),
 });
 
 const invite = row({
@@ -294,14 +303,7 @@ const invite = row({
   h: "h2",
   flip: true,
   body: `<p class="lead mt-5 max-w-lg">If you met a prospect through family, at the masjid or at a wedding, you can still use the five stages. Share a vetting link so both sides go through the same AI-checked written questions together, without open texting or awkward small talk.</p>`,
-  visual: appWindow("muslim-matching.com/v/••••••", `<div class="bg-sunk p-6 sm:p-10">
-      <div class="mx-auto max-w-sm card p-6">
-        <p class="text-xs font-medium text-ink/45">Invite</p>
-        <p class="mt-1 font-display text-2xl font-bold tracking-tight">Join Yusuf's vetting</p>
-        <p class="mt-2 text-sm text-ink/55">Five stages of AI-checked written questions. No open chat.</p>
-        <div class="mt-5 rounded-xl bg-ultra py-3 text-center text-sm font-semibold text-white">Start stage 1</div>
-      </div>
-    </div>`),
+  visual: phoneStage("invite", "The app page for someone you already met: make an invite link and walk the five stages together", null, null, { g: true, s: "s4", tilt: "3deg" }),
 });
 
 const safety = row({
@@ -311,7 +313,7 @@ const safety = row({
   alt: true,
   body: `<p class="lead mt-5 max-w-lg">We do not ask you to trust a promise. We removed photo uploads, open chat and calls from the app, and every written submission is screened by automated rules and AI before the other person ever sees it.</p>`,
   points: ["AI checks every written message before delivery and blocks flirting, phone numbers, social handles, links, plans to meet, or anything explicit or abusive.", "You never upload a photo, so no picture of your face exists on the app to screenshot or save.", "Report or block any profile at any time. Reporting blocks the other person immediately.", "Only people aged 18 or older can join. Zero ads and no tracking inside the app."],
-  visual: phoneStage("05-safety", "The report and block menu on a profile", "safety-menu", "Something not right? Report or block", { s: "s2", tilt: "2deg", card: "left-4 bottom-8 w-[70%]", cardTilt: "-2deg" }),
+  visual: phoneStage("safety", "The report and block menu on a profile", null, null, { g: true, s: "s2", tilt: "2deg" }),
 }).replace("</div>\n    <div class=\"min-w-0", `<a href="/safety/" class="btn-ghost mt-7">Read how protection &amp; AI checks work ${arrowIcon}</a></div>\n    <div class="min-w-0`);
 
 const wali = `<section class="py-16 sm:py-20">
