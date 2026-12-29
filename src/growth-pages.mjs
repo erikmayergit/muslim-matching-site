@@ -512,7 +512,7 @@ export const CITY_GROUPS = [
       {
         name: "Doha", slug: "doha", country: "Qatar",
         localNote: "Doha follows Qatar's official prayer calculation method on Arabia Standard Time (UTC+3). Mild February weather makes winter fasting comfortable, with maghrib around 5:23 PM on Day 1.",
-        communityHtml: `Explore our <a href="/muslim-marriage-app-middle-east/">Middle East &amp; GCC marriage app guide</a>, read our <a href="/muslim-marriage-app-with-wali/">walī-led marriage guide</a>, or take our <a href="/nikah-readiness-quiz/">nikah readiness quiz</a>.`,
+        communityHtml: `Explore our <a href="/muslim-marriage-app-middle-east/">Middle East &amp; GCC marriage app guide</a>, read our <a href="/muslim-marriage-app-with-wali/">guide to a marriage app that leads to her walī</a>, or take our <a href="/nikah-readiness-quiz/">nikah readiness quiz</a>.`,
       },
       {
         name: "Singapore", slug: "singapore", country: "Singapore",
@@ -547,7 +547,7 @@ export const CITY_GROUPS = [
       {
         name: "Muscat", slug: "muscat", country: "Oman",
         localNote: "Muscat observes Gulf Standard Time (UTC+4) along Oman's eastern coast, so fajr and maghrib arrive roughly ten to fourteen minutes earlier on the clock than in Dubai each day.",
-        communityHtml: `Read our <a href="/muslim-marriage-app-with-wali/">walī-led marriage app guide</a>, try our <a href="/mahram-checker/">Islamic mahram checker</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
+        communityHtml: `Read our <a href="/muslim-marriage-app-with-wali/">guide to a marriage app that leads to her walī</a>, try our <a href="/mahram-checker/">Islamic mahram checker</a>, or browse our <a href="/glossary/">Islamic marriage glossary</a>.`,
       },
       {
         name: "Manama", slug: "manama", country: "Bahrain",
@@ -781,7 +781,7 @@ function buildRamadanCitiesHub(helpers) {
 </script>
 
 <div class="mt-16"></div>
-${ctaBand("ramadan_hub_footer", "Want to break next Ramadan's fast with your spouse?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then involve her walī. Free.")}`;
+${ctaBand("ramadan_hub_footer", "Want to break next Ramadan's fast with your spouse?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then the brother gets her walī's contact. Free.")}`;
 
   return {
     path,
@@ -985,7 +985,7 @@ ${pageHero({
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: `Questions about Ramadan 2027 in ${city.name}` })}
-<div class="no-print">${ctaBand(`ramadan_city_${city.slug}`, "Want to break next Ramadan's fast with your spouse?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then involve her walī. Free.")}</div>
+<div class="no-print">${ctaBand(`ramadan_city_${city.slug}`, "Want to break next Ramadan's fast with your spouse?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then the brother gets her walī's contact. Free.")}</div>
 
 <script>
 (function(){
@@ -1164,7 +1164,7 @@ function buildHijriPage(helpers) {
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about the Hijri calendar" })}
-${ctaBand("hijri_footer", "Looking for a spouse before next Ramadan?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then involve her walī. Free.")}
+${ctaBand("hijri_footer", "Looking for a spouse before next Ramadan?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then the brother gets her walī's contact. Free.")}
 
 <script>
 (function(){
@@ -1253,20 +1253,20 @@ const GLOSSARY_TERMS = [
 <p>When single Muslims talk about avoiding fitna, they usually mean protecting their heart, eyes and chastity while searching for a spouse. That is why Islam sets clear Islamic limits before the <a href="/blog/what-is-nikah/">nikah</a>:</p>
 <ul>
   <li><strong>No private seclusion (<a href="/glossary/khalwah/">khalwah</a>):</strong> a man and a woman who are not <a href="/blog/mahram/">mahram</a> to each other do not meet alone. In Jami' at-Tirmidhi 2165 (graded sahih), the Prophet ﷺ warned that whenever a man is alone with a woman, the third is Shaytan.</li>
-  <li><strong>Avoiding endless private chat:</strong> weeks of late-night messages create emotional attachment before you even know if the marriage can happen. Read <a href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a></li>
-  <li><strong>Involving the walī early:</strong> bringing her <a href="/blog/what-is-a-wali/">walī</a> into the process keeps intentions clear and protects both people.</li>
+  <li><strong>No private chat, calls or messages:</strong> Shaykh al-Fawzan says correspondence between a man and a woman <a href="https://al-fatawa.com/fatwa/1061673">without her walī is haram</a>, because it leads to evil. Read <a href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a></li>
+  <li><strong>Going to her walī:</strong> a man who wants to marry goes to her <a href="/blog/what-is-a-wali/">walī</a>. Shaykh Ibn Uthaymeen says the lawful way is <a href="https://al-fatawa.com/fatwa/5395">to propose to her through her family</a>.</li>
 </ul>
 <h2>Practical ways to keep your marriage search free from fitna</h2>
 <ol>
   <li><strong>Ask deal breakers first.</strong> Agree on deen, children, living arrangements and finances before getting emotionally attached. Use our <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.</li>
-  <li><strong>Keep communication structured and purposeful.</strong> Write clearly about marriage instead of casual small talk.</li>
-  <li><strong>Make istikhāra and involve family early.</strong> See <a href="/blog/istikhara/">how to pray istikhāra</a> once you have real answers in front of you.</li>
+  <li><strong>Do not talk, call or chat in private.</strong> Ask your questions at the meeting, with her walī or mahram in the room.</li>
+  <li><strong>Make istikhāra and involve family from the start.</strong> See <a href="/blog/istikhara/">how to pray istikhāra</a> once you have real answers in front of you.</li>
 </ol>
 <p>That is also why we built <a href="/muslim-marriage-app-no-photos/">Muslim Matching without photos or private chat</a>. You answer five stages of written questions, and only when both people are sure does the brother receive her walī's number.</p>`,
     faq: [
       ["Is fitna always a bad thing?", "Not always. In the Qur'an, fitna often means a test from Allah, including blessings like wealth and children (Qur'an 64:15). Whether a test harms or elevates a person depends on how they respond."],
-      ["What does 'avoiding fitna' mean before marriage?", "It means staying away from situations that lead to haram attachment or sin, such as private unsupervised meetings, flirting, photo swapping or long aimless chats with someone you are not married to."],
-      ["Does Islam allow getting to know someone before nikah?", `Yes, for the purpose of marriage and within Islamic limits: modestly, honestly, without private seclusion and with the walī involved. See our guide on <a class="text-ultra underline" href="/halal-dating/">halal dating and what to do instead</a>.`],
+      ["What does 'avoiding fitna' mean before marriage?", "It means staying away from situations that lead to haram attachment or sin, such as meeting alone, flirting, photo swapping or private chats with someone you are not married to."],
+      ["Does Islam allow getting to know someone before nikah?", `Not through private talk, calls or chat. A man who wants to marry goes to her walī. Both sides ask about each other, and the two meet with her walī or mahram in the room and ask their questions there. See our guide on <a class="text-ultra underline" href="/halal-dating/">halal dating and what to do instead</a>.`],
     ],
     related: [
       ["/glossary/rishta/", "Rishta meaning"],
@@ -1306,7 +1306,7 @@ const GLOSSARY_TERMS = [
     faq: [
       ["Is a rishta the same as an arranged marriage?", "Not necessarily. In Islam, a woman's free consent is required for a valid nikah. A rishta simply means families help introduce two people and stay involved while the couple decides whether to marry."],
       ["What should you put on a rishta biodata or marriage CV?", `Keep it clear and honest: age, city, religious practice, education, work, family summary, languages and your main deal breakers. Our <a class="text-ultra underline" href="/blog/muslim-marriage-cv/">free Muslim marriage CV maker</a> builds one right in your browser.`],
-      ["Can you look for a rishta if your family does not have many contacts?", `Yes. Many practising Muslims use mosque services, trusted matchmakers or serious marriage apps built around the walī. See our guides on <a class="text-ultra underline" href="/blog/how-to-find-a-muslim-husband/">how to find a Muslim husband</a> and <a class="text-ultra underline" href="/blog/how-to-find-a-muslim-wife/">how to find a Muslim wife</a>.`],
+      ["Can you look for a rishta if your family does not have many contacts?", `Yes. Many practising Muslims use mosque services, trusted matchmakers or serious marriage apps that lead to her walī. See our guides on <a class="text-ultra underline" href="/blog/how-to-find-a-muslim-husband/">how to find a Muslim husband</a> and <a class="text-ultra underline" href="/blog/how-to-find-a-muslim-wife/">how to find a Muslim wife</a>.`],
     ],
     related: [
       ["/glossary/fitna/", "Fitna meaning"],
@@ -1419,7 +1419,7 @@ const EXISTING_GLOSSARY_LINKS = [
   ["Mahram", "محرم", "/blog/mahram/", "Close family members whom a Muslim can never marry and with whom hijab and chaperoning rules differ."],
   ["Istikhāra", "استخارة", "/blog/istikhara/", "The sunnah prayer asking Allah to guide you to what is best before a major decision like marriage."],
   ["Nikah Nama", "نکاح نامہ", "/blog/nikah-nama/", "The written Islamic marriage certificate recording the couple, mahr, witnesses and conditions."],
-  ["Halal", "حلال", "/blog/halal-meaning/", "What is permissible in Islam, including how a man and woman get to know each other for marriage."],
+  ["Halal", "حلال", "/blog/halal-meaning/", "What is permissible in Islam, including the way to marriage through her walī."],
   ["Haram", "حرام", "/blog/meaning-of-haram/", "What Allah has forbidden, including private seclusion and relationships outside marriage."],
   ["Salaam", "سلام", "/blog/salaam/", "The Islamic greeting of peace ('As-salamu alaykum') and how to reply to it."],
 ];
@@ -1542,7 +1542,7 @@ function buildGlossaryTermPage(t, helpers) {
 
 <div class="mt-16"></div>
 ${faqBlock(t.faq, { heading: `Questions about ${t.term.toLowerCase()}` })}
-${ctaBand(`glossary_${t.slug}_footer`, "Looking for a spouse the halal way?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then involve her walī. Free.")}`;
+${ctaBand(`glossary_${t.slug}_footer`, "Looking for a spouse the halal way?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then the brother gets her walī's contact. Free.")}`;
 
   return {
     path: t.path,

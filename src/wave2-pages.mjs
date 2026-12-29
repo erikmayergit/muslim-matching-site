@@ -178,7 +178,7 @@ function buildWorldPopulationHub(helpers) {
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about the world Muslim population" })}
-${ctaBand("world_pop_footer", "Looking for a practising spouse anywhere in the world?", "Muslim Matching works in many languages with no photos and no chat. Answer five stages of real questions, then involve her walī. Free.")}
+${ctaBand("world_pop_footer", "Looking for a practising spouse anywhere in the world?", "Muslim Matching works in many languages with no photos and no chat. Answer five stages of real questions, then the brother gets her walī's contact. Free.")}
 
 <script>
 (function(){
@@ -275,7 +275,7 @@ function buildDuaForMarriagePage(helpers) {
 
 <div class="mt-16"></div>
 ${faqBlock(faq, { heading: "Questions about making dua for marriage" })}
-${ctaBand("dua_marriage_footer", "Ready to pair your dua with a halal search?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then involve her walī. Free.")}`;
+${ctaBand("dua_marriage_footer", "Ready to pair your dua with a halal search?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then the brother gets her walī's contact. Free.")}`;
 
   return {
     path,
@@ -319,7 +319,7 @@ export const WAVE2_GLOSSARY_TERMS = [
     faq: [
       ["What is the difference between talaq, khula and faskh?", `In talaq, the husband initiates divorce and the wife keeps her mahr. In <a class="text-ultra underline" href="/glossary/khula/">khula</a>, the wife requests separation and usually returns the mahr. In <a class="text-ultra underline" href="/glossary/faskh/">faskh</a>, an Islamic judge or council annuls the marriage for valid harm or cause.`],
       ["Does a husband have to give talaq in front of witnesses?", "While scholars differ on whether witnesses are a strict condition for validity or a recommended Sunnah, recording the divorce clearly and consulting a local Islamic council protects both spouses' rights, especially alongside civil divorce laws."],
-      ["Should a couple talk about views on divorce before marriage?", `Yes. Asking how each person handles conflict and views divorce before nikah prevents surprises later. See our <a class="text-ultra underline" href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`],
+      ["Should a couple talk about views on divorce before marriage?", `Yes. Ask how each person handles conflict and views divorce before the nikah, at the meeting with her walī or mahram in the room. It prevents surprises later. See our <a class="text-ultra underline" href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.`],
     ],
     related: [
       ["/glossary/iddah/", "Iddah in Islam"],
@@ -345,16 +345,16 @@ export const WAVE2_GLOSSARY_TERMS = [
 <p>In an authentic hadith recorded in <a href="https://sunnah.com/tirmidhi:2165">Jami' at-Tirmidhi 2165</a> (graded sahih), the Prophet ﷺ said: <em>“Behold! A man is not alone with a woman but the third of them is Ash-Shaitan.”</em></p>
 <p>That is why when two Muslims are considering marriage, they meet in a clear, visible setting with her <a href="/blog/what-is-a-wali/">walī</a> or another <a href="/blog/mahram/">mahram</a> present. See our guide on <a href="/blog/first-meeting-for-marriage/">how to run the first meeting for marriage</a>.</p>
 <h2>Does khalwah apply to private online chat?</h2>
-<p>Classical khalwah refers to two people being physically alone behind closed doors where no one can see or enter. However, many contemporary scholars warn that secret, one-on-one private messaging, voice notes and late-night video calls carry the same spiritual danger and <a href="/glossary/fitna/">fitna</a>, because they build emotional intimacy with zero accountability.</p>
+<p>Khalwah means a man and a woman who are not mahram being alone together. Private chat is a door of its own. Shaykh al-Fawzan says correspondence between a man and a woman <a href="https://al-fatawa.com/fatwa/1061673">without her walī is haram</a>, because it leads to evil. He was also asked about getting to know women in online chat with the intention to marry. He said <a href="https://al-fatawa.com/fatwa/1083536">it is not allowed</a>. Private messages, voice notes and video calls bring the same <a href="/glossary/fitna/">fitna</a>. More in <a href="/is-texting-haram-before-marriage/">is texting haram before marriage?</a></p>
 <h2>How to vet a spouse without falling into khalwah</h2>
 <ul>
-  <li><strong>Keep communication structured and marriage-focused:</strong> ask direct questions about deen, family, finances and children instead of open-ended chat.</li>
-  <li><strong>Avoid swapping private photos or phone numbers early:</strong> share contact details through her walī once both sides are serious.</li>
+  <li><strong>No private talk, calls or chat:</strong> he goes to her walī. Both sides ask about each other through people who know them. The two ask their questions about deen, family, finances and children at the meeting, with her walī or mahram in the room.</li>
+  <li><strong>Don't swap photos or phone numbers:</strong> the contact goes through her walī. Shaykh Ibn Uthaymeen says <a href="https://al-fatawa.com/fatwa/67657">a photo of her is not allowed and does not do what the look does</a>.</li>
   <li><strong>Use a process built without private chat:</strong> on <a href="/muslim-marriage-app-no-photos/">Muslim Matching</a>, there are no photos, no chat and no calls; both people answer five stages of written questions, then the brother gets her walī's number.</li>
 </ul>`,
     faq: [
-      ["Can a couple meet in a public cafe without a mahram?", "Scholars note that even in a public place, sitting privately together for romantic conversation still opens the door to fitna. Bringing her walī or a mahram nearby keeps the meeting dignified and clear."],
-      ["Is talking to a prospect during khitbah allowed?", `Yes, for the genuine purpose of assessing marriage compatibility, modestly and with her walī informed. See our guide on <a class="text-ultra underline" href="/glossary/khitbah/">khitbah (Islamic engagement)</a> and <a class="text-ultra underline" href="/halal-dating/">what to do instead of halal dating</a>.`],
+      ["Can a couple meet in a public cafe without a mahram?", `No. The Permanent Committee of scholars says a man who has proposed <a class="text-ultra underline" href="https://al-fatawa.com/fatwa/108033">may not be alone with her, shake her hand, or go out with her</a>, because she is a stranger to him. A coffee for two is going out with her, so it is not allowed.`],
+      ["Is talking to a prospect during khitbah allowed?", `Not in private. An engagement does not change the rule: the Permanent Committee of scholars says <a class="text-ultra underline" href="https://al-fatawa.com/fatwa/108033">she is a stranger to him until the contract</a>. It also says <a class="text-ultra underline" href="https://al-fatawa.com/fatwa/108035">he may speak to her at the viewing</a>, without being alone with her. What has to be arranged, he arranges with her walī. See our guide on <a class="text-ultra underline" href="/glossary/khitbah/">khitbah (Islamic engagement)</a> and <a class="text-ultra underline" href="/halal-dating/">what to do instead of halal dating</a>.`],
       ["Why does Muslim Matching have no private chat?", "Because private chat is where months go by and attachment builds before deal breakers are even checked. Five stages of written questions get you to a clear yes or no before her walī’s contact unlocks."],
     ],
     related: [
@@ -563,11 +563,11 @@ ${ayahCard("30:21")}
     body: `<h2>What is allowed during khitbah?</h2>
 <ul>
   <li><strong>Seeing each other modestly:</strong> the Prophet ﷺ told a man who proposed to look at the woman, because it is more likely to bring lasting harmony between them (<a href="https://sunnah.com/tirmidhi:1087">Jami' at-Tirmidhi 1087</a>).</li>
-  <li><strong>Asking marriage questions with family involved:</strong> agreeing on <a href="/blog/mahr-islam/">mahr</a>, housing, work, children and <a href="/blog/nikah-ceremony/">nikah timing</a>.</li>
+  <li><strong>Asking marriage questions at the meeting, with her walī or mahram present:</strong> the Permanent Committee of scholars says <a href="https://al-fatawa.com/fatwa/108035">he may speak to her at the viewing</a>, without being alone with her. <a href="/blog/mahr-islam/">Mahr</a>, housing and <a href="/blog/nikah-ceremony/">nikah timing</a> are agreed with her walī.</li>
   <li><strong>No one else may propose on top of an accepted khitbah:</strong> the Prophet ﷺ forbade a man from proposing to a woman who has already accepted another brother's proposal unless that brother withdraws or gives permission (<a href="https://sunnah.com/bukhari:5142">Sahih al-Bukhari 5142</a>).</li>
 </ul>
 <h2>What is NOT allowed during khitbah</h2>
-<p>A khitbah is a promise to marry, <strong>not</strong> a marriage contract. Until <a href="/glossary/qabul/">ijab and qabul</a> take place in a valid nikah, the couple may not be alone together (<a href="/glossary/khalwah/">khalwah</a>), touch, travel alone, or carry on private romantic chats. That is why scholars strongly advise keeping the engagement short once both sides agree.</p>
+<p>A khitbah is a promise to marry, <strong>not</strong> a marriage contract. Until <a href="/glossary/qabul/">ijab and qabul</a> take place in a valid nikah, the couple may not be alone together (<a href="/glossary/khalwah/">khalwah</a>), touch, travel alone, or talk, call or chat in private. The Permanent Committee of scholars says <a href="https://al-fatawa.com/fatwa/108033">she is a stranger to him until the contract</a>. Shaykh Ibn Uthaymeen says <a href="https://al-fatawa.com/fatwa/67665">he does not talk to her on the phone</a> after the proposal either, and that he asks her family what he wants to know. Our advice: keep the engagement short once both sides agree.</p>
 <h2>Breaking off a khitbah</h2>
 <p>Either side may end a khitbah if they realise the match is not right, because no marriage contract exists yet and no <a href="/glossary/talaq/">talaq</a> or <a href="/glossary/iddah/">iddah</a> is needed. Any advance mahr paid must be returned.</p>`,
     faq: [
@@ -606,7 +606,7 @@ ${ayahCard("30:21")}
     faq: [
       ["Does kafa'ah forbid marrying someone from a different ethnicity or culture?", "No. Islam explicitly rejects racial superiority. A righteous Muslim of any ethnicity can marry another righteous Muslim; families simply check whether both people can bridge language and cultural habits happily."],
       ["Can a woman waive practical kafa'ah factors if she wants to marry a righteous man?", "Yes. If the man is upright in his deen and character and she and her walī are pleased with him, practical differences in background or wealth do not prevent a valid nikah."],
-      ["How do we check compatibility before involving both extended families?", `Answer structured written questions on deal breakers first, then pray <a class="text-ultra underline" href="/blog/istikhara/">istikhāra</a> and bring in her <a class="text-ultra underline" href="/blog/what-is-a-wali/">walī</a> early.`],
+      ["How do we check compatibility before involving both extended families?", `Answer structured written questions on deal breakers first, then pray <a class="text-ultra underline" href="/blog/istikhara/">istikhāra</a>. When both say yes, the brother goes to her <a class="text-ultra underline" href="/blog/what-is-a-wali/">walī</a>.`],
     ],
     related: [
       ["/glossary/qiwamah/", "Qiwamah in Islam"],
@@ -693,7 +693,7 @@ function buildWave2GlossaryTerm(t, helpers) {
 
 <div class="mt-16"></div>
 ${faqBlock(t.faq, { heading: `Questions about ${t.term.toLowerCase()}` })}
-${ctaBand(`glossary_${t.slug}_footer`, "Looking for a spouse the halal way?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then involve her walī. Free.")}`;
+${ctaBand(`glossary_${t.slug}_footer`, "Looking for a spouse the halal way?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then the brother gets her walī's contact. Free.")}`;
 
   return {
     path: t.path,

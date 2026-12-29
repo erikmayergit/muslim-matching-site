@@ -42,7 +42,7 @@ const GUIDES = [
     crumb: "Muslim marriage app for doctors",
     faqHeading: "Questions from Muslim doctors and healthcare professionals",
     eyebrow: "For Muslim Doctors &amp; Healthcare",
-    title: "Muslim Marriage App for Doctors: Private & Wali-Led",
+    title: "Muslim Marriage App for Doctors: Private, No Photos",
     desc: "A halal Muslim marriage app for doctors, dentists and medical residents: zero public photos, no endless chat, five written stages and wali handover.",
     h1: "A private Muslim marriage app built for doctors and medical professionals",
     lead: "Between hospital shifts, residency exams and patient privacy, Muslim doctors cannot risk public face photos on dating-style apps or waste weeks in small talk. Muslim Matching keeps you completely anonymous with eyeless avatars and moves straight to five written stages.",
@@ -55,8 +55,8 @@ const GUIDES = [
   <li><strong>Fits residency and clinic schedules:</strong> answer three focused written questions per stage within a 24-hour window rather than staying glued to late-night chat notifications.</li>
   <li><strong>Clear alignment on shifts, relocation &amp; home life:</strong> settle hospital relocation, fellowship cities, children and household roles in Stages 1 to 4 before involving both families.</li>
 </ul>
-<h2>Who should pick another app</h2>
-<p>If you want to browse face photos first or spend weeks chatting informally before deciding whether you are ready for nikah, Muslim Matching is not built for that. It is built strictly for practising Muslims ready to answer serious questions in writing and bring in her <a href="/blog/what-is-a-wali/">walī</a>.</p>
+<h2>Who Muslim Matching is not for</h2>
+<p>Muslim Matching has no face photos, no chat and no calls, so it is not for you if you want those. It is built strictly for practising Muslims ready to answer serious questions in writing and bring in her <a href="/blog/what-is-a-wali/">walī</a>.</p>
 <p>Also read our guides for <a href="/muslim-marriage-app-professionals/">Muslim professionals</a>, <a href="/muslim-marriage-over-30/">singles over 30</a>, <a href="/muslim-marriage-app-for-hijabi-niqabi/">hijabi &amp; niqabi sisters</a>, <a href="/muslim-marriage-app-for-brothers/">practising brothers</a>, <a href="/islamic-marriage-finances-guide/">Islamic marriage finances</a> and <a href="/long-distance-muslim-marriage-vetting/">long-distance vetting</a>.</p>`,
     faq: [
       ["Can patients or hospital colleagues recognize me on Muslim Matching?", "No. Muslim Matching has zero profile photos anywhere in the app; every member uses a drawn eyeless avatar alongside written faith, roots and career details."],
@@ -77,13 +77,13 @@ const GUIDES = [
     spot: "money_south_asia",
     body: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a halal Muslim marriage app used by practising Pakistani, Indian and Bangladeshi Muslims across the UK, USA, Canada, Australia, the Gulf and South Asia. It runs in many languages, including English and Urdu, uses zero face photos and zero private chat, settles deal breakers like living with in-laws and mahr in five written stages, and ends by giving the brother her walī's phone number after Stage 5.</p>
 <h2>Fixing what fails in traditional rishta groups and photo-first apps</h2>
-<p>Muslim Matching gives Desi families the honour of a traditional <a href="/glossary/rishta/">rishta</a> without circulating a sister's photos across dozens of WhatsApp groups or leaving singles alone in unsupervised chat apps.</p>
+<p>Muslim Matching gives Desi families the honour of a traditional <a href="/glossary/rishta/">rishta</a> without circulating a sister's photos across dozens of WhatsApp groups or leaving singles alone in private chat apps.</p>
 <ul>
   <li><strong>In-laws, mahr and <a href="/glossary/rukhsati/">rukhsati</a> clarified upfront:</strong> Stage 1 puts living arrangements (independent home vs joint family), <a href="/living-with-in-laws-in-islam/">in-law expectations</a>, <a href="/mahr-calculator/">mahr</a> and career vs home directly on the table before anyone gets attached.</li>
   <li><strong>No leaked biodata photos:</strong> profiles use eyeless avatars showing roots, ethnicity, languages, prayer habits, sect and education without exposing face pictures.</li>
   <li><strong>Parents step in with full clarity:</strong> once both confirm yes after Stage 5, her father or walī speaks to a brother whose core values are already documented.</li>
 </ul>
-<h2>Who should pick another app</h2>
+<h2>Who Muslim Matching is not for</h2>
 <p>If your family wants parents to browse photos and run an account on behalf of their child, note that on Muslim Matching every member must be 18+ and manage their own vetting stages, while parents and the <a href="/blog/what-is-a-wali/">walī</a> step in cleanly after Stage 5.</p>
 <p>Explore our <a href="/muslim-marriage-biodata-examples/">clean biodata examples</a>, <a href="/muslim-marriage-questions-for-wali/">25 questions for a walī</a>, <a href="/muslim-marriage-app-uk/">UK guide</a>, <a href="/muslim-marriage-app-usa/">USA guide</a>, <a href="/muslim-marriage-app-canada/">Canada guide</a> and <a href="/halal-matchmaking-service/">halal matchmaking guide</a>.</p>`,
     faq: [
@@ -98,7 +98,7 @@ const GUIDES = [
     crumb: "Arab Muslim marriage app",
     faqHeading: "Questions about Arab Muslim marriage vetting",
     eyebrow: "Arab Muslims Worldwide · العربية",
-    title: "Arab Muslim Marriage App: Arabic & English, Wali-Led",
+    title: "Arab Muslim Marriage App: Arabic & English, No Photos",
     desc: "A modest halal marriage app for Arab Muslims across the Middle East, Europe & North America: full Arabic support, no photos, no chat, wali handover.",
     h1: "A modest Muslim marriage app for Arab Muslims worldwide",
     lead: "Built with full Arabic and English support, Muslim Matching honours traditional Arab family dignity: zero public photos, zero private chat, five written stages covering deen and family life, and direct handover to her walī.",
@@ -111,8 +111,8 @@ const GUIDES = [
   <li><strong>Five written stages before family contact:</strong> align on prayer, <a href="/rights-of-husband-and-wife-in-islam/">spousal roles</a>, hijra or diaspora relocation, <a href="/blog/mahr-islam/">mahr</a> and children in writing before her father takes the first call.</li>
   <li><strong>Strict safety checks:</strong> phone numbers, social links, flirting and private meet-up suggestions are automatically blocked inside written answers.</li>
 </ul>
-<h2>Who should pick another app</h2>
-<p>If you want open chatting, voice notes or photo browsing before deciding whether someone shares your deen and marriage goals, Muslim Matching will feel too structured. It is built for serious Muslims aiming directly for a clean <a href="/glossary/khitbah/">khitbah</a> and <a href="/blog/what-is-nikah/">nikah</a>.</p>
+<h2>Who Muslim Matching is not for</h2>
+<p>Muslim Matching has no chat, no voice notes and no photos, so it is not for you if you want those. It is built for serious Muslims aiming directly for a clean <a href="/glossary/khitbah/">khitbah</a> and <a href="/blog/what-is-nikah/">nikah</a>.</p>
 <p>See also our <a href="/muslim-marriage-app-middle-east/">Middle East guide</a>, <a href="/muslim-marriage-app-europe/">Europe guide</a>, <a href="/sunni-muslim-marriage-app/">Sunni marriage app</a>, <a href="/long-distance-muslim-marriage-vetting/">long-distance vetting guide</a> and <a href="/questions-to-ask-her-wali/">how to speak with her walī</a>.</p>`,
     faq: [
       ["Is Muslim Matching available in Arabic?", "Yes. The full interface and vetting experience work in Arabic alongside English, French, German, Turkish, Urdu, Indonesian and Spanish."],
@@ -355,7 +355,7 @@ const GUIDES = [
 <p>Read <a href="/marrying-a-divorced-muslim/">marrying a divorced Muslim</a>, check your waiting period with our <a href="/iddah-calculator/">iddah calculator</a> and review <a href="/for-sisters/">Muslim Matching for sisters</a>.</p>`,
     faq: [
       ["When can a divorced or widowed Muslim woman start vetting for remarriage?", "Complete your full iddah waiting period before contracting any new nikah or accepting an explicit marriage proposal (check dates with our iddah calculator and confirm with a scholar)."],
-      ["Does a previously married sister still involve her walī?", "The majority of Sunni schools (Maliki, Shafi'i, Hanbali) still require her walī alongside her explicit consent, while the Hanafi school permits an adult woman to contract her own nikah while encouraging family support. Consult a trusted local scholar."],
+      ["Does a previously married sister still involve her walī?", `Yes. The Prophet ﷺ said, "There is no marriage without the permission of a guardian" (<a class="text-ultra underline" href="https://sunnah.com/abudawud:2085">Sunan Abi Dawud 2085</a>). Her explicit consent is needed too. For your own case, ask a trusted local scholar.`],
     ],
   },
   {
@@ -377,7 +377,7 @@ const GUIDES = [
 </ul>
 <p>Prepare your whole ceremony smoothly with our <a href="/nikah-speech-template/">groom walimah thank-you speech builder</a>, <a href="/nikah-checklist/">interactive nikah checklist</a>, <a href="/shawwal-marriage-in-islam/">Shawwal marriage guide</a> and <a href="/blog/walima/">walima guide</a>.</p>`,
     faq: [
-      ["Is the walimah obligatory or Sunnah?", "Most scholars classify hosting a walimah as a strongly emphasized Sunnah (Sunnah Mu'akkadah), while some view it as obligatory according to one's ability."],
+      ["Is the walimah obligatory or Sunnah?", `The Permanent Committee of scholars says the walimah is <a class="text-ultra underline" href="https://al-fatawa.com/fatwa/108582">a sunnah that is encouraged, with no smallest size, and that waste in it is haram</a>.`],
       ["Does a walimah have to be a massive 300-guest banquet?", "No. Feeding even a small gathering of family, friends and needy community members fulfils the Sunnah completely and keeps your marriage free of debt."],
     ],
   },

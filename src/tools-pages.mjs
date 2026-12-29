@@ -308,7 +308,7 @@ function buildNikahQuiz({ SITE, ORG_SCHEMA, articleSchema, faqSchema, breadcrumb
       <ul>
         <li><a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage in Islam</a></li>
         <li><a href="/mahr-calculator/">Mahr calculator &amp; nikah nama split planner</a> · <a href="/blog/muslim-marriage-cv/">Free Muslim marriage CV maker</a></li>
-        <li><a href="/dua-for-marriage/">Authentic Qur'an duas for marriage</a> · <a href="/muslim-marriage-app-with-wali/">How a walī-led marriage app works</a></li>
+        <li><a href="/dua-for-marriage/">Authentic Qur'an duas for marriage</a> · <a href="/muslim-marriage-app-with-wali/">How an app that leads to her walī works</a></li>
       </ul>
     </div>
   </div>

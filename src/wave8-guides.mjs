@@ -244,8 +244,8 @@ const GUIDES = [
     spot: "guide_red_flags",
     body: `<h2>Nine red flags never to ignore before nikah</h2>
 <ol>
-  <li><strong>Refusing or delaying involving her <a href="/blog/what-is-a-wali/">walī</a>:</strong> anyone genuinely ready for nikah welcomes speaking with her father or guardian once basics align; endless excuses to stay secret are a major warning sign.</li>
-  <li><strong>Pushing for photos, flirting or midnight private chat:</strong> pressuring a sister to bend <a href="/glossary/haya/">haya</a> or enter <a href="/glossary/khalwah/">khalwah</a> shows weak self-restraint before marriage even starts.</li>
+  <li><strong>Refusing or delaying involving her <a href="/blog/what-is-a-wali/">walī</a>:</strong> anyone genuinely ready for nikah goes to her father or guardian; excuses to stay secret are a major warning sign.</li>
+  <li><strong>Pushing for photos, flirting or private chat:</strong> pressuring a sister to bend <a href="/glossary/haya/">haya</a> or to meet alone (<a href="/glossary/khalwah/">khalwah</a>) shows weak self-restraint before marriage even starts.</li>
   <li><strong>Neglecting the five daily prayers (salah):</strong> someone careless with their duty to Allah will rarely protect your rights when life gets hard.</li>
   <li><strong>Dodging Stage-1 deal breakers:</strong> giving vague answers on children, living with parents, <a href="/blog/mahr-islam/">mahr</a>, debt or work usually means hoping you get attached before discovering a mismatch.</li>
   <li><strong>Financial secrecy or unaddressed riba debt:</strong> hiding major loans, unstable income or unwillingness to fulfil <a href="/glossary/nafaqah/">nafaqah</a> leads to severe post-nikah conflict.</li>
@@ -256,7 +256,7 @@ const GUIDES = [
 </ol>
 <p>Muslim Matching filters out most time-wasters structurally: zero face photos, zero private chat, automated blocks on flirting and phone numbers, five written stages on a 24-hour clock, and her walī's number after Stage 5. Try our <a href="/nikah-question-generator/">halal marriage question generator</a>, <a href="/islamic-marriage-compatibility-quiz/">12 deal-breaker check</a> and <a href="/muslim-marriage-biodata-examples/">clean biodata examples</a>.</p>`,
     faq: [
-      ["What is the fastest way to test if a brother is serious about marriage?", `Ask to involve her walī within a clear, short timeline once deal breakers match. Read <a class="text-ultra underline" href="/blog/is-he-serious-about-marriage/">how to tell if he is serious about marriage</a>.`],
+      ["What is the fastest way to test if a brother is serious about marriage?", `See if he goes to your walī. A brother who goes to your family shows he's serious about marriage. One who hides it, or pushes for photos and calls, shows the opposite. Read <a class="text-ultra underline" href="/blog/is-he-serious-about-marriage/">how to tell if he is serious about marriage</a>.`],
       ["Should I overlook a major red flag hoping they will change after nikah?", "No. Marry someone for the deen and character they already demonstrate today, not an imaginary version you hope they become later."],
       ["How do I end vetting respectfully if I spot a red flag?", "Be brief, polite and clear without harsh insults: thank them for their time, say you do not see the right fit after reflection and istikhāra, and make dua for their best."],
     ],
@@ -267,13 +267,13 @@ const GUIDES = [
     faqHeading: "Questions about halal engagement (khitbah) rules",
     eyebrow: "Khitbah &amp; Modesty",
     title: "Halal Engagement Rules in Islam: What Is Allowed Before Nikah?",
-    desc: "Understand halal engagement (khitbah) rules in Islam: why an engaged couple are still non-mahram until nikah, hijab rules, chaperoned talks and timeline.",
+    desc: "Understand halal engagement (khitbah) rules in Islam: why an engaged couple are still non-mahram until nikah, hijab, no private talk and the timeline.",
     h1: "Halal engagement rules in Islam: what is allowed before nikah?",
     lead: "In Islam, engagement (khitbah) is a serious mutual promise to marry, NOT a marriage contract. Until the nikah is formally completed, both people remain non-mahrams and Islamic modesty rules stay in place.",
     spot: "guide_engagement_rules",
     body: `<h2>What IS allowed during a halal engagement (khitbah)</h2>
 <ul>
-  <li><strong>Purposeful marriage planning with family awareness:</strong> coordinating the <a href="/nikah-checklist/">nikah checklist</a>, <a href="/mahr-calculator/">mahr</a>, housing, <a href="/nikah-nama-conditions-builder/">nikah nama conditions</a> and moving-in timeline.</li>
+  <li><strong>Planning the marriage through her walī:</strong> the <a href="/nikah-checklist/">nikah checklist</a>, <a href="/mahr-calculator/">mahr</a>, housing, <a href="/nikah-nama-conditions-builder/">nikah nama conditions</a> and moving-in timeline. What has to be arranged, he arranges with her walī.</li>
   <li><strong>Chaperoned meetings (<a href="/glossary/nazrah/">nazrah</a> &amp; family visits):</strong> meeting in the presence of her <a href="/blog/what-is-a-wali/">walī</a> or <a href="/mahram-checker/">mahram</a> so both families build comfort honourably.</li>
   <li><strong>Praying <a href="/blog/istikhara/">istikhāra</a> and seeking <a href="/glossary/istisharah/">istisharah</a>:</strong> either side may still step back respectfully if a serious issue arises before the nikah.</li>
 </ul>
@@ -281,12 +281,13 @@ const GUIDES = [
 <ul>
   <li><strong>No private seclusion (<a href="/glossary/khalwah/">khalwah</a>):</strong> going on solo dates, private drives or sitting alone behind closed doors is not permitted before nikah.</li>
   <li><strong>Full hijab &amp; modesty still apply:</strong> check our <a href="/mahram-checker/">Islamic mahram checker</a> because a fiancé or fiancée is still a non-mahram until <a href="/glossary/qabul/">ijab and qabul</a>.</li>
-  <li><strong>No romantic flirting or endless midnight texting:</strong> keep communication dignified, purposeful and transparent to parents, and keep the engagement period reasonably short so <a href="/glossary/fitna/">fitna</a> does not creep in.</li>
+  <li><strong>No private talk, calls or texting:</strong> the Permanent Committee of scholars says <a href="https://al-fatawa.com/fatwa/108033">she is a stranger to him until the contract</a>. Shaykh Ibn Uthaymeen says <a href="https://al-fatawa.com/fatwa/67665">he does not talk to her on the phone</a> after the proposal either, and that he asks her family what he wants to know. Keep the engagement short so <a href="/glossary/fitna/">fitna</a> does not creep in.</li>
 </ul>
 <p>See our full <a href="/glossary/khitbah/">khitbah glossary guide</a>, <a href="/muslim-marriage-app-no-chat/">no-chat vetting guide</a> and <a href="/how-to-involve-parents-in-muslim-marriage/">how to involve parents respectfully</a>.</p>`,
     faq: [
       ["Can an engaged Muslim couple hold hands or go out alone together?", "No. Engagement (khitbah) does not make a couple halal for physical contact or private outings. Those become halal only after the nikah contract is completed."],
-      ["How long should a Muslim engagement last?", "Scholars advise keeping the gap between agreement and nikah short and purposeful (often a few weeks to a few months) rather than dragging on for years."],
+      ["Can an engaged Muslim couple text or call each other?", "No. She is a stranger to him until the nikah. What has to be arranged, he arranges with her walī."],
+      ["How long should a Muslim engagement last?", "Our advice: keep the gap between agreement and nikah short, weeks or a few months and not years. A long wait brings fitna."],
       ["Can another man propose to a sister who is already engaged?", "In Islam, once a sister and her family have accepted a man's proposal, another man is not permitted to propose over his brother's proposal unless the first proposal is withdrawn or ended."],
     ],
   },
@@ -298,20 +299,20 @@ const GUIDES = [
     title: "How to Involve Parents in a Muslim Marriage Match",
     desc: "Practical step-by-step guide to telling Muslim parents about a serious match, introducing a brother to her father/wali, and handling cultural pushback.",
     h1: "How to involve your parents and walī smoothly",
-    lead: "Many practising singles delay telling their parents because they fear awkward questions or cultural pushback. Bringing parents in cleanly right after deal breakers align earns far more trust than hiding a match for months.",
+    lead: "Many practising singles delay telling their parents because they fear awkward questions or cultural pushback. Telling them at the start earns far more trust than hiding a match for months.",
     spot: "guide_involve_parents",
     body: `<h2>When is the right time to tell your parents?</h2>
-<p>Involve your parents or <a href="/blog/what-is-a-wali/">walī</a> early enough that you are not emotionally entangled in secret, yet prepared enough that you can present real facts about the person's deen, character, work and family intentions.</p>
+<p>At the start. Abu Khadeejah writes that it is important for a woman to <a href="https://abukhadeejah.com/advice-on-polygynous-marriages-and-to-women-seeking-marriage/">involve her guardian from the outset</a>. A sister tells her <a href="/blog/what-is-a-wali/">walī</a> before she joins an app or answers a proposal. A brother tells his parents that he is looking, and goes to her walī when he wants to propose.</p>
 <ol>
-  <li><strong>Verify core deal breakers first:</strong> confirm alignment on prayer, children, living arrangements, work and timeline (on <a href="/how-it-works/">Muslim Matching</a>, all five written stages finish before her walī's number is revealed).</li>
+  <li><strong>Tell them how the search works:</strong> on <a href="/how-it-works/">Muslim Matching</a> there are no photos and no chat. Both answer five written stages on prayer, children, living arrangements, work and timeline, and her walī's number is shared when both confirm yes.</li>
   <li><strong>Introduce the match calmly and honestly:</strong> explain clearly how you vetted modestly (no photos, no private chat) and share a clean summary using our <a href="/wali-intro-template/">sister-to-walī introduction template</a>.</li>
   <li><strong>Give your father a structured role:</strong> share our <a href="/for-walis/">For Walīs page</a> so he immediately understands the modest process and knows what questions to ask the brother on his first 10-minute phone call.</li>
 </ol>
 <h2>Handling cultural vs Islamic objections with adab</h2>
 <p>Always speak to parents with gentleness, patience and gratitude. If a parent raises a valid concern about character, stability or deen, listen seriously (<a href="/glossary/istisharah/">istisharah</a>). If the concern is purely cultural or tribal despite strong deen and character (<a href="/glossary/kafaah/">kafa'ah</a>), involve a respected elder or local masjid imam gently to help bridge the conversation without disrespecting your parents.</p>
-<p>Also read our <a href="/halal-engagement-rules-in-islam/">halal engagement rules</a>, <a href="/muslim-marriage-red-flags/">9 marriage red flags</a>, <a href="/muslim-marriage-biodata-examples/">biodata examples</a>, <a href="/revert-muslim-nikah-guide/">revert Muslim nikah guide</a>, <a href="/blog/first-meeting-for-marriage/">first chaperoned meeting guide</a> and <a href="/muslim-marriage-app-with-wali/">walī-led marriage app guide</a>.</p>`,
+<p>Also read our <a href="/halal-engagement-rules-in-islam/">halal engagement rules</a>, <a href="/muslim-marriage-red-flags/">9 marriage red flags</a>, <a href="/muslim-marriage-biodata-examples/">biodata examples</a>, <a href="/revert-muslim-nikah-guide/">revert Muslim nikah guide</a>, <a href="/blog/first-meeting-for-marriage/">first chaperoned meeting guide</a> and <a href="/muslim-marriage-app-with-wali/">guide to a marriage app that leads to her walī</a>.</p>`,
     faq: [
-      ["Should a sister tell her father before speaking privately with a match?", "Yes, informing your father or walī early keeps everything transparent and protects you from time-wasters. On Muslim Matching, there is no private chat at all, and her walī's number is shared once both confirm yes after Stage 5."],
+      ["Should a sister tell her father before she talks to a match?", "She tells her father or walī first, and she does not talk, call or chat with a match in private at all. A man who wants to marry her goes to her walī. On Muslim Matching, there is no private chat at all, and her walī's number is shared once both confirm yes after Stage 5."],
       ["What if my parents are embarrassed that we met on an app?", `Share our plain-English <a class="text-ultra underline" href="/for-walis/">For Walīs page</a>: once fathers see there are zero photos, zero open chat and that they speak directly to the brother before any meeting, most welcome the structure.`],
       ["What should the brother prepare before calling her father?", "Be ready to explain your deen practice, family background, occupation, living plan, marriage timeline and two local community references calmly and humbly."],
     ],
@@ -336,7 +337,7 @@ const GUIDES = [
 </ul>
 <p>Explore our dedicated <a href="/divorced-muslim-marriage-app/">divorced &amp; widowed Muslim marriage app</a> and <a href="/muslim-marriage-app-for-single-parents/">app for single Muslim parents</a>, where deal breakers come first with zero public face photos.</p>`,
     faq: [
-      ["Does a previously married sister still need a walī for remarriage?", "Schools of fiqh differ: the majority (Maliki, Shafi'i, Hanbali) still require her walī (and require her explicit spoken consent), while the Hanafi school permits a previously married adult woman to contract her own nikah while strongly encouraging family involvement. Consult your local scholar."],
+      ["Does a previously married sister still need a walī for remarriage?", `Yes. The Prophet ﷺ said, "There is no marriage without the permission of a guardian" (<a class="text-ultra underline" href="https://sunnah.com/abudawud:2085">Sunan Abi Dawud 2085</a>). Her explicit spoken consent is required too. For your own case, ask your local scholar.`],
       ["Should you ask every detail about why someone's first marriage ended?", "Ask enough to check for serious safety, character or ongoing legal/custody issues, while avoiding unnecessary probing into private past faults."],
       ["Is it allowed for a never-married Muslim to marry a divorced or widowed Muslim?", "Yes, completely permissible and praiseworthy when both share strong deen, character and compatibility. Khadijah (may Allah be pleased with her) was twice widowed when she married the Prophet ﷺ."],
     ],
@@ -356,7 +357,7 @@ const GUIDES = [
   <li><strong>Lock down relocation &amp; visa realism in week one:</strong> before feelings grow, clarify in writing who is genuinely willing to move, whether work licenses transfer across countries, and realistic spousal-visa timelines.</li>
   <li><strong>Complete all five written stages first:</strong> structured Q&amp;A across deal breakers, worldview, marriage views, lifestyle and next steps (like <a href="/how-it-works/">Muslim Matching</a>) prevents flying across borders only to discover a Stage-1 mismatch.</li>
   <li><strong>Verify independent local references in their city:</strong> her <a href="/blog/what-is-a-wali/">walī</a> should speak directly with two people in the brother's actual city (his masjid imam, teacher or married friend) who know his real-world reputation.</li>
-  <li><strong>Involve both families on a video/phone call first:</strong> let both fathers or families speak before booking travel, keeping every interaction modest and free of unsupervised private calls (<a href="/glossary/khalwah/">khalwah</a>).</li>
+  <li><strong>Let the families speak first:</strong> let both fathers or families speak on a phone or video call before booking travel. The two do not call, video-call or message each other in private. See <a href="/glossary/khalwah/">khalwah and private chat</a>.</li>
   <li><strong>Plan a chaperoned in-person family visit (<a href="/glossary/nazrah/">nazrah</a>):</strong> never contract marriage solely from online text without proper family verification and an in-person chaperoned meeting whenever feasible.</li>
 </ol>
 <p>Explore our regional guides for the <a href="/muslim-marriage-app-uk/">UK</a>, <a href="/muslim-marriage-app-usa/">USA</a>, <a href="/muslim-marriage-app-canada/">Canada</a>, <a href="/muslim-marriage-app-australia/">Australia</a>, <a href="/muslim-marriage-app-europe/">Europe</a> and the <a href="/muslim-marriage-app-middle-east/">Middle East</a>, check <a href="/muslim-marriage-red-flags/">9 marriage red flags</a>, and use our <a href="/islamic-marriage-compatibility-quiz/">12 deal-breaker check</a>.</p>`,
@@ -424,7 +425,7 @@ export function wave8GuidePages({ SITE, ORG_SCHEMA, articleSchema, faqSchema, br
 
 <div class="mt-16"></div>
 ${faqBlock(g.faq, { heading: g.faqHeading })}
-${ctaBand(g.spot + "_footer", "Looking for a righteous spouse the halal way?", "Muslim Matching has no photos and no private chat. Answer five stages of written questions, then involve her walī. Free to start.")}
+${ctaBand(g.spot + "_footer", "Looking for a righteous spouse the halal way?", "Muslim Matching has no photos and no private chat. Answer five stages of written questions, then the brother gets her walī's contact. Free to start.")}
 ${g.extraScript || ""}`,
   }));
 }

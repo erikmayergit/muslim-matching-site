@@ -20,7 +20,7 @@ export const WAVE6_GLOSSARY_TERMS = [
     title: "Nazrah in Islam: Rules of Seeing a Potential Spouse",
     desc: "What is nazrah (shari'ah viewing) in Islam? Learn how a halal first meeting works with a wali present and why seeing each other follows vetting.",
     h1: "What is nazrah in Islam?",
-    lead: "Nazrah (نظرة) is the Sunnah-approved viewing where a brother and sister who seriously intend to marry see each other modestly, usually with her walī present, before agreeing to the nikah.",
+    lead: "Nazrah (نظرة) is the Sunnah-approved viewing where a brother and sister who seriously intend to marry see each other modestly, with her walī or mahram present, before agreeing to the nikah.",
     body: `<h2>Why Islam permits nazrah before nikah</h2>
 <p>Islam forbids casual staring or private dating, yet the Sunnah encourages a man and woman seriously considering marriage to see each other honestly before contracting the <a href="/blog/what-is-nikah/">nikah</a> so there is real comfort and affection between them.</p>
 <ul>
@@ -32,7 +32,6 @@ export const WAVE6_GLOSSARY_TERMS = [
 <p>When people judge strangers purely on selfies before checking deen or deal breakers, hundreds of people see a sister's face without serious intent. On <a href="/muslim-marriage-app-no-photos/">Muslim Matching</a>, you use eyeless avatars and answer five written stages first; only when both confirm yes does her walī arrange a respectful offline <a href="/blog/first-meeting-for-marriage/">first meeting for marriage</a>.</p>`,
     faq: [
       ["Can a brother and sister meet alone for nazrah?", "No. Private seclusion (khalwah) is not permitted before nikah. Her walī or mahram should be present so the meeting remains modest and safe."],
-      ["Can a niqabi sister uncover her face during nazrah?", "Many scholars permit a sister to uncover her face briefly in front of a serious suitor in the presence of her walī for marriage compatibility, while ensuring no other non-mahrams are present. Confirm with your scholar and family."],
       ["Should nazrah happen before or after discussing deal breakers?", "Vetting major deal breakers (prayer, children, hijra, family expectations) in writing first ensures you only hold a nazrah with someone genuinely aligned for marriage."],
     ],
     related: [
@@ -91,15 +90,15 @@ export const WAVE6_GLOSSARY_TERMS = [
 <p>Haya is far deeper than clothing alone; it shapes how a Muslim speaks, writes, shares photos and conducts every step toward <a href="/blog/what-is-nikah/">nikah</a>:</p>
 <ul>
   <li><strong>Guarding privacy and images:</strong> refusing to broadcast personal photos to thousands of strangers online.</li>
-  <li><strong>Purposeful speech:</strong> avoiding flirting, late-night emotional messaging and <a href="/glossary/khalwah/">khalwah</a> before marriage.</li>
-  <li><strong>Honouring families:</strong> bringing her <a href="/blog/what-is-a-wali/">walī</a> into the process cleanly instead of hiding a secret relationship.</li>
+  <li><strong>Guarded speech:</strong> no flirting, no private messaging and no <a href="/glossary/khalwah/">khalwah</a> before marriage.</li>
+  <li><strong>Honouring families:</strong> going to her <a href="/blog/what-is-a-wali/">walī</a> instead of hiding a secret relationship.</li>
 </ul>
 <h2>Haya does not mean avoiding honest questions</h2>
 <p>Modesty never means staying silent about essential marriage matters like prayer, children, <a href="/blog/mahr-islam/">mahr</a>, <a href="/glossary/nafaqah/">nafaqah</a> or living arrangements. Clear, respectful written questions protect both sides. Explore how <a href="/muslim-marriage-app-for-practising-muslims/">Muslim Matching is built for practising Muslims</a> and <a href="/muslim-marriage-app-for-hijabi-niqabi/">hijabi &amp; niqabi sisters</a>.</p>`,
     faq: [
       ["Does haya apply to Muslim men as well as women?", "Yes. Haya is a core branch of faith for both brothers and sisters, including lowering the gaze, speaking respectfully, avoiding flirting and approaching a sister's walī honourably."],
       ["Can you ask direct deal-breaker questions while keeping haya?", "Yes. Asking clear, dignified written questions about faith, family, finances and expectations is responsible preparation for nikah, not immodesty."],
-      ["How do I protect my haya on marriage apps?", "Avoid apps that push photo galleries and unlimited private chat, involve your walī early, and keep discussions structured around marriage compatibility."],
+      ["How do I protect my haya on marriage apps?", "Avoid apps with photo galleries and private chat, tell your walī before you join, and do not talk, call or chat in private with someone who is not your mahram."],
     ],
     related: [
       ["/glossary/nazrah/", "Nazrah in Islam"],
@@ -164,7 +163,7 @@ export const WAVE6_GLOSSARY_TERMS = [
     faq: [
       ["Where is rahmah mentioned for marriage in the Qur'an?", `Allah mentions creating spouses for tranquility (<a class="text-ultra underline" href="/glossary/sakinah/">sakinah</a>) and placing love (<a class="text-ultra underline" href="/glossary/mawaddah/">mawaddah</a>) and mercy (rahmah) between them in <a class="text-ultra underline" href="https://quran.com/30/21" rel="noopener">Qur'an 30:21</a>.`],
       ["Does rahmah mean tolerating abuse or harm?", "No. Mercy in Islam never requires enduring abuse, oppression or denial of Islamic rights. Harm must be addressed through family intervention, scholarly counsel and, where necessary, separation."],
-      ["How do I check for character and rahmah before marrying?", "Speak with community references who know their daily temper, read their thoughtful written answers on conflict resolution, and involve your walī early."],
+      ["How do I check for character and rahmah before marrying?", "Have your walī or family ask community references who know their daily temper, read their thoughtful written answers on conflict resolution, and involve your walī from the start."],
     ],
     related: [
       ["/glossary/sakinah/", "Sakinah in marriage"],
@@ -376,7 +375,7 @@ function buildWave6GlossaryTerm(t, helpers, totalTerms) {
 
 <div class="mt-16"></div>
 ${faqBlock(t.faq, { heading: `Questions about ${t.term.toLowerCase()}` })}
-${ctaBand(`glossary_${t.slug}_footer`, "Looking for a spouse the halal way?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then involve her walī. Free.")}`;
+${ctaBand(`glossary_${t.slug}_footer`, "Looking for a spouse the halal way?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then the brother gets her walī's contact. Free.")}`;
 
   return {
     path: t.path,

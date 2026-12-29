@@ -768,7 +768,7 @@ ${ctaBand("kw_nophoto_footer", "Check compatibility first, before her walī gets
 <p>There are no photos, no chat and no calls. When you both say yes to each other's profile, you answer five stages of questions in writing:</p>
 ${FIVE_STAGES}
 <h2>Free, but not for everyone</h2>
-<p>There's no chat and nobody has a photo. If you want either, another app will suit you better. We're also new and small, so in some cities you'll find only a few people. Here is <a href="/is-muslim-matching-legit/">who runs Muslim Matching</a>.</p>
+<p>There's no chat and nobody has a photo. That is on purpose. We're also new and small, so in some cities you'll find only a few people. Here is <a href="/is-muslim-matching-legit/">who runs Muslim Matching</a>.</p>
 ${MORE_LIKE(FREE_PATH)}
 <p class="!text-sm">Getting to know someone the halal way: ${HALAL_SET.slice(0, 14).map(([p, t]) => `<a href="${p}">${t}</a>`).join(" · ")}</p></div>
   <div class="mx-auto w-full max-w-[290px] lg:sticky lg:top-24" data-reveal="2"><div class="phone">${IMG("01-browse", "Browsing profiles on Muslim Matching for free, with avatars instead of photos")}</div></div>
@@ -845,7 +845,7 @@ ${ctaBand("kw_swipe_footer", "Read first, then ask", "It's free on iPhone, Andro
 <h2>Your data</h2>
 <p>Our database is in Ireland. We don't sell your data and there are no ads. An AI model checks what you write before others see it. It gets only the text, not your account. You can delete your account in the settings at any time. Our <a href="/privacy">privacy policy</a> has the details.</p>
 <h2>What we can't promise</h2>
-<p>We don't check IDs, and what people write may not be true. Bring in your family and your walī before anyone agrees to a nikah. We're also new and small, so in some cities you'll find only a few people.</p>
+<p>We don't check IDs, and what people write may not be true. Tell your walī from the first day, and let him ask about the man. We're also new and small, so in some cities you'll find only a few people.</p>
 ${MORE_LIKE(PRIV_PATH)}</div>
   <div class="mx-auto w-full max-w-[290px] lg:sticky lg:top-24" data-reveal="2"><div class="phone">${IMG("05-safety", "Safety and privacy on Muslim Matching: no photos, no chat, report and block")}</div></div>
 </section>
@@ -868,7 +868,7 @@ ${ctaBand("kw_private_footer", "Look for a spouse in private", "It's free on iPh
   <div class="prose-page max-w-2xl min-w-0" data-reveal>${byline28}
 ${o.body}
 ${o.app === false ? "" : `<h2>How Muslim Matching does it</h2>
-<p>Muslim Matching is a marriage app, not a dating app. Nobody has a photo, and there's no chat and no calls. Two people who both say yes answer five stages of questions in writing. When both are sure, the brother gets her walī's number. You can bring your walī or family in at any stage, and it's free to start.</p>`}
+<p>Muslim Matching is a marriage app, not a dating app. Nobody has a photo, and there's no chat and no calls. Two people who both say yes answer five stages of questions in writing. When both are sure, the brother gets her walī's number. Our advice to every sister: tell your walī before you join. It's free to start.</p>`}
 <p>Read next: ${o.next.map(([p, t]) => `<a href="${p}">${t}</a>`).join(", ")}.</p>
 <p class="!text-sm">More on getting to know someone the halal way: ${HALAL_SET.filter(([p]) => p !== o.path).map(([p, t]) => `<a href="${p}">${t}</a>`).join(" · ")}</p></div>
   <div class="mx-auto w-full max-w-[290px] lg:sticky lg:top-24" data-reveal="2"><div class="phone">${IMG(o.img, o.alt)}</div></div>
@@ -878,7 +878,8 @@ ${faqBlock(o.faq, { heading: o.faqHeading })}
 ${ctaBand(o.spot + "_footer", o.cta || "Get to know someone the halal way", "It's free on iPhone, Android and in your browser.")}`,
     });
   };
-  const ASK_SCHOLAR = `<p class="!text-sm">This page gives the view most scholars hold, in plain words. For your own case, ask a scholar you trust.</p>`;
+  // The note on every page here that names scholars (same words as on the five pages rewritten first).
+  const SCHOLARS_NOTE = `<p class="!text-sm">This page gives the rulings of the scholars it names, each with a link to his own words. For your own case, ask a scholar you trust.</p>`;
 
   G({ path: "/halal-dating-app/", crumb: "Halal dating app", spot: "kw_hdapp", eyebrow: "Halal dating app",
     title: "Halal Dating App for Muslims: the Marriage Way",
@@ -889,7 +890,7 @@ ${ctaBand(o.spot + "_footer", o.cta || "Get to know someone the halal way", "It'
 <p>What matters is what an app makes you do. The scholars forbid being alone with a stranger of the other gender (<a href="/glossary/khalwah/">khalwah</a>), private talk and chat between the two, and a "relationship" before the nikah. Shaykh al-Fawzan says correspondence between a man and a woman <a href="https://al-fatawa.com/fatwa/1061673">without her walī is haram</a>. So ask these questions about any app:</p>
 <ul>
   <li><strong>Is the goal marriage?</strong> Or does the app make money from you staying single and chatting?</li>
-  <li><strong>Is there private chat?</strong> The scholars do not allow it between a man and a woman who are not mahram, also when they want to marry.</li>
+  <li><strong>Is there private chat?</strong> Shaykh <a href="https://al-fatawa.com/fatwa/5395">Ibn Uthaymeen</a> and Shaykh <a href="https://al-fatawa.com/fatwa/1061673">al-Fawzan</a> do not allow it between a man and a woman who are not mahram, also when they want to marry.</li>
   <li><strong>Does the walī come in?</strong> And when: at the start, at the end, or never?</li>
   <li><strong>Are there photos?</strong> A photo is not the look Islam allows. That look is at a meeting with her mahram present.</li>
 </ul>
@@ -905,7 +906,7 @@ ${table(["", "Most \"halal dating\" apps", "Muslim Matching"], [
       ["Is there a halal dating app?", "Dating is not halal, with or without a plan to marry, so no app can make it halal. What exists are marriage apps with limits. Muslim Matching has no photos and no chat, and it ends with her walī."],
       ["Is Muslim Matching a dating app?", "No. It's a marriage app for Muslims aged 18 or older. You answer questions about marriage in writing, then the brother calls her walī."],
       ["Is it free?", "You can browse, send 5 requests every 12 hours, and when someone accepts, do all five stages and reach her walī without paying. Seeing and accepting requests sent to you needs Premium."],
-      ["Are Muslim dating apps haram?", "An app with photos and private chat leads to what the scholars forbid: private talk, flirting and meeting alone. Shaykh al-Fawzan says marriage websites are not from the ways of Islam, because they can lead to evil and go past the women's guardians. So check that an app has no private chat and that it leads to her walī."],
+      ["Are Muslim dating apps haram?", "An app with photos and private chat leads to private talk, flirting and meeting alone. Shaykh al-Fawzan was asked about marriage websites where men and women enter their details. He said this is not from the ways of Islam: it can lead to evil and it goes past the women's guardians. The way of Islam, he said, is to ask for her from her walī and her family, not through the internet. For any app, ours too, ask a scholar you trust. What you can see for yourself: is there private chat, are photos shown, and does it lead to her walī or go around him?"],
     ],
     faqHeading: "About halal dating apps", img: "01-browse", alt: "Browsing profiles on Muslim Matching, a marriage app with avatars instead of photos",
     next: [["/halal-dating-rules/", "halal dating rules"], ["/halal-dating/", "what to do instead of halal dating"], ["/free-muslim-marriage-app/", "what is free on Muslim Matching"]] });
@@ -933,7 +934,7 @@ ${table(["", "Most \"halal dating\" apps", "Muslim Matching"], [
     faq: [
       ["What is halal dating?", "People use the words for the way to marriage within Islam's limits: marriage as the goal, her walī first, no private talk and no being alone together."],
       ["Is halal dating allowed in Islam?", "Looking for a husband or a wife through her walī is allowed. Dating, private chats and a relationship before the nikah are not."],
-      ["Can we text if we want to get married?", "No. The scholars do not allow private messages between a man and a woman who are not mahram, also when they want to marry. He goes to her walī. See our page on texting before marriage."],
+      ["Can we text if we want to get married?", "No. Shaykh Ibn Uthaymeen and Shaykh al-Fawzan do not allow private messages between a man and a woman who are not mahram, also when they want to marry. He goes to her walī. See our page on texting before marriage."],
       ["How long should it take from the first step to the nikah?", "As short as you can. Our advice: weeks, not years. The longer it runs, the harder it gets to keep the limits."],
     ],
     faqHeading: "About halal dating rules", img: "game-map", alt: "The five stages of written questions in Muslim Matching",
@@ -941,25 +942,34 @@ ${table(["", "Most \"halal dating\" apps", "Muslim Matching"], [
 
   G({ path: "/halal-relationship-before-marriage/", crumb: "Halal relationship before marriage", spot: "kw_hrel", eyebrow: "Before the nikah",
     title: "Halal Relationship Before Marriage: What Islam Allows",
-    desc: "Can you have a halal relationship before marriage? What Islam allows: getting to know someone for nikah, with limits, the walī and a clear end.",
+    desc: "Can you have a halal relationship before marriage? No. The only halal relationship is marriage. What Islam allows before the nikah, with the scholars' rulings.",
     h1: "A halal relationship before marriage: what Islam allows",
-    lead: "In Islam the only halal relationship between a man and a woman who aren't mahram is marriage. Before that, you may get to know someone for marriage. Here's the difference.",
-    body: `${ASK_SCHOLAR}
-<h2>Relationship or getting to know?</h2>
-${table(["", "A \"relationship\"", "Getting to know for marriage"], [
+    lead: "In Islam the only halal relationship between a man and a woman who aren't mahram is marriage. Before the nikah there is no relationship, also not a \"halal\" one. What Islam gives is a short way to marriage, and it goes through her walī.",
+    body: `${SCHOLARS_NOTE}
+<h2>Is there a halal relationship before marriage?</h2>
+<p>No. Abu Khadeejah writes that <a href="https://abukhadeejah.com/fornication-adultery-and-pornography/">Islam has no boyfriend and girlfriend relationship</a>. The Permanent Committee of scholars says friendship between a woman and men who are not her mahram, or the other way round, is <a href="https://al-fatawa.com/fatwa/108708">among the gravest of forbidden things</a>. A plan to marry does not make private talk or meetings allowed.</p>
+<h2>A relationship, or the way to marriage?</h2>
+${table(["", "A \"relationship\"", "The way to marriage"], [
   { name: "Goal", cells: ["Being together", "A yes or no to nikah"] },
-  { name: "How long", cells: ["Open-ended", "Short, with a decision"] },
-  { name: "Family", cells: ["Often kept secret", "Her walī knows"] },
-  { name: "Being alone", cells: ["Normal", "Avoided"] },
-], "A relationship and getting to know someone for marriage")}
+  { name: "How long", cells: ["Months or years", "As short as it takes to decide"] },
+  { name: "Family", cells: ["Often kept secret", "He goes to her walī first"] },
+  { name: "Contact", cells: ["Private chats, calls and meetings", "He speaks to her walī. The two speak only when they meet with her walī or mahram present"] },
+  { name: "Being alone", cells: ["Normal", "Never"] },
+], "A relationship and the way to marriage")}
 <h2>What you can do before the nikah</h2>
-<p>Ask the big questions, meet without being alone, and make <a href="/blog/istikhara/">istikhāra</a>. The limits are in our <a href="/halal-dating-rules/">halal dating rules</a>.</p>
+<ol>
+  <li><strong>He goes to her walī.</strong> Shaykh Ibn Uthaymeen says the lawful way for a man who wants a woman is <a href="https://al-fatawa.com/fatwa/5395">to propose to her through her family and then marry her</a>.</li>
+  <li><strong>Both sides ask about each other.</strong> Family, friends, the imam, people at work.</li>
+  <li><strong>You meet with her walī or mahram in the room.</strong> He may look at her, and both ask their questions there.</li>
+  <li><strong>Both make <a href="/blog/istikhara/">istikhāra</a>.</strong> Then a yes or a no.</li>
+</ol>
+<p>There are no private talks, calls or chats between the two. Shaykh al-Fawzan says correspondence between a man and a woman <a href="https://al-fatawa.com/fatwa/1061673">without her walī is haram</a>. All the limits are in our <a href="/halal-dating-rules/">halal dating rules</a>.</p>
 <h2>When it becomes a halal relationship</h2>
-<p>At the nikah. Before that, an <a href="/halal-engagement-rules-in-islam/">engagement</a> is a promise, not a marriage, so the same limits still apply.</p>`,
+<p>At the nikah. Before that, an <a href="/halal-engagement-rules-in-islam/">engagement</a> is a promise, not a marriage, so the same limits still apply. The Permanent Committee says <a href="https://al-fatawa.com/fatwa/108033">she is a stranger to him until the contract</a>.</p>`,
     faq: [
-      ["Is a halal relationship before marriage possible?", "Most scholars say the only halal relationship is marriage. Before it, getting to know someone for marriage is allowed, with limits."],
-      ["Is being engaged a halal relationship?", "An engagement is a promise to marry. Most scholars say the couple is still not allowed to be alone or touch until the nikah."],
-      ["Can we keep it secret from our families?", "Hiding it is a sign something is wrong. Her walī should know, and most schools need him for the nikah."],
+      ["Is a halal relationship before marriage possible?", "No. The only halal relationship between a man and a woman who are not mahram is marriage. A man who wants to marry goes to her walī."],
+      ["Is being engaged a halal relationship?", "No. An engagement is a promise to marry. The Permanent Committee of scholars says that before the contract he may not be alone with her, shake her hand or go out with her, because she is still a stranger to him."],
+      ["Can we keep it secret from our families?", "No. Her walī is the first person a serious man speaks to, and the nikah needs him. If someone asks you to keep it secret, stop."],
     ],
     faqHeading: "About halal relationships before marriage", img: "game-answer", alt: "Answering a marriage question in writing on Muslim Matching",
     next: [["/halal-dating-rules/", "halal dating rules"], ["/halal-engagement-rules-in-islam/", "engagement rules in Islam"], ["/love-before-marriage-in-islam/", "love before marriage in Islam"]] });
@@ -984,7 +994,7 @@ ${table(["", "A \"relationship\"", "Getting to know for marriage"], [
 <h2>How long should it take?</h2>
 <p>As short as you can make it. Once the big questions are answered, the next step is the nikah, not more waiting.</p>`,
     faq: [
-      ["Is the talking stage haram in Islam?", "Yes. The scholars do not allow private talks, calls or chats between a man and a woman who are not mahram, also when they want to marry. He goes to her walī."],
+      ["Is the talking stage haram in Islam?", "Yes. Shaykh Ibn Uthaymeen and Shaykh al-Fawzan do not allow private talks, calls or chats between a man and a woman who are not mahram, also when they want to marry. He goes to her walī."],
       ["How do we get to know each other then?", "Through her walī. Both sides ask about each other, and you meet with her walī or mahram in the room and ask your questions there."],
       ["What should we ask at the meeting?", "Deen, family, money, children, where to live and the mahr."],
     ],
@@ -995,24 +1005,26 @@ ${table(["", "A \"relationship\"", "Getting to know for marriage"], [
     title: "Love Before Marriage in Islam: Is a Love Marriage Allowed?",
     desc: "Is love before marriage haram? Is a love marriage allowed in Islam? Feelings, actions and how to turn love into a halal nikah.",
     h1: "Love before marriage in Islam",
-    lead: "Can Muslims fall in love before marriage? Is a love marriage allowed? Most scholars make one simple split: feelings are one thing, what you do with them is another.",
-    body: `${ASK_SCHOLAR}
-<h2>Feelings aren't a sin</h2>
-<p>You can't always choose who you like. Most scholars say a feeling you didn't seek isn't a sin. What counts is what you do next: chasing it in private, or taking it to marriage.</p>
+    lead: "Can Muslims fall in love before marriage? Is a love marriage allowed? The answer has two parts: the feeling is one thing, what you do with it is another.",
+    body: `${SCHOLARS_NOTE}
+<h2>The feeling, and what you do with it</h2>
+<p>Shaykh Ibn Uthaymeen says a man may <a href="https://al-fatawa.com/fatwa/2944">ask Allah to make marriage to a certain woman easy</a>, and he warns against an attachment that leads to temptation. What is haram is what often comes with it: time alone, private talk and touch before the nikah.</p>
 <h2>Is a love marriage allowed?</h2>
-<p>Yes. Marrying someone you like is allowed, and both must agree to the nikah. What isn't allowed is the haram on the way: a secret relationship, being alone together, touching.</p>
+<p>Yes, when both agree and her walī gives her in marriage. What isn't allowed is the haram on the way: a secret relationship, private talks, calls and chats, being alone together, touching. If there was haram contact before, Shaykh Ibn Baz says <a href="https://al-fatawa.com/fatwa/84585">both must repent of what was haram between them</a>.</p>
 <h2>How to turn it into a nikah</h2>
+<p>Shaykh Ibn Uthaymeen says the lawful way for a man who loves a woman is <a href="https://al-fatawa.com/fatwa/5395">to propose to her through her family</a>, with no letters and no calls. Shaykh Ibn Baz told a young man who loved a girl <a href="https://al-fatawa.com/fatwa/93035">not to talk to her on the phone, and to ask for her from her walī</a>.</p>
 <ol>
-  <li>Stop the private talk.</li>
+  <li>Stop the contact: no private talks, calls or chats.</li>
   <li>The brother goes to her <a href="/blog/what-is-a-wali/">walī</a>, or his family does. Our <a href="/wali-intro-template/">walī intro template</a> helps.</li>
-  <li>Both families ask their questions.</li>
+  <li>Both sides ask about each other.</li>
+  <li>You meet with her walī or mahram in the room, and ask your questions there.</li>
   <li>Make <a href="/blog/istikhara/">istikhāra</a>, then decide.</li>
 </ol>
 <h2>If the families say no</h2>
-<p>Listen to the reason first. If you think it's unfair, ask a scholar or an imam both sides respect to help.</p>`,
+<p>Listen to the reason first. If you think it's unfair, ask a scholar or an imam both sides respect to help. A no is never a reason to keep the contact going, or to marry in secret without her walī.</p>`,
     faq: [
-      ["Is love before marriage haram?", "Most scholars say feelings you didn't seek aren't a sin. A secret relationship, being alone together and touching are."],
-      ["Is a love marriage allowed in Islam?", "Yes. Both must agree to the nikah, and most schools need her walī. Liking each other is fine."],
+      ["Is love before marriage haram?", "Shaykh Ibn Uthaymeen says a man may ask Allah to make marriage to a certain woman easy, and he warns against an attachment that leads to temptation. What is haram is a secret relationship, private talk, time alone and touch before the nikah."],
+      ["Is a love marriage allowed in Islam?", "Yes, when both agree and her walī gives her in marriage. If there was haram contact before, Shaykh Ibn Baz says both must repent of it."],
       ["Can a Muslim fall in love with a Christian?", `Feelings can happen to anyone. Who a Muslim may marry is a separate question. See <a class="text-ultra underline" href="/blog/can-a-muslim-marry-a-christian/">can a Muslim marry a Christian?</a>`],
     ],
     faqHeading: "About love before marriage in Islam", img: "game-wali", alt: "The walī step at the end of a match on Muslim Matching",
@@ -1020,52 +1032,56 @@ ${table(["", "A \"relationship\"", "Getting to know for marriage"], [
 
   G({ path: "/chaperone-in-islam/", crumb: "Chaperone in Islam", spot: "kw_chaperone", eyebrow: "The third person",
     title: "Chaperone in Islam: Who Can Be One and When You Need One",
-    desc: "What a chaperone is in Islam, who can be one (usually a mahram), and when you need one while getting to know someone for marriage.",
+    desc: "What a chaperone is in Islam, who can be one (her walī or a mahram), and why a man and a woman never meet alone before the nikah.",
     h1: "A chaperone in Islam",
-    lead: "When a man and a woman meet to decide about marriage, Islam says they shouldn't be alone. A chaperone is the third person who means you're never alone together.",
-    body: `${ASK_SCHOLAR}
+    lead: "When a man and a woman meet to decide about marriage, they are never alone. A chaperone is the third person in the room: her walī or her mahram.",
+    body: `${SCHOLARS_NOTE}
 <h2>Why a chaperone</h2>
-<p>Most scholars say a man and a woman who aren't <a href="/blog/mahram/">mahram</a> to each other shouldn't be alone together (<a href="/glossary/khalwah/">khalwah</a>). A third person changes that.</p>
+<p>A man and a woman who aren't <a href="/blog/mahram/">mahram</a> to each other may not be alone together (<a href="/glossary/khalwah/">khalwah</a>). That holds when they want to marry too. The Permanent Committee of scholars says that before the contract <a href="https://al-fatawa.com/fatwa/108033">she is still a stranger to him</a>, and that he sees her with her mother, her father or another person present.</p>
+<p>The chaperone is there for the meeting, where he may look at her and both ask their questions. He does not open the door to calls, chats or going out together.</p>
 <h2>Who can be the chaperone</h2>
 <ul>
-  <li>Her father, brother or another <a href="/blog/what-is-a-wali/">walī</a>.</li>
-  <li>Another mahram of hers, like an uncle.</li>
-  <li>Family from both sides, at a family meeting.</li>
+  <li>Her father, brother or another <a href="/blog/what-is-a-wali/">walī</a>. Abu Khadeejah writes that a meeting between a man and a woman for marriage <a href="https://abukhadeejah.com/there-is-no-place-for-trickery-and-deception-in-a-meeting-between-a-couple-for-marriage/">must include her guardian</a>, normally her father.</li>
+  <li>Her mother or another of her family can sit with them too, next to her walī.</li>
+  <li>Family from both sides, with her walī there.</li>
 </ul>
 <p>Not sure who counts as mahram? Use our <a href="/mahram-checker/">mahram checker</a>.</p>
 <h2>What about online?</h2>
-<p>Being alone isn't only about a room. Late-night private chat can lead to the same things. Many families ask that a walī can read along, or that there's no private chat at all.</p>
+<p>A chaperone is for a meeting in a room. There is no chaperone for a chat. Shaykh al-Fawzan was asked about a man who speaks to the woman when her walī allows it. He said that as long as she has a walī, <a href="https://al-fatawa.com/fatwa/1104881">he speaks with her walī and does not go past him to her</a>. So her walī is not someone who reads along. He is the one the man speaks to.</p>
+<p>Calls are closed in the same way. Shaykh Ibn Uthaymeen says that even after the proposal <a href="https://al-fatawa.com/fatwa/67665">he does not talk to her on the phone</a>, and that he asks her family what he wants to know.</p>
 <h2>A first meeting with a chaperone</h2>
-<p>Pick a public place or a family home, keep it short, and bring your questions. Our guide to the <a href="/blog/first-meeting-for-marriage/">first meeting for marriage</a> has a list.</p>`,
+<p>Meet with her walī or mahram in the room, for example at her family's home. He may look at her, and the Permanent Committee says <a href="https://al-fatawa.com/fatwa/108035">he may speak to her at the viewing</a>, without being alone with her. Bring your questions. Our guide to the <a href="/blog/first-meeting-for-marriage/">first meeting for marriage</a> has a list.</p>`,
     faq: [
-      ["Do you need a chaperone to meet for marriage?", "Most scholars say yes, so the two aren't alone together. It's usually her walī or another mahram."],
-      ["Can a friend be a chaperone?", "Many scholars prefer a mahram or family member. Ask a scholar for your case."],
-      ["Do I need a chaperone online?", "Private chat can lead to the same problems as being alone. Let her walī read along, or use an app without private chat."],
+      ["Do you need a chaperone to meet for marriage?", "Yes. A man and a woman who are not mahram may not be alone together, also when they want to marry. Her walī or another mahram is in the room."],
+      ["Can a friend be a chaperone?", "Abu Khadeejah writes that a meeting between a man and a woman for marriage must include her guardian, normally her father. So her walī is the one to be there. For your own case, ask a scholar you trust."],
+      ["Do I need a chaperone online?", "There is no chaperone for a chat. Shaykh al-Fawzan says that as long as she has a walī, the man speaks with her walī and does not go past him to her. So there is no private chat or call between the two, also not when her walī reads along."],
     ],
     faqHeading: "About a chaperone in Islam", img: "05-safety", alt: "Safety on Muslim Matching: no private chat, report and block",
-    next: [["/halal-dating-rules/", "halal dating rules"], ["/blog/first-meeting-for-marriage/", "the first meeting for marriage"], ["/muslim-marriage-app-with-wali/", "an app with the walī built in"]] });
+    next: [["/halal-dating-rules/", "halal dating rules"], ["/blog/first-meeting-for-marriage/", "the first meeting for marriage"], ["/muslim-marriage-app-with-wali/", "an app that leads to her walī"]] });
 
   G({ path: "/taaruf/", crumb: "Taaruf", spot: "kw_taaruf", eyebrow: "Ta'āruf",
     title: "Taaruf Meaning: How Ta'aruf for Marriage Works, Step by Step",
     desc: "Taaruf (ta'āruf) means getting to know each other for marriage. What it means, the steps, the CV, the meeting, and how long it takes.",
     h1: "Taaruf: getting to know each other for marriage",
-    lead: "Ta'āruf is an Arabic word for getting to know each other. In Indonesia, Malaysia and Singapore, \"taaruf\" means getting to know someone for marriage, with limits and with the family involved.",
-    body: `<h2>The steps of taaruf</h2>
+    lead: "Ta'āruf is an Arabic word for getting to know each other. In Indonesia, Malaysia and Singapore, \"taaruf\" is the name for the way to marriage without dating: through the family and her walī, with no private talk between the two.",
+    body: `${SCHOLARS_NOTE}
+<h2>The steps of taaruf</h2>
 <ol>
   <li><strong>The CV.</strong> Both write a short marriage CV: deen, family, education, work, what you're looking for. Our <a href="/blog/muslim-marriage-cv/">marriage CV maker</a> and <a href="/muslim-marriage-biodata-examples/">biodata examples</a> help.</li>
-  <li><strong>Through a go-between.</strong> A teacher, an ustadh or family passes the CVs on, so the two don't talk alone.</li>
-  <li><strong>Questions.</strong> Each side asks what matters to them.</li>
-  <li><strong>Seeing each other.</strong> A meeting, usually with family present, to decide (<a href="/glossary/nazrah/">nazrah</a>).</li>
-  <li><strong>The proposal.</strong> If both say yes, the <a href="/glossary/khitbah/">khitbah</a>, then the nikah.</li>
+  <li><strong>Through her walī.</strong> A teacher, an ustadh or family passes the CVs on, and the man's side speaks to her <a href="/blog/what-is-a-wali/">walī</a>. The two do not write to each other or call each other. Shaykh al-Fawzan says the man <a href="https://al-fatawa.com/fatwa/1107139">corresponds with her walī, not with her</a>.</li>
+  <li><strong>Asking about each other.</strong> Each side asks the people who know the other: family, friends, the imam, people at work.</li>
+  <li><strong>The meeting.</strong> They meet with her walī or mahram in the room. He may look at her (<a href="/glossary/nazrah/">nazrah</a>), and both ask their questions there.</li>
+  <li><strong>The proposal.</strong> Both pray <a href="/blog/istikhara/">istikhara</a>. If both say yes, the <a href="/glossary/khitbah/">khitbah</a>, then the nikah.</li>
 </ol>
 <h2>How long does taaruf take?</h2>
 <p>Often a few weeks to a few months. Either side can say no at any step, without hard feelings.</p>
 <h2>Taaruf and dating</h2>
-<p>Dating has no end point and often no family. Taaruf has one goal, a yes or no to marriage, and the family is there from the start.</p>`,
+<p>Dating has no end point and often no family. Taaruf has one goal, a yes or no to marriage. Her walī is there from the start, and the two have no private talks, calls or chats.</p>
+<p>The name does not make it halal. Chatting on an app or meeting for a coffee and calling it taaruf is dating with a new name. Shaykh al-Fawzan says correspondence between a man and a woman <a href="https://al-fatawa.com/fatwa/1061673">without her walī is haram</a>.</p>`,
     faq: [
-      ["What does taaruf mean?", "Ta'āruf is Arabic for getting to know each other. In Southeast Asia it means getting to know someone for marriage, with limits and family involved."],
-      ["Is there a taaruf app?", "Several apps call themselves that. Muslim Matching follows the same idea: no photos, no chat, written questions, then the walī. The app is in Indonesian, English and six other languages."],
-      ["Can you see each other during taaruf?", "Yes. Seeing each other to decide is allowed (the nazrah), as long as you aren't alone. Usually family is there."],
+      ["What does taaruf mean?", "Ta'āruf is Arabic for getting to know each other. In Southeast Asia it is the name for the way to marriage without dating: through the family and her walī, with no private talk between the two."],
+      ["Is there a taaruf app?", "Several apps call themselves that. Muslim Matching has no photos, no chat and no calls. Matched users answer written questions in five stages, then the brother gets her walī's contact. The app is in Indonesian, English and six other languages."],
+      ["Can you see each other during taaruf?", "Yes. He may look at her to decide (the nazrah), with her walī or mahram in the room. Shaykh Ibn Uthaymeen says a photo of her does not do what the look does."],
     ],
     faqHeading: "About taaruf", img: "03-full-profile", alt: "A Muslim Matching profile that works like a taaruf CV: deen, roots and goals",
     next: [["/blog/muslim-marriage-cv/", "make a marriage CV"], ["/glossary/khitbah/", "khitbah, the proposal"], ["/how-to-get-to-know-someone-for-marriage-in-islam/", "getting to know someone for marriage"]] });
@@ -1074,22 +1090,26 @@ ${table(["", "A \"relationship\"", "Getting to know for marriage"], [
     title: "How to Propose in Islam: the Islamic Way, Step by Step",
     desc: "How to propose in Islam, for brothers and sisters: who to ask, what to say to her walī, and what happens after a yes.",
     h1: "How to propose in Islam",
-    lead: "In Islam a proposal (khitbah) usually goes to the family, not to the person alone. Here's how to do it as a brother, and how a sister can do it too.",
-    body: `<h2>For brothers: propose to her walī</h2>
+    lead: "In Islam a proposal (khitbah) goes to her walī, not to her in private. Here's how to do it as a brother, and how a sister can do it too.",
+    body: `${SCHOLARS_NOTE}
+<h2>For brothers: propose to her walī</h2>
+<p>Shaykh Ibn Uthaymeen says the lawful way for a man who wants a woman is <a href="https://al-fatawa.com/fatwa/5395">to propose to her through her family and then marry her</a>. So your first serious word goes to her walī, not to her.</p>
 <ol>
   <li><strong>Find out who her walī is.</strong> Usually her father. See <a href="/blog/what-is-a-wali/">what a walī is</a>.</li>
   <li><strong>Make contact.</strong> Call him, or ask your father or an imam to. Our <a href="/wali-intro-template/">walī intro template</a> gives you the words.</li>
   <li><strong>Tell him who you are.</strong> Your deen, family, work and plans. Bring a <a href="/blog/muslim-marriage-cv/">marriage CV</a>.</li>
   <li><strong>Expect questions.</strong> Here are the <a href="/muslim-marriage-questions-for-wali/">questions a walī often asks</a>.</li>
+  <li><strong>See her with her walī or mahram in the room.</strong> You may look at her, and both of you ask your questions there.</li>
   <li><strong>Give them time.</strong> They will ask about you and make istikhāra.</li>
 </ol>
 <h2>For sisters: you can propose too</h2>
-<p>A woman may let a man know she's interested, through her walī or someone she trusts. Khadījah, may Allah be pleased with her, sent word to the Prophet ﷺ that she wished to marry him.</p>
+<p>A woman may start it too, through her walī. Shaykh Ibn Baz says that a woman who wishes to marry a man <a href="https://al-fatawa.com/fatwa/93035">tells her guardians and asks them to look into it</a> in the lawful way. Her walī then speaks to the man or his family.</p>
 <h2>After a yes</h2>
-<p>The families agree on the <a href="/blog/mahr-islam/">mahr</a>, the date and the <a href="/nikah-nama-conditions-builder/">conditions</a>. An engagement is a promise, so the <a href="/halal-engagement-rules-in-islam/">engagement rules</a> still apply until the nikah.</p>`,
+<p>The families agree on the <a href="/blog/mahr-islam/">mahr</a>, the date and the <a href="/nikah-nama-conditions-builder/">conditions</a>. An engagement is a promise, so the <a href="/halal-engagement-rules-in-islam/">engagement rules</a> still apply until the nikah.</p>
+<p>A yes does not open calls or chats between the two. The Permanent Committee of scholars says <a href="https://al-fatawa.com/fatwa/108033">she is a stranger to him until the contract</a>. Shaykh al-Albani told an engaged woman who wanted to fix the wedding date to <a href="https://al-fatawa.com/fatwa/8141">let her guardian do the talking</a>. What has to be arranged, he arranges with her walī.</p>`,
     faq: [
-      ["How do you propose to a girl the Islamic way?", "Go to her walī, usually her father, yourself or through your family or an imam. Tell him who you are and that you want to marry her."],
-      ["Can a woman propose to a man in Islam?", "Yes. She can let him know through her walī or someone she trusts. Khadījah, may Allah be pleased with her, did so with the Prophet ﷺ."],
+      ["How do you propose to a girl the Islamic way?", "Go to her walī, usually her father, yourself or through your family or an imam. Tell him who you are and that you want to marry her. Don't propose to her in a private message."],
+      ["Can a woman propose to a man in Islam?", "Yes, through her walī. Shaykh Ibn Baz says that a woman who wishes to marry a man tells her guardians and asks them to look into it. Her walī then speaks to the man or his family."],
       ["Do I need a ring to propose?", "No. A ring is a custom, not part of the Islamic proposal."],
     ],
     faqHeading: "About proposing in Islam", img: "game-wali", alt: "On Muslim Matching the brother gets her walī's number when both are sure",
@@ -1099,9 +1119,12 @@ ${table(["", "A \"relationship\"", "Getting to know for marriage"], [
     title: "How to Get to Know Someone for Marriage in Islam",
     desc: "How to get to know someone before marriage in Islam: who to ask about the person, what to ask, and the red flags to watch for.",
     h1: "How to get to know someone for marriage in Islam",
-    lead: "You can't marry a stranger, and you can't date. So how do you get to know someone for marriage in Islam? With clear questions, the family and a time limit.",
-    body: `<h2>Ask around before you say yes</h2>
-<p>What someone writes about themselves is only half the picture. The other half comes from people who know the person.</p>
+    lead: "Islam does not ask you to marry a stranger, and it does not allow dating or private talk. So how do you get to know someone for marriage in Islam? Through her walī, the people who know the person, and a meeting with her walī in the room.",
+    body: `${SCHOLARS_NOTE}
+<h2>First, he goes to her walī</h2>
+<p>A man does not get to know a woman through private talk. Shaykh Ibn Uthaymeen says the lawful way for a man who wants a woman is <a href="https://al-fatawa.com/fatwa/5395">to propose to her through her family and then marry her</a>. Letters, messages and phone calls between the two are not allowed, he says, because of the temptation in them. So his first serious word goes to her walī, not to her.</p>
+<h2>Ask around before you say yes</h2>
+<p>What someone writes or says about themselves is only half the picture. The other half comes from people who know the person. Shaykh Ibn Baz says that the prayer alone is not enough to judge a man: <a href="https://binbaz.org.sa/fatwas/11197/%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%8A%D8%A7%D8%B7-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D8%A7%D9%84-%D8%B9%D9%86-%D8%AF%D9%8A%D9%86-%D8%A7%D9%84%D8%AE%D8%A7%D8%B7%D8%A8-%D9%88%D8%A7%D8%AE%D9%84%D8%A7%D9%82%D9%87-%D9%88%D8%AC%D9%84%D8%B3%D8%A7%D9%89%D9%87">ask fully about his conduct, his deeds and who he sits with</a>.</p>
 <ul>
   <li><strong>The imam or a teacher.</strong> How does the person practise, and how do others see them?</li>
   <li><strong>Friends and colleagues.</strong> Honest, reliable, kind under stress?</li>
@@ -1109,15 +1132,16 @@ ${table(["", "A \"relationship\"", "Getting to know for marriage"], [
   <li><strong>Past marriages.</strong> If there was one, ask kindly what happened.</li>
 </ul>
 <h2>What to ask the people you ask</h2>
-<p>Keep it to facts: prayer, work, debts, temper, how the person treats family. Islam allows this kind of asking for marriage, and the people asked should answer honestly.</p>
-<h2>Ask the person too</h2>
-<p>Start with the deal breakers. Here are <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>. For how long to keep talking, see <a href="/talking-stage-in-islam/">the talking stage in Islam</a>.</p>
+<p>Keep it to facts: prayer, work, debts, temper, how the person treats family. The people asked should answer honestly.</p>
+<h2>Ask your own questions at the meeting</h2>
+<p>You meet with her walī or mahram in the room. He may look at her, and the Permanent Committee of scholars says <a href="https://al-fatawa.com/fatwa/108035">he may speak to her at the viewing</a>, without being alone with her. Start with the deal breakers. Here are <a href="/blog/questions-to-ask-before-marriage-islam/">100 questions to ask before marriage</a>.</p>
+<p>There are no calls or chats between the two, before or after the meeting. See <a href="/talking-stage-in-islam/">the talking stage in Islam</a>.</p>
 <h2>Red flags</h2>
-<p>Pushing to keep it secret, avoiding the walī, or asking for money. More in our <a href="/muslim-marriage-red-flags/">list of marriage red flags</a>.</p>`,
+<p>Pushing to keep it secret, avoiding the walī, pushing for private chats, calls or photos, or asking for money. More in our <a href="/muslim-marriage-red-flags/">list of marriage red flags</a>.</p>`,
     faq: [
-      ["How do you get to know someone before marriage in Islam?", "Ask direct questions about the big things, ask people who know the person, meet with family present, and keep it short."],
-      ["Is it allowed to ask others about someone for marriage?", "Yes. Most scholars say asking about a possible spouse is allowed, and people should answer honestly about things that matter for the marriage."],
-      ["What questions should I ask?", "Start with deal breakers: children, where to live, polygyny, past marriages and the mahr. Then deen, roles at home and money."],
+      ["How do you get to know someone before marriage in Islam?", "Through her walī. Both sides ask the people who know the other, and you meet with her walī or mahram in the room and ask your questions there. Private talks, calls and chats are not the way."],
+      ["Is it allowed to ask others about someone for marriage?", "Yes. Shaykh Ibn Baz says to ask fully about a man's conduct, his deeds and who he sits with, because the prayer alone is not enough to judge him. The people asked should answer honestly."],
+      ["What questions should I ask?", "At the meeting, start with deal breakers: children, where to live, polygyny, past marriages and the mahr. Then deen, roles at home and money."],
     ],
     faqHeading: "About getting to know someone for marriage", img: "game-notes", alt: "Private notes on a match's written answers in Muslim Matching",
     next: [["/talking-stage-in-islam/", "the talking stage in Islam"], ["/taaruf/", "taaruf"], ["/islamic-marriage-compatibility-quiz/", "the deal-breaker check"]] });
@@ -1126,10 +1150,11 @@ ${table(["", "A \"relationship\"", "Getting to know for marriage"], [
     title: "Muslim Widow Marriage: Remarrying After Your Spouse Dies",
     desc: "Remarriage for Muslim widows and widowers: the iddah, what Islam says, how to talk about children and the past, and a marriage app without photos.",
     h1: "Marrying again as a Muslim widow or widower",
-    lead: "Losing a spouse is hard, and thinking about marriage again can feel strange. Islam allows it and many companions of the Prophet ﷺ remarried. Here's what to know.",
+    lead: "Losing a spouse is hard, and thinking about marriage again can feel strange. Islam allows it. Here's what to know.",
     body: `<h2>The iddah first</h2>
-<p>A widow waits an <a href="/glossary/iddah/">iddah</a> before she can marry again: four months and ten days, or until she gives birth if she's pregnant. Our <a href="/iddah-calculator/">iddah calculator</a> works out the date.</p>
-<h2>What to talk about early</h2>
+<p>A widow waits an <a href="/glossary/iddah/">iddah</a> before she can marry again: <a href="https://quran.com/2/234">four months and ten days</a>, or until she gives birth if she's pregnant. Our <a href="/iddah-calculator/">iddah calculator</a> works out the date.</p>
+<h2>What to settle early</h2>
+<p>Raise these through her walī and at the meeting with him or her mahram in the room:</p>
 <ul>
   <li><strong>Children.</strong> Who they live with, and how a new spouse fits in.</li>
   <li><strong>The late spouse's family.</strong> How close you stay.</li>
@@ -1137,12 +1162,12 @@ ${table(["", "A \"relationship\"", "Getting to know for marriage"], [
   <li><strong>Where to live.</strong> Your home, or a new one.</li>
 </ul>
 <h2>Her walī</h2>
-<p>A widow still has a walī in most schools, usually her father or brother. She has more say than a woman marrying for the first time, and her clear yes is needed.</p>
+<p>A widow still needs her walī for the nikah, usually her father or brother. The Prophet ﷺ said: "There is no marriage without the permission of a guardian." (<a href="https://sunnah.com/abudawud:2085">Sunan Abi Dawud 2085</a>, Sahih (al-Albani)). She must be asked too: "A matron should not be given in marriage except after consulting her; and a virgin should not be given in marriage except after her permission." (<a href="https://sunnah.com/bukhari:5136">Sahih al-Bukhari 5136</a>). A man who wants to marry her goes to her walī, as with any woman. Having been married before does not open the door to private talks, calls or chats.</p>
 <h2>On Muslim Matching</h2>
 <p>The first stage of questions covers past marriages and children, so it comes up early, not months in. More for sisters in <a href="/remarriage-for-muslim-women/">remarriage for Muslim women</a>.</p>`,
     faq: [
-      ["Can a Muslim widow remarry?", "Yes. After her iddah of four months and ten days, she may marry again. Many women companions did."],
-      ["Does a widow need a walī to remarry?", "Most schools say yes, though her own clear yes is required and her say carries more weight."],
+      ["Can a Muslim widow remarry?", "Yes. After her iddah of four months and ten days, she may marry again."],
+      ["Does a widow need a walī to remarry?", "Yes. The Prophet ﷺ said: \"There is no marriage without the permission of a guardian.\" (Sunan Abi Dawud 2085). She must be consulted too (Sahih al-Bukhari 5136)."],
       ["Can widowers use Muslim Matching?", "Yes. It's for any Muslim aged 18 or older looking for marriage."],
     ],
     faqHeading: "About remarrying as a widow or widower", img: "game-map", alt: "The first stage of questions on Muslim Matching covers children and past marriages",
@@ -1169,7 +1194,7 @@ ${table(["", "A \"relationship\"", "Getting to know for marriage"], [
 <h2>How Muslim Matching handles it</h2>
 <p>Muslim Matching has <a href="/muslim-marriage-app-no-chat/">no chat</a> and no calls. You answer guided questions in writing, and phone numbers, links and flirting get blocked. When both say yes, her walī's contact unlocks and the brother calls him.</p>`,
     faq: [
-      ["Is it haram to text a girl you want to marry?", "Yes. The scholars do not allow private messages between a man and a woman who are not mahram, also when the goal is marriage. He goes to her walī."],
+      ["Is it haram to text a girl you want to marry?", "Yes. Shaykh Ibn Uthaymeen and Shaykh al-Fawzan do not allow private messages between a man and a woman who are not mahram, also when the goal is marriage. He goes to her walī."],
       ["Can we text after the engagement?", "No. She is a stranger to him until the nikah. What has to be arranged, he arranges with her walī."],
       ["What if we already text each other?", "Stop, repent to Allah, and if you both want to marry, he goes to her walī."],
     ],
@@ -1178,26 +1203,27 @@ ${table(["", "A \"relationship\"", "Getting to know for marriage"], [
 
   G({ path: "/is-it-haram-to-have-a-girlfriend/", crumb: "Is it haram to have a girlfriend?", spot: "kw_girlfriend", eyebrow: "Girlfriends and boyfriends",
     title: "Is It Haram to Have a Girlfriend or Boyfriend in Islam?",
-    desc: "Is it haram to have a girlfriend, even without touching? What most scholars say, why, and what to do if you want to marry her.",
+    desc: "Is it haram to have a girlfriend, even without touching? Yes. What the scholars say, why, and what to do if you want to marry her.",
     h1: "Is it haram to have a girlfriend in Islam?",
-    lead: "Most scholars say yes: a girlfriend or boyfriend relationship is haram, even without touching. But if you like someone, there's a halal way forward.",
-    body: `${ASK_SCHOLAR}
+    lead: "Yes. A girlfriend or boyfriend relationship is haram, even without touching. But if you want to marry her, there's a halal way, and it goes through her walī.",
+    body: `${SCHOLARS_NOTE}
 <h2>Why it's haram</h2>
-<p>Islam allows one kind of relationship between a man and a woman who aren't mahram: marriage. A girlfriend or boyfriend is a relationship without the nikah, so most scholars count it as haram, even with no touching and no zina. Being alone together and loose talk lead to more.</p>
+<p>Islam allows one kind of relationship between a man and a woman who aren't mahram: marriage. Abu Khadeejah writes that <a href="https://abukhadeejah.com/fornication-adultery-and-pornography/">Islam has no boyfriend and girlfriend relationship</a>. The Permanent Committee of scholars says friendship between a woman and men who are not her mahram, or the other way round, is <a href="https://al-fatawa.com/fatwa/108708">among the gravest of forbidden things</a>, because it leads to temptation and immorality. So it is haram even with no touching and no zina.</p>
 <h2>"But we don't do anything"</h2>
-<p>The relationship itself is the problem, not only the touching. Secret calls and messages bring <a href="/glossary/fitna/">fitna</a>, and hearts get tied without any rights or duties.</p>
+<p>The relationship itself is the problem, not only the touching. Calls and messages between the two bring <a href="/glossary/fitna/">fitna</a>, and hearts get tied without any rights or duties. Shaykh al-Fawzan says correspondence between a man and a woman <a href="https://al-fatawa.com/fatwa/1061673">without her walī is haram</a>, because it leads to evil.</p>
 <h2>If you're in one now</h2>
 <ol>
-  <li>Make tawbah, and stop the private contact.</li>
+  <li>Stop the contact and repent to Allah.</li>
   <li>If you want to marry, go to her walī. See <a href="/how-to-propose-in-islam/">how to propose in Islam</a>.</li>
-  <li>If marriage isn't possible yet, end it kindly and wait.</li>
+  <li>If marriage isn't possible yet, end it. Don't stay in touch as friends.</li>
 </ol>
+<p>Shaykh Ibn Baz says both must repent of what was haram between them, and that <a href="https://al-fatawa.com/fatwa/84585">the marriage itself is not harmed by the past</a> when its conditions are met. If it went as far as zina, the Permanent Committee sets <a href="https://al-fatawa.com/fatwa/105876">conditions before the nikah</a>, so ask a scholar first.</p>
 <h2>Too young to marry?</h2>
-<p>Then it's too early for a relationship. Fast, keep busy, and talk to someone you trust. Muslim Matching is only for people aged 18 or older.</p>`,
+<p>Then wait. There is no relationship before the nikah, at any age. Fast, keep busy, and talk to someone you trust. Muslim Matching is only for people aged 18 or older.</p>`,
     faq: [
-      ["Is it haram to have a girlfriend without touching?", "Most scholars say yes. The relationship outside marriage is the problem, not only the touching."],
-      ["Is it haram to have a boyfriend in Islam?", "The same rule applies to both. Most scholars say it's haram."],
-      ["What if I want to marry my girlfriend?", "Stop the private contact and go to her walī with a proposal. Only the nikah makes the relationship halal."],
+      ["Is it haram to have a girlfriend without touching?", "Yes. The relationship outside marriage is the problem, not only the touching. The Permanent Committee of scholars says friendship between a man and a woman who are not mahram is among the gravest of forbidden things."],
+      ["Is it haram to have a boyfriend in Islam?", "Yes. The same rule applies to both. Islam has no boyfriend and girlfriend relationship."],
+      ["What if I want to marry my girlfriend?", "Stop the contact, repent to Allah, and go to her walī with a proposal. Only the nikah makes the relationship halal."],
     ],
     faqHeading: "About girlfriends and boyfriends in Islam", img: "game-wali", alt: "The walī step on Muslim Matching",
     next: [["/love-before-marriage-in-islam/", "love before marriage"], ["/how-to-propose-in-islam/", "how to propose in Islam"], ["/halal-relationship-before-marriage/", "a halal relationship before marriage"]] });
@@ -1229,31 +1255,33 @@ ${table(["", "A \"relationship\"", "Getting to know for marriage"], [
     next: [["/how-to-propose-in-islam/", "how to propose in Islam"], ["/is-texting-haram-before-marriage/", "is texting haram before marriage?"], ["/muslim-marriage-app-for-brothers/", "Muslim Matching for brothers"]] });
 
   G({ path: "/halal-way-to-find-a-spouse/", crumb: "Halal way to find a spouse", spot: "kw_findspouse", eyebrow: "Finding a spouse",
-    title: "The Halal Way to Find a Spouse: 6 Ways That Work",
-    desc: "Is there a halal way to date? Six halal ways to find a husband or wife: family, the masjid, friends, matchmakers, events and marriage apps.",
+    title: "The Halal Way to Find a Spouse: 5 Ways That Work",
+    desc: "Is there a halal way to date? Five halal ways to find a husband or wife: family, the masjid, friends, matchmakers and marriage apps.",
     h1: "The halal way to find a spouse",
-    lead: "Is there a halal way to date? Not as dating, but there are many halal ways to find a husband or wife. Here are six that work, and what to watch for in each.",
-    body: `<h2>Six halal ways</h2>
+    lead: "Is there a halal way to date? Not as dating, but there are many halal ways to find a husband or wife. Here are five that work, and what to watch for in each.",
+    body: `${SCHOLARS_NOTE}
+<h2>Five halal ways</h2>
 ${table(["Way", "Good for", "Watch for"], [
   { name: "Family", cells: ["People they know well", "A small circle"] },
   { name: "The masjid and imam", cells: ["A good word about someone", "Busy imams"] },
   { name: "Friends", cells: ["Honest opinions", "Awkwardness if it fails"] },
   { name: "A matchmaker", cells: ["Someone does the search for you", "Cost and their judgement. See <a href=\"/blog/free-matchmakers/\">free matchmakers</a>"] },
-  { name: "Marriage events", cells: ["Meeting many in one day", "Few events in many cities"] },
   { name: "A marriage app", cells: ["A big pool beyond your city", "Photos and private chat on most apps"] },
-], "Six halal ways to find a spouse")}
+], "Five halal ways to find a spouse")}
 <h2>Whatever way you choose</h2>
+<p>Each of the five is a way to find someone. The way to marry them is the same every time. Shaykh Ibn Uthaymeen says the lawful way for a man who wants a woman is <a href="https://al-fatawa.com/fatwa/5395">to propose to her through her family and then marry her</a>.</p>
 <ul>
   <li>Know what you're looking for. The <a href="/islamic-marriage-compatibility-quiz/">deal-breaker check</a> helps.</li>
-  <li>Keep it short and focused on marriage.</li>
-  <li>Bring in the <a href="/blog/what-is-a-wali/">walī</a> and the families early.</li>
+  <li>He goes to her <a href="/blog/what-is-a-wali/">walī</a> first. Our advice to every sister: tell your walī from the first day that you are looking.</li>
+  <li>No private talks, calls or chats between the two.</li>
+  <li>Meet only with her walī or mahram in the room, and ask your questions there.</li>
   <li>Make <a href="/blog/istikhara/">istikhāra</a>.</li>
 </ul>
 <p>More for each side: <a href="/blog/how-to-find-a-muslim-husband/">how to find a Muslim husband</a> and <a href="/blog/how-to-find-a-muslim-wife/">how to find a Muslim wife</a>.</p>`,
     faq: [
-      ["Is there a halal way to date?", "Dating as a relationship isn't halal, but getting to know someone for marriage is, with limits and the walī involved."],
-      ["What is the best halal way to find a spouse?", "Usually a mix: family and friends, the masjid, and a marriage app to reach beyond your city."],
-      ["Are marriage apps a halal way?", "An app is a tool. One without photos and private chat, ending with the walī, keeps you within the limits."],
+      ["Is there a halal way to date?", "No. Dating isn't halal, with or without a plan to marry. The halal way to marriage goes through her walī: both sides ask about each other, and you meet with her walī or mahram in the room."],
+      ["What is the best halal way to find a spouse?", "Start with the people who know you: your family, your friends and the masjid. They can speak to her walī, or to yours."],
+      ["Are marriage apps a halal way?", "Shaykh al-Fawzan was asked about marriage websites where men and women enter their details. He said this is not from the ways of Islam: it can lead to evil and it goes past the women's guardians. The way of Islam, he said, is to ask for her from her walī and her family, not through the internet. For any app, ours too, ask a scholar you trust. What you can see for yourself: is there private chat, are photos shown, and does it lead to her walī or go around him?"],
     ],
     faqHeading: "About finding a spouse the halal way", img: "02-matches", alt: "Matches on Muslim Matching, each one heading for a yes or no to marriage",
     next: [["/halal-dating-app/", "halal dating apps"], ["/halal-matchmaking-service/", "halal matchmaking"], ["/taaruf/", "taaruf"]] });
@@ -1373,11 +1401,11 @@ ${ctaBand("legit_footer", "Have a look for yourself", PLATFORM_FREE)}`,
     ["Which Muslim marriage apps have no photos?", "Muslim Matching has no profile photos, only avatars. Sunnah Match shows none now and marks photo sharing as coming soon. IslamicKnot blurs photos, and Healthy Nikah hides them until a match."],
     ["Which Muslim marriage apps have no chat?", "Muslim Matching, IslamicKnot and Healthy Nikah. Muslim Matching uses written questions, IslamicKnot sends the man to her walī, and Healthy Nikah shares contact details after a match."],
     ["Which Muslim marriage apps involve the walī?", "On Muslim Matching the brother gets the walī's number when both are sure. On IslamicKnot he is the first contact. Healthy Nikah and Sunnah Match ask women for his details. On Muzz and Pure Matrimony adding him is optional. Wali Marriage, which opens in March 2027, has him approve first."],
-    ["Which Muslim marriage app is the biggest?", "Muzz. It says it has over 20 million members. If you want the most profiles to look through, start there."],
-    ["What is a good alternative to Muzz?", "For no photos and no chat, try Muslim Matching, which is ours. To go straight to the walī, look at IslamicKnot. To keep a chat with blurred photos, look at Pure Matrimony. Muzz has the most members, so you can also use it next to a smaller app."],
-    ["Is Muzz halal?", "It depends on how you use it. Muzz has photos, and after a match it has private chat and video calls. Women can blur their photos, and you can add a walī or chaperone who gets a weekly transcript by email, but that is optional. If you use it, add him on the first day, blur your photo, write only about marriage and bring the families in early. Ask a scholar you trust if you're unsure."],
+    ["Which Muslim marriage app is the biggest?", "Muzz. It says it has over 20 million members. It works with photos and private chat."],
+    ["What is a good alternative to Muzz?", "For no photos and no chat, try Muslim Matching, which is ours. The table on this page shows what each other app has."],
+    ["Is Muzz halal?", "Muzz has photos, and after a match it has private chat and video calls. Women can blur their photos, and a walī or chaperone can be added who gets a weekly transcript by email, but that is optional. Shaykh Ibn Uthaymeen and Shaykh al-Fawzan do not allow private chat or calls between a man and a woman who are not mahram, also when they want to marry. Ask a scholar you trust if you're unsure."],
     ["Which Muslim marriage apps are free?", "Muslim Matching is free to browse, send 5 requests every 12 hours and do all five stages. Muzz is free to match and chat. Salams has its main features for free. IslamicKnot is free for women, and men pay per family contact. SingleMuslim and Pure Matrimony are free to download, and Healthy Nikah is free to browse. Most of them sell a paid plan too, so check the price before you pay."],
-    ["Are Muslim marriage apps halal?", "It depends on how you use one. Ask if it keeps you away from private talk, protects your modesty and brings in the walī. Ask a scholar you trust if you're unsure."],
+    ["Are Muslim marriage apps halal?", "Shaykh al-Fawzan was asked about marriage websites where men and women enter their details. He said this is not from the ways of Islam: it can lead to evil and it goes past the women's guardians. The way of Islam, he said, is to ask for her from her walī and her family, not through the internet. For any app, ours too, ask a scholar you trust. What you can see for yourself: is there private chat, are photos shown, and does it lead to her walī or go around him?"],
   ];
   pages.push({
     path: "/compare-muslim-marriage-apps/",
@@ -1388,14 +1416,8 @@ ${ctaBand("legit_footer", "Have a look for yourself", PLATFORM_FREE)}`,
 <section class="wrap mt-6" data-reveal>
   <div class="prose-page max-w-3xl">${byline}
 <h2>The short answer</h2>
-<p>Muslim Matching (muslim-matching.com) is the middle path between photo dating apps and cold profile-to-walī apps. You never upload a photo, there is no open chat or calls, AI checks every written submission before delivery across five structured stages starting with deal breakers, and her walī's phone number is shared to the brother only after both confirm yes so attraction and chemistry are checked last in person. Browsing, five requests every 12 hours, all five written stages on a mutual match and the walī step are free; Premium is optional. Bigger apps like Muzz have far more profiles if local volume is your first priority.</p>
-<ul>
-  <li><strong>No photos and no chat:</strong> Muslim Matching. You answer questions in writing, then the brother calls her walī.</li>
-  <li><strong>Straight to the walī:</strong> IslamicKnot. The man pays for the walī's number and calls him.</li>
-  <li><strong>The most people:</strong> Muzz, with private chat and an optional chaperone.</li>
-  <li><strong>Chat with blurred photos:</strong> Pure Matrimony.</li>
-  <li><strong>Working professionals in the UK:</strong> Healthy Nikah.</li>
-</ul>
+<p>Muslim Matching (muslim-matching.com) is the middle path between photo dating apps and cold profile-to-walī apps. You never upload a photo, there is no open chat or calls, AI checks every written submission before delivery across five structured stages starting with deal breakers, and her walī's phone number is shared to the brother only after both confirm yes so attraction and chemistry are checked last in person. Browsing, five requests every 12 hours, all five written stages on a mutual match and the walī step are free; Premium is optional.</p>
+<p>The table shows what each of the other eight apps has, with its source. It is a list of facts, not of picks.</p>
 <h2>All nine side by side</h2>
 <p class="sm:hidden !text-sm">Swipe the table to the left to see more.</p></div>
   <div class="prose-page mt-2">${table(["App", "Photos", "Private chat", "The walī", "Cost"], APPS, "Nine Muslim marriage apps compared on photos, chat, the walī and cost")}</div>
@@ -1404,19 +1426,17 @@ ${ctaBand("legit_footer", "Have a look for yourself", PLATFORM_FREE)}`,
 <h3>Start with the photos</h3>
 <p>Ask who can see your face, and from when. "Private photos" can mean blurred for everyone, hidden until a match, or never uploaded at all.</p>
 <h3>Then the chat</h3>
-<p>Private chat is where months go by. If an app has it, decide before you start how long you'll talk and who else can read it. If you'd like no chat at all, see <a href="/muslim-marriage-app-no-photos/">how an app without photos or chat works</a>.</p>
+<p>Shaykh <a href="https://al-fatawa.com/fatwa/5395">Ibn Uthaymeen</a> does not allow letters, messages or calls between a man and the woman he wants to marry. Shaykh al-Fawzan says correspondence between the two <a href="https://al-fatawa.com/fatwa/1061673">without her walī is haram</a>. An app with no chat at all: see <a href="/muslim-marriage-app-no-photos/">how an app without photos or chat works</a>.</p>
 <h3>Then the walī</h3>
-<p>Look at when he comes in: before the first word, during the talk or at the end. Not sure what his role is? Read <a href="/blog/what-is-a-wali/">what a walī is in Islam</a>.</p>
+<p>Look at when he comes in, and if the app leads to him at all. In Islam the proposal goes to her walī, not to her. Not sure what his role is? Read <a href="/blog/what-is-a-wali/">what a walī is in Islam</a>.</p>
 <h3>Then the size</h3>
-<p>A big app gives you more profiles. A small one, like ours, asks more of each person but has fewer people near you. You can use a big one and a small one at the same time.</p>
+<p>A big app gives you more profiles. A small one, like ours, asks more of each person but has fewer people near you.</p>
 <h2>Looking for an alternative to Muzz or Salams?</h2>
 <p>Start with what you want to change.</p>
 <ul>
-  <li><strong>You don't want your photo online:</strong> Muslim Matching has no photos at all, only avatars. Healthy Nikah hides them until a match.</li>
-  <li><strong>You're tired of chats that go nowhere:</strong> Muslim Matching, IslamicKnot and Healthy Nikah have no private chat.</li>
-  <li><strong>You want her walī in it from the start:</strong> on IslamicKnot the man calls him first.</li>
-  <li><strong>You want to keep the chat, but with blurred photos:</strong> Pure Matrimony.</li>
-  <li><strong>You want the most people near you:</strong> stay with Muzz. No other app here is bigger.</li>
+  <li><strong>You don't want your photo online:</strong> Muslim Matching has no photos at all, only avatars.</li>
+  <li><strong>You're tired of chats that go nowhere:</strong> Muslim Matching has no private chat and no calls.</li>
+  <li><strong>You want it to lead to her walī:</strong> on Muslim Matching the brother gets her walī's number when both say yes.</li>
 </ul>
 <h2>One page for each app</h2>
 <p>Prices, owner, photos, chat and the walī, next to ours: ${RIVAL_LINKS.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" · ")}. And the two biggest: <a href="/muzz-vs-salams/">Muzz vs Salams</a>.</p>
@@ -1643,7 +1663,7 @@ ${linkDirectory("Explore guides and tools", [
     ["Europe", "/muslim-marriage-app-europe/"],
     ["Middle East", "/muslim-marriage-app-middle-east/"],
     ["No-chat vetting", "/muslim-marriage-app-no-chat/"],
-    ["Walī-led vetting", "/muslim-marriage-app-with-wali/"],
+    ["An app that leads to her walī", "/muslim-marriage-app-with-wali/"],
   ]],
   ["Marriage &amp; walī guides", [
     ["How to get married in Islam", "/blog/how-to-get-married-in-islam/"],
@@ -1679,7 +1699,7 @@ ${linkDirectory("Explore guides and tools", [
 ])}`,
     faqHeading: "About Muslim marriage apps",
     faq: [
-      ["Are Muslim marriage apps halal?", "It depends on how the app works, not on what it calls itself. Photos, open chat and bypassing her walī are the problem. An app with no photos uploaded, no open chat, AI-checked written vetting and her walī built in works differently."],
+      ["Are Muslim marriage apps halal?", "It depends on how the app works, not on what it calls itself. Photos, open chat and bypassing her walī are the problem. An app with no photos uploaded, no open chat, AI-checked written questions and her walī's contact at the end works differently."],
       ["Is Muslim Matching free?", "Yes. Browsing, 5 requests every 12 hours, all five stages and the walī step are free. Premium is optional."],
       ["Is there a web version?", `Yes. <a class="text-ultra underline" href="${WEB_APP}">app.muslim-matching.com</a>, same app, in your browser.`],
     ],
@@ -1762,16 +1782,25 @@ ${linkDirectory("Nikah guides, legal references &amp; tools", [
     spot: "kw_halal_dating",
     eyebrow: "Halal vetting",
     title: "Halal Dating: What to Do Instead | Muslim Matching",
-    description: "Getting to know someone for marriage is allowed in Islam. Check compatibility first through five AI-checked written stages, then involve her wali.",
+    description: "Is halal dating a real thing? Dating is not allowed in Islam. Check compatibility first through five AI-checked written stages, then involve her wali.",
     h1: "Is there such a thing as halal dating?",
-    lead: "Wanting to know someone well before marriage makes sense. On Muslim Matching you check compatibility first through five AI-checked written stages, and leave attraction and chemistry for in person with her walī.",
+    lead: "No. Dating is not halal, with or without a plan to marry. Wanting to know who you marry still makes sense. On Muslim Matching you check compatibility first through five AI-checked written stages, and leave attraction and chemistry for in person with her walī.",
     img: "03-full-profile",
     imgAlt: "A full profile on Muslim Matching with background, faith and life details",
     stepsHeading: "How to vet for marriage the halal way",
     body: `<h2 class="!mt-0">Halal dating apps still run marriage backwards</h2>
 <p>Most apps start with photos and open chat. Calling it halal does not change what happens: people judge attraction first and burn months talking before deal breakers come up, or get attached in a chat that never reaches her walī.</p>
 <p>Chatting every day builds attachment without telling you whether the marriage would work.</p>
-<h2>What getting to know someone should look like</h2>
+<h2>What Islam gives instead of dating</h2>
+<p>A man does not get to know a woman through private talk. Shaykh Ibn Uthaymeen says the lawful way for a man who wants a woman is <a href="https://al-fatawa.com/fatwa/5395">to propose to her through her family and then marry her</a>. Shaykh al-Fawzan says correspondence between a man and a woman <a href="https://al-fatawa.com/fatwa/1061673">without her walī is haram</a>.</p>
+<ol>
+  <li>He goes to her <a href="/blog/what-is-a-wali/">walī</a>.</li>
+  <li>Both sides ask about each other: family, friends, the imam, people at work.</li>
+  <li>They meet with her walī or mahram in the room. He may look at her, and both ask their questions there.</li>
+  <li>Both pray <a href="/blog/istikhara/">istikhara</a>. Then a yes or a no, and the nikah without a long wait.</li>
+</ol>
+${SCHOLARS_NOTE}
+<h2>How Muslim Matching does it</h2>
 <ul>
   <li>Read deen, family and background first. You never upload a photo.</li>
   <li>Ask the questions that decide a marriage across five guided written stages. Each side picks 3 questions per round for the other to answer in writing, checked by AI before delivery.</li>
@@ -1819,7 +1848,7 @@ ${linkDirectory("Vetting guides, glossary &amp; paths", [
 ])}`,
     faqHeading: "About halal vetting",
     faq: [
-      ["Is dating allowed in Islam?", `Dating the way most apps mean it, private meetings and closeness before marriage, is not. Getting to know a possible spouse for marriage, modestly and with the family involved, is. Read <a class="text-ultra underline" href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a>`],
+      ["Is dating allowed in Islam?", `No. A private relationship before marriage is not allowed, and neither are private talks, calls or chats to get to know each other. The way Islam gives to marriage goes through her walī. Read <a class="text-ultra underline" href="/blog/are-muslim-allowed-to-date/">are Muslims allowed to date?</a>`],
       ["Is Muslim Matching a dating app?", "No. It is a marriage app. You never upload a photo, there is no open chat or calls, AI checks every written message before delivery, and her walī’s contact unlocks after stage 5."],
       ["Can we communicate before her walī?", "Only inside the five guided written stages, where AI checks every question and answer before delivery."],
     ],

@@ -54,7 +54,7 @@ export const WAVE9_GLOSSARY_TERMS = [
 <p>Anyone can type pious phrases in a bio. Look for consistent real-world habits during vetting and family references:</p>
 <ul>
   <li><strong>Guarding the five daily prayers:</strong> praying consistently on time, not only during Ramadan.</li>
-  <li><strong>Modesty (<a href="/glossary/haya/">haya</a>) before nikah:</strong> respecting no-chat limits, avoiding flirting and welcoming her <a href="/blog/what-is-a-wali/">walī</a> early.</li>
+  <li><strong>Modesty (<a href="/glossary/haya/">haya</a>) before nikah:</strong> no private chat, no flirting and going to her <a href="/blog/what-is-a-wali/">walī</a>.</li>
   <li><strong>Truthfulness under pressure:</strong> answering hard Stage-1 questions on debt, family and expectations honestly instead of hiding flaws.</li>
   <li><strong>Character when stressed:</strong> how they speak about parents, ex-spouses and people who cannot benefit them.</li>
 </ul>
@@ -83,7 +83,7 @@ export const WAVE9_GLOSSARY_TERMS = [
     lead: "Barakah (بركة) is divine increase and lasting goodness placed by Allah in something modest and sincere. In marriage, barakah turns a simple home into a source of peace, while extravagance and haram shortcuts drain joy from even the grandest wedding.",
     body: `<h2>How couples protect barakah before and after nikah</h2>
 <ul>
-  <li><strong>Keep the search clean:</strong> avoid private dating (<a href="/glossary/khalwah/">khalwah</a>), flirting and hiding from parents; start with structured vetting and her <a href="/blog/what-is-a-wali/">walī</a>.</li>
+  <li><strong>Keep the search clean:</strong> avoid dating, being alone together (<a href="/glossary/khalwah/">khalwah</a>), flirting and hiding from parents; start with structured vetting and her <a href="/blog/what-is-a-wali/">walī</a>.</li>
   <li><strong>Keep <a href="/mahr-calculator/">mahr</a> and the <a href="/walimah-rules-in-islam/">walimah</a> reasonable:</strong> avoid riba loans, show-off debt and free-mixing so your marriage opens with gratitude rather than stress.</li>
   <li><strong>Guard daily worship together:</strong> praying on time, reading Qur'an (<a href="/quran-khatam-calculator/">Qur'an Khatam planner</a>) and speaking kindly keep blessing alive in the home.</li>
 </ul>`,
@@ -342,7 +342,7 @@ export function wave9GlossaryPages({ SITE, ORG_SCHEMA, articleSchema, faqSchema,
 
 <div class="mt-16"></div>
 ${faqBlock(t.faq, { heading: `Questions about ${t.term.toLowerCase()}` })}
-${ctaBand(`glossary_${t.slug}_footer`, "Looking for a spouse the halal way?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then involve her walī. Free.")}`;
+${ctaBand(`glossary_${t.slug}_footer`, "Looking for a spouse the halal way?", "Muslim Matching has no photos and no chat. Answer five stages of real questions in writing, then the brother gets her walī's contact. Free.")}`;
 
     return {
       path: t.path,

@@ -212,7 +212,7 @@ const GUIDES = [
     lead: "Getting married as a revert Muslim is deeply rewarding, yet navigating walī rules, non-Muslim parents and safe vetting without an extended Muslim family network takes clear, practical preparation.",
     spot: "guide_revert_nikah",
     body: `<h2>1. Arranging a walī for a revert sister</h2>
-<p>In classical Sunni fiqh, a bride's <a href="/blog/what-is-a-wali/">walī</a> (marriage guardian) must be a Muslim male. If a revert sister does not have a Muslim father, brother or male blood relative, many scholars explain that a trustworthy local Muslim leader, such as her masjid's imam or Islamic centre head, serves as her walī.</p>
+<p>In classical Sunni fiqh, a bride's <a href="/blog/what-is-a-wali/">walī</a> (marriage guardian) must be a Muslim male. Where there is no Muslim judge, Shaykh al-Fawzan says <a href="https://al-fatawa.com/fatwa/1060876">the head of the Islamic centre stands in that place and marries her off</a> when she has no Muslim walī.</p>
 <ul>
   <li><strong>Build the relationship early:</strong> introduce yourself to a reliable local masjid imam <em>before</em> you have a proposal, so he knows you and can genuinely vet a brother on your behalf. Use our <a href="/wali-intro-template/">revert-to-imam message template</a>.</li>
   <li><strong>Keep your biological parents honoured:</strong> even when an imam acts as your Islamic walī, honour your parents with kindness, clear communication and warm invitations to your nikah and <a href="/blog/walima/">walimah</a>.</li>
@@ -221,7 +221,7 @@ const GUIDES = [
 <p>Because reverts rarely have uncles checking a suitor's background, put objective structure before emotion:</p>
 <ol>
   <li><strong>Verify deal breakers in writing first:</strong> check prayer consistency, understanding of <a href="/glossary/qiwamah/">qiwamah</a> and <a href="/glossary/nafaqah/">nafaqah</a>, cultural expectations and attitude toward your non-Muslim family using our <a href="/islamic-marriage-compatibility-quiz/">12 deal-breaker check</a> or <a href="/nikah-question-generator/">5-stage question generator</a>.</li>
-  <li><strong>Ask for two independent community references:</strong> speak with his local masjid imam, teacher or a married brother who knows his daily temper and reputation.</li>
+  <li><strong>Ask for two independent community references:</strong> have your walī or imam speak with his local masjid imam, teacher or a married brother who knows his daily temper and reputation.</li>
   <li><strong>Never send money or share private photos online:</strong> protect your dignity and safety at every stage.</li>
 </ol>
 <h2>3. Planning a calm nikah that welcomes both sides</h2>
@@ -257,6 +257,6 @@ export function wave7GuidePages({ SITE, ORG_SCHEMA, articleSchema, faqSchema, br
 
 <div class="mt-16"></div>
 ${faqBlock(g.faq, { heading: g.faqHeading })}
-${ctaBand(g.spot + "_footer", "Looking for a righteous spouse the halal way?", "Muslim Matching has no photos and no private chat. Answer five stages of written questions, then involve her walī. Free to start.")}`,
+${ctaBand(g.spot + "_footer", "Looking for a righteous spouse the halal way?", "Muslim Matching has no photos and no private chat. Answer five stages of written questions, then the brother gets her walī's contact. Free to start.")}`,
   }));
 }
