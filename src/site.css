@@ -82,6 +82,8 @@
   .chip { @apply inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-semibold text-ink/70; }
   /* A numbered stone, as on the stage cards of the store pictures. */
   .num { @apply inline-flex shrink-0 items-center justify-center rounded-full text-white font-display; width: 44px; height: 44px; font-weight: 800; font-size: 20px; background: #1E3FF5; box-shadow: 0 4px 0 #1832C8; }
+  /* Number tables on the place pages also use class "num": keep the round step badge off them. */
+  table.num { display: table; width: 100%; height: auto; border-radius: 0; background: none; box-shadow: none; color: inherit; font-family: inherit; font-weight: inherit; }
 
   /* Fake browser window */
   .window { @apply overflow-hidden rounded-3xl border border-line bg-white; box-shadow: 0 30px 60px -28px rgba(26, 26, 46, .3); }
