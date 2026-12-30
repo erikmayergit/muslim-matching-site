@@ -906,7 +906,7 @@ ${table(["", "Most \"halal dating\" apps", "Muslim Matching"], [
       ["Is there a halal dating app?", "Dating is not halal, with or without a plan to marry, so no app can make it halal. What exists are marriage apps with limits. Muslim Matching has no photos and no chat, and it ends with her walī."],
       ["Is Muslim Matching a dating app?", "No. It's a marriage app for Muslims aged 18 or older. You answer questions about marriage in writing, then the brother calls her walī."],
       ["Is it free?", "You can browse, send 5 requests every 12 hours, and when someone accepts, do all five stages and reach her walī without paying. Seeing and accepting requests sent to you needs Premium."],
-      ["Are Muslim dating apps haram?", "An app with photos and private chat leads to private talk, flirting and meeting alone. Shaykh al-Fawzan was asked about marriage websites where men and women enter their details. He said this is not from the ways of Islam: it can lead to evil and it goes past the women's guardians. The way of Islam, he said, is to ask for her from her walī and her family, not through the internet. For any app, ours too, ask a scholar you trust. What you can see for yourself: is there private chat, are photos shown, and does it lead to her walī or go around him?"],
+      ["Are Muslim dating apps haram?", "An app with photos and private chat leads to private talk, flirting and meeting alone. For any app, ours too, ask a scholar you trust. What you can see for yourself: is there private chat, are photos shown, and does it lead to her walī or go around him?"],
     ],
     faqHeading: "About halal dating apps", img: "01-browse", alt: "Browsing profiles on Muslim Matching, a marriage app with avatars instead of photos",
     next: [["/halal-dating-rules/", "halal dating rules"], ["/halal-dating/", "what to do instead of halal dating"], ["/free-muslim-marriage-app/", "what is free on Muslim Matching"]] });
@@ -1281,7 +1281,7 @@ ${table(["Way", "Good for", "Watch for"], [
     faq: [
       ["Is there a halal way to date?", "No. Dating isn't halal, with or without a plan to marry. The halal way to marriage goes through her walī: both sides ask about each other, and you meet with her walī or mahram in the room."],
       ["What is the best halal way to find a spouse?", "Start with the people who know you: your family, your friends and the masjid. They can speak to her walī, or to yours."],
-      ["Are marriage apps a halal way?", "Shaykh al-Fawzan was asked about marriage websites where men and women enter their details. He said this is not from the ways of Islam: it can lead to evil and it goes past the women's guardians. The way of Islam, he said, is to ask for her from her walī and her family, not through the internet. For any app, ours too, ask a scholar you trust. What you can see for yourself: is there private chat, are photos shown, and does it lead to her walī or go around him?"],
+      ["Are marriage apps a halal way?", "For any app, ours too, ask a scholar you trust. What you can see for yourself: is there private chat, are photos shown, and does it lead to her walī or go around him?"],
     ],
     faqHeading: "About finding a spouse the halal way", img: "02-matches", alt: "Matches on Muslim Matching, each one heading for a yes or no to marriage",
     next: [["/halal-dating-app/", "halal dating apps"], ["/halal-matchmaking-service/", "halal matchmaking"], ["/taaruf/", "taaruf"]] });
@@ -1405,7 +1405,7 @@ ${ctaBand("legit_footer", "Have a look for yourself", PLATFORM_FREE)}`,
     ["What is a good alternative to Muzz?", "For no photos and no chat, try Muslim Matching, which is ours. The table on this page shows what each other app has."],
     ["Is Muzz halal?", "Muzz has photos, and after a match it has private chat and video calls. Women can blur their photos, and a walī or chaperone can be added who gets a weekly transcript by email, but that is optional. Shaykh Ibn Uthaymeen and Shaykh al-Fawzan do not allow private chat or calls between a man and a woman who are not mahram, also when they want to marry. Ask a scholar you trust if you're unsure."],
     ["Which Muslim marriage apps are free?", "Muslim Matching is free to browse, send 5 requests every 12 hours and do all five stages. Muzz is free to match and chat. Salams has its main features for free. IslamicKnot is free for women, and men pay per family contact. SingleMuslim and Pure Matrimony are free to download, and Healthy Nikah is free to browse. Most of them sell a paid plan too, so check the price before you pay."],
-    ["Are Muslim marriage apps halal?", "Shaykh al-Fawzan was asked about marriage websites where men and women enter their details. He said this is not from the ways of Islam: it can lead to evil and it goes past the women's guardians. The way of Islam, he said, is to ask for her from her walī and her family, not through the internet. For any app, ours too, ask a scholar you trust. What you can see for yourself: is there private chat, are photos shown, and does it lead to her walī or go around him?"],
+    ["Are Muslim marriage apps halal?", "For any app, ours too, ask a scholar you trust. What you can see for yourself: is there private chat, are photos shown, and does it lead to her walī or go around him?"],
   ];
   pages.push({
     path: "/compare-muslim-marriage-apps/",
