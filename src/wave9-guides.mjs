@@ -19,7 +19,7 @@
 //
 // Rules enforced:
 // - GL-007: zero Qur'an/hadith typed from memory; link to quran.com / verified sunnah.com; traditional Islamic roles.
-// - L-60: eyeless avatars, zero photos/chat/calls, 5 free requests every 12h (25 Premium), 5 written stages,
+// - L-60: eyeless avatars, zero photos/chat/calls, 5 free requests a day (25 Premium), 5 written stages,
 //   each side picks 3 questions for the other, 24h move clock, walī's number after Stage 5, IOS_LIVE = false.
 // - L-05 plain English, zero em-dashes, zero raw '&', zero prices, zero competitor names.
 // - Titles <= 65 chars (ASCII wali), meta desc <= 155 chars (ASCII wali), ORG_SCHEMA + plain title in articleSchema.
@@ -61,7 +61,7 @@ const GUIDES = [
     faq: [
       ["Can patients or hospital colleagues recognize me on Muslim Matching?", "No. Muslim Matching has zero profile photos anywhere in the app; every member uses a drawn eyeless avatar alongside written faith, roots and career details."],
       ["How do busy medical residents manage the vetting timeline?", "Each turn allows 24 hours to pick or answer three concise written questions, so you can vet thoroughly between shifts without endless texting."],
-      ["Is Muslim Matching free for medical students and doctors?", "Yes. Browsing, 5 requests every 12 hours, all five written stages and the walī handover are free, with optional Premium for higher request limits."],
+      ["Is Muslim Matching free for medical students and doctors?", "Yes. Browsing, 5 requests a day, all five written stages and the walī handover are free, with optional Premium for higher request limits."],
     ],
   },
   {
@@ -117,7 +117,7 @@ const GUIDES = [
     faq: [
       ["Is Muslim Matching available in Arabic?", "Yes. The full interface and vetting experience work in Arabic alongside English, French, German, Turkish, Urdu, Indonesian and Spanish."],
       ["Can Arab Muslims in the diaspora match across countries?", "Yes. You can filter by country, language, roots and relocation willingness, then complete all five written stages before involving both families."],
-      ["How does the app prevent time-wasters?", "There is no open chat, every turn has a 24-hour move clock, and you get 5 free requests every 12 hours so every match stays intentional."],
+      ["How does the app prevent time-wasters?", "There is no open chat, every turn has a 24-hour move clock, and you get 5 free requests a day so every match stays intentional."],
     ],
   },
   {
@@ -131,7 +131,7 @@ const GUIDES = [
     h1: "A halal matchmaking alternative built around structured vetting and the walī",
     lead: "Private Muslim matchmakers often cost thousands up front and still leave you guessing how two people actually think on hard marriage questions. Muslim Matching gives you structured, modest vetting free to start, ending directly with her walī.",
     spot: "money_matchmaking",
-    body: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching works like a disciplined digital halal matchmaking system on __PLATFORMS__. Instead of paying high agency retainers or enduring chaotic photo-and-chat apps, you browse eyeless avatars free (5 requests every 12 hours), vet through five structured written stages with zero private chat, and hand over to her walī after Stage 5.</p>
+    body: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching works like a disciplined digital halal matchmaking system on __PLATFORMS__. Instead of paying high agency retainers or enduring chaotic photo-and-chat apps, you browse eyeless avatars free (5 requests a day), vet through five structured written stages with zero private chat, and hand over to her walī after Stage 5.</p>
 <h2>How Muslim Matching compares to private matchmakers and mosque lists</h2>
 <p>Many practising Muslims combine local masjid referrals with Muslim Matching, and you can even send a private in-app invite link to vet someone your family or matchmaker introduced offline.</p>
 <ul>
@@ -145,7 +145,7 @@ const GUIDES = [
     faq: [
       ["Can I use Muslim Matching to vet someone introduced by my family or mosque?", "Yes. Inside Muslim Matching you can send a private invite link to someone you met offline and walk through all five structured written stages together."],
       ["Does a halal matchmaking app replace the walī?", "Never. Muslim Matching simply helps two serious adults verify alignment on major deal breakers before the brother speaks directly with her father or walī."],
-      ["How much does Muslim Matching cost to start?", "Browsing, 5 requests every 12 hours, all five written vetting stages and the walī handover are free, with optional Premium inside the app."],
+      ["How much does Muslim Matching cost to start?", "Browsing, 5 requests a day, all five written vetting stages and the walī handover are free, with optional Premium inside the app."],
     ],
   },
 

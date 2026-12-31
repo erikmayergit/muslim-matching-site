@@ -88,7 +88,7 @@ function buildPages(IOS_LIVE) {
 </div>
 
 <h2>Who Muslim Matching is for, and who it is not for</h2>
-<p>Muslim Matching fits reverts and born Muslims who want structured, modest vetting without face photos or endless messaging, and who are ready to involve her walī once compatibility is clear. Browsing profiles, sending five requests every 12 hours, completing all five written stages on a mutual match, and reaching the walī step are free (Premium is optional for seeing incoming requests and sending more requests).</p>
+<p>Muslim Matching fits reverts and born Muslims who want structured, modest vetting without face photos or endless messaging, and who are ready to involve her walī once compatibility is clear. Browsing profiles, sending five requests a day, completing all five written stages on a mutual match, and reaching the walī step are free (Premium is optional for seeing incoming requests and sending more requests).</p>
 <p>Muslim Matching has no photos, no chat and no calls, so it is not for you if you want those. It is also new and small: in a small town you may find few profiles nearby yet. Read our honest breakdown on <a href="/is-muslim-matching-legit/">who runs Muslim Matching</a> and <a href="/compare-muslim-marriage-apps/">how Muslim marriage apps compare</a>.</p>
 
 <h2>Helpful guides for reverts preparing for nikah</h2>
@@ -104,7 +104,7 @@ function buildPages(IOS_LIVE) {
       faq: [
         ["Can a revert sister use Muslim Matching if her family is not Muslim?", `Yes, she can use the app. Speak with your local masjid ahead of time so they are ready when a match finishes stage 5. Who her walī is, is a separate question. Shaykh al-Fawzan says that where there is no Muslim judge, <a class="text-ultra underline" href="https://al-fatawa.com/fatwa/1060876">the head of the Islamic centre stands in that place and marries her off</a> when she has no walī among the Muslims.`],
         ["Does Muslim Matching verify identities or background-check members?", "No. Muslim Matching checks written answers for contact details and inappropriate content, but it does not run ID or background checks. Always involve your walī, local masjid references and trusted advisors before agreeing to nikah, and never send money to anyone you meet online."],
-        ["Is Muslim Matching free for reverts?", "Browsing profiles, sending 5 requests every 12 hours, matching on a mutual request, completing all five written stages and reaching the walī step are free. Optional Premium features add incoming-request visibility and more requests, and sisters who genuinely cannot afford Premium have an in-app option."],
+        ["Is Muslim Matching free for reverts?", "Browsing profiles, sending 5 requests a day, matching on a mutual request, completing all five written stages and reaching the walī step are free. Optional Premium features add incoming-request visibility and more requests, and sisters who genuinely cannot afford Premium have an in-app option."],
       ],
       ctaSub,
     },
@@ -140,7 +140,7 @@ function buildPages(IOS_LIVE) {
     <thead><tr><th scope="col">Step</th><th scope="col">What happens in Muslim Matching</th><th scope="col">Why it helps remarriage</th></tr></thead>
     <tbody>
       <tr><th scope="row">Profile</th><td>Set marital history, children, roots, deen and eyeless avatar</td><td>Clear upfront expectations without public face photos</td></tr>
-      <tr><th scope="row">Match</th><td>Mutual request unlocks full profiles (free up to 5 requests every 12 hours)</td><td>No flooded inbox of unvetted messages</td></tr>
+      <tr><th scope="row">Match</th><td>Mutual request unlocks full profiles (free up to 5 requests a day)</td><td>No flooded inbox of unvetted messages</td></tr>
       <tr><th scope="row">5 written stages</th><td>Each side picks 3 questions per round from gender-specific banks or writes their own</td><td>Ask directly about kids, blended homes, finances and family support</td></tr>
       <tr><th scope="row">Walī handoff</th><td>If both confirm yes after stage 5, the brother receives her walī's number</td><td>Families meet only after the hard questions are already answered</td></tr>
     </tbody>
@@ -151,7 +151,7 @@ function buildPages(IOS_LIVE) {
 <p>In Islam, remarriage after <a href="/glossary/talaq/">talaq</a>, <a href="/glossary/khula/">khula</a>, <a href="/glossary/faskh/">faskh</a> or widowhood carries no shame once the <a href="/glossary/iddah/">iddah</a> waiting period has finished. Several of the Mothers of the Believers were divorced or widowed before marrying the Prophet ﷺ. A calm, written vetting process honours both your past and your future home.</p>
 
 <h2>Who Muslim Matching is for, and who it is not for</h2>
-<p>Muslim Matching is built for divorced and widowed Muslims ready for nikah who value modesty, written clarity and family involvement. The path from a mutual request through all five stages to her walī's number is free (optional Premium lets you see incoming requests and send up to 25 requests every 12 hours, and rematch requests are free for sisters to accept).</p>
+<p>Muslim Matching is built for divorced and widowed Muslims ready for nikah who value modesty, written clarity and family involvement. The path from a mutual request through all five stages to her walī's number is free (optional Premium lets you see incoming requests and send up to 25 requests a day, and rematch requests are free for sisters to accept).</p>
 <p>Because Muslim Matching is newer and smaller than giant photo-swipe apps, you may see fewer nearby profiles in smaller cities right now. Our advice: keep your family and a local masjid service in the search too. See all apps side by side on our <a href="/compare-muslim-marriage-apps/">Muslim marriage apps comparison</a>.</p>
 
 <h2>Related guides for remarriage</h2>
@@ -208,7 +208,7 @@ function buildPages(IOS_LIVE) {
 </div>
 
 <h2>Who Muslim Matching is for, and who it is not for</h2>
-<p>Muslim Matching is built for Muslims aged 18+ who are genuinely ready for <a href="/blog/what-is-nikah/">nikah</a>, especially busy professionals and singles over 30 who value privacy, traditional Islamic roles (<a href="/glossary/qiwamah/">qiwamah</a> and <a href="/glossary/nafaqah/">nafaqah</a>) and direct family involvement. Browsing, five requests every 12 hours, all five written stages on a mutual match and the walī step are free; Premium is optional.</p>
+<p>Muslim Matching is built for Muslims aged 18+ who are genuinely ready for <a href="/blog/what-is-nikah/">nikah</a>, especially busy professionals and singles over 30 who value privacy, traditional Islamic roles (<a href="/glossary/qiwamah/">qiwamah</a> and <a href="/glossary/nafaqah/">nafaqah</a>) and direct family involvement. Browsing, five requests a day, all five written stages on a mutual match and the walī step are free; Premium is optional.</p>
 <p>Muslim Matching has no photos, no chat and no calls, so it is not for you if you insist on seeing photos before reading a profile. It is also newer and smaller than the big apps, so the local pool is smaller. Our advice: keep your family and masjid network in the search too. See <a href="/compare-muslim-marriage-apps/">our full comparison of nine Muslim marriage apps</a>.</p>
 
 <h2>Next reads for singles over 30</h2>
@@ -257,7 +257,7 @@ function buildPages(IOS_LIVE) {
     <caption class="sr-only">How Muslim Matching works in the UK</caption>
     <thead><tr><th scope="col">Stage</th><th scope="col">How it works</th><th scope="col">Included free?</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Browse &amp; request</th><td>Browse eyeless profiles showing country, deen, roots and languages (5 requests every 12 hours)</td><td>Yes (Premium adds 25/12h, more filters &amp; incoming requests)</td></tr>
+      <tr><th scope="row">Browse &amp; request</th><td>Browse eyeless profiles showing country, deen, roots and languages (5 requests a day)</td><td>Yes (Premium adds 25 requests a day, more filters &amp; incoming requests)</td></tr>
       <tr><th scope="row">5 written stages</th><td>Deal breakers, worldview, marriage views, lifestyle and next steps (24h per move)</td><td>Yes, on every mutual match</td></tr>
       <tr><th scope="row">Walī handoff</th><td>If both confirm yes after stage 5, the brother receives her walī's phone number</td><td>Yes</td></tr>
     </tbody>
@@ -312,7 +312,7 @@ function buildPages(IOS_LIVE) {
     <caption class="sr-only">How Muslim Matching works for US singles</caption>
     <thead><tr><th scope="col">Stage</th><th scope="col">What you decide in writing</th><th scope="col">Outcome</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Browse</th><td>Browse eyeless profiles showing country, deen, roots and languages</td><td>Send up to 5 free requests every 12 hours</td></tr>
+      <tr><th scope="row">Browse</th><td>Browse eyeless profiles showing country, deen, roots and languages</td><td>Send up to 5 free requests a day</td></tr>
       <tr><th scope="row">Stages 1 to 5</th><td>Deal breakers, worldview, marriage views, lifestyle and next steps (24h per move)</td><td>Rate every answer privately; no endless chat</td></tr>
       <tr><th scope="row">Walī step</th><td>Both confirm yes after stage 5</td><td>Brother gets her walī's phone number to continue off the app</td></tr>
     </tbody>
@@ -367,7 +367,7 @@ function buildPages(IOS_LIVE) {
     <caption class="sr-only">Step-by-step path to her wali on Muslim Matching</caption>
     <thead><tr><th scope="col">Step</th><th scope="col">What the sister does</th><th scope="col">What the brother does</th></tr></thead>
     <tbody>
-      <tr><th scope="row">1. Browse</th><td>Swipes eyeless profiles with deen, roots and bio first (5 free requests every 12 hours)</td><td>Swipes eyeless profiles with deen, roots and bio first (5 free requests every 12 hours)</td></tr>
+      <tr><th scope="row">1. Browse</th><td>Swipes eyeless profiles with deen, roots and bio first (5 free requests a day)</td><td>Swipes eyeless profiles with deen, roots and bio first (5 free requests a day)</td></tr>
       <tr><th scope="row">2. Match</th><td>Mutual request unlocks full profiles (or invite link for someone met offline)</td><td>Mutual request unlocks full profiles</td></tr>
       <tr><th scope="row">3. Five written stages</th><td>Picks 3 questions per round for him, answers his, rates answers privately</td><td>Picks 3 questions per round for her, answers hers, rates answers privately</td></tr>
       <tr><th scope="row">4. Final decision</th><td>Reviews color-coded notes and confirms yes or ends match</td><td>Reviews notes and confirms yes or ends match</td></tr>
@@ -428,7 +428,7 @@ function buildPages(IOS_LIVE) {
     <caption class="sr-only">How Muslim Matching works in Canada</caption>
     <thead><tr><th scope="col">Step</th><th scope="col">What happens</th><th scope="col">Included free?</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Browse</th><td>Browse eyeless profiles showing country, deen, roots and languages (5 requests every 12 hours)</td><td>Yes (Premium adds 25/12h, more filters &amp; incoming requests)</td></tr>
+      <tr><th scope="row">Browse</th><td>Browse eyeless profiles showing country, deen, roots and languages (5 requests a day)</td><td>Yes (Premium adds 25 requests a day, more filters &amp; incoming requests)</td></tr>
       <tr><th scope="row">5 written stages</th><td>Each side picks 3 questions per round for the other across deal breakers, worldview, marriage, lifestyle and next steps</td><td>Yes, on every mutual match</td></tr>
       <tr><th scope="row">Walī handoff</th><td>If both confirm yes after stage 5, the brother receives her walī's number</td><td>Yes</td></tr>
     </tbody>
@@ -448,7 +448,7 @@ function buildPages(IOS_LIVE) {
       faq: [
         ["Does Muslim Matching support French for Muslims in Quebec and Montréal?", "Yes. Muslim Matching works in many languages, including French, English, Arabic and Urdu, and member bios include one-tap translation."],
         ["Can Canadian Muslims match with practising spouses in the US or UK?", "Yes. Profiles show country of residence and Stage 1 (Deal breakers) covers relocation and hijra upfront so both sides agree early."],
-        ["Is Muslim Matching free to use in Canada?", "Browsing, sending 5 requests every 12 hours, completing all five written stages on a mutual match and reaching her walī's number are free. Premium is optional."],
+        ["Is Muslim Matching free to use in Canada?", "Browsing, sending 5 requests a day, completing all five written stages on a mutual match and reaching her walī's number are free. Premium is optional."],
       ],
       ctaSub,
     },
@@ -483,7 +483,7 @@ function buildPages(IOS_LIVE) {
     <caption class="sr-only">How Muslim Matching works in Australia</caption>
     <thead><tr><th scope="col">Step</th><th scope="col">What happens</th><th scope="col">Included free?</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Browse</th><td>Browse eyeless profiles showing country, deen, roots and languages (5 requests every 12 hours)</td><td>Yes (Premium adds 25/12h, more filters &amp; incoming requests)</td></tr>
+      <tr><th scope="row">Browse</th><td>Browse eyeless profiles showing country, deen, roots and languages (5 requests a day)</td><td>Yes (Premium adds 25 requests a day, more filters &amp; incoming requests)</td></tr>
       <tr><th scope="row">5 written stages</th><td>Each side picks 3 questions per round for the other on deal breakers, deen, roles, lifestyle and next steps</td><td>Yes, on every mutual match</td></tr>
       <tr><th scope="row">Walī handoff</th><td>When both confirm yes after stage 5, the brother receives her walī's phone number</td><td>Yes</td></tr>
     </tbody>
@@ -503,7 +503,7 @@ function buildPages(IOS_LIVE) {
       faq: [
         ["Does Muslim Matching work across Sydney, Melbourne, Perth, Brisbane and Adelaide?", IOS_LIVE ? "Yes. Anyone 18+ across Australia can use Muslim Matching on iPhone, Android or in any browser at app.muslim-matching.com." : "Yes. Anyone 18+ across Australia can use Muslim Matching on Android or in any mobile or desktop browser at app.muslim-matching.com."],
         ["Does Muslim Matching show my suburb or exact city in Australia?", "No. The app asks for country only and never tracks GPS location, protecting your privacy in close-knit local communities."],
-        ["Is Muslim Matching free to start in Australia?", "Yes. Browsing, 5 requests every 12 hours, all five written stages on a mutual match and reaching her walī's number are free. Premium is optional."],
+        ["Is Muslim Matching free to start in Australia?", "Yes. Browsing, 5 requests a day, all five written stages on a mutual match and reaching her walī's number are free. Premium is optional."],
       ],
       ctaSub,
     },
@@ -548,7 +548,7 @@ function buildPages(IOS_LIVE) {
 </div>
 
 <h2>Who Muslim Matching is for, and who it is not for</h2>
-<p>Muslim Matching is designed for practising brothers and sisters who want to decide fast and modestly without chatting, face photos or small talk. Browsing, five requests every 12 hours, all five written stages on a mutual match and reaching her walī's number are free; Premium is optional.</p>
+<p>Muslim Matching is designed for practising brothers and sisters who want to decide fast and modestly without chatting, face photos or small talk. Browsing, five requests a day, all five written stages on a mutual match and reaching her walī's number are free; Premium is optional.</p>
 <p>Muslim Matching has no free-form messaging, no calls and no photos, so it is not for you if you want those. See our honest side-by-side <a href="/compare-muslim-marriage-apps/">comparison of 9 Muslim marriage apps</a>.</p>
 
 <h2>Tools &amp; guides to prepare before vetting</h2>
@@ -607,7 +607,7 @@ function buildPages(IOS_LIVE) {
 </div>
 
 <h2>Who Muslim Matching is for, and who it is not for</h2>
-<p>Muslim Matching fits practising brothers and sisters who prioritize prayer, haya and family involvement over looks-first browsing. Browsing, five requests every 12 hours, all five written stages on a mutual match and reaching her walī's number are free; Premium is optional.</p>
+<p>Muslim Matching fits practising brothers and sisters who prioritize prayer, haya and family involvement over looks-first browsing. Browsing, five requests a day, all five written stages on a mutual match and reaching her walī's number are free; Premium is optional.</p>
 <p>Muslim Matching has no face photos, no chat and no calls, so it is not for you if you want those. Read <a href="/compare-muslim-marriage-apps/">how 9 Muslim marriage apps compare</a> and <a href="/is-muslim-matching-legit/">who runs Muslim Matching</a>.</p>
 
 <h2>Tools &amp; guides for practising Muslims preparing for nikah</h2>
@@ -620,7 +620,7 @@ function buildPages(IOS_LIVE) {
       faq: [
         ["Does Muslim Matching allow any profile photos?", "No. Neither brothers nor sisters upload face photos. Every profile uses an eyeless drawn avatar so both sides focus on deen, character and family alignment first."],
         ["When do we see each other in person?", "After both people finish all five written stages and confirm yes, the brother receives her walī's phone number. The families then arrange a proper, chaperoned Islamic meeting (nazrah) offline."],
-        ["Is Muslim Matching free for practising singles?", "Browsing, five requests every 12 hours, completing all five written stages on a mutual match and unlocking her walī's number are free. Optional Premium adds incoming-request visibility and more requests, and sisters who genuinely cannot afford Premium have an in-app option."],
+        ["Is Muslim Matching free for practising singles?", "Browsing, five requests a day, completing all five written stages on a mutual match and unlocking her walī's number are free. Optional Premium adds incoming-request visibility and more requests, and sisters who genuinely cannot afford Premium have an in-app option."],
       ],
       ctaSub,
     },
@@ -665,7 +665,7 @@ function buildPages(IOS_LIVE) {
 </div>
 
 <h2>Who Muslim Matching is for, and who it is not for</h2>
-<p>Muslim Matching is built for hijabi, jilbabi and niqabi sisters who want to screen practising brothers on deen, character and deal breakers without exposing their face or phone number online. Browsing, five requests every 12 hours, all five written stages and reaching your walī step are free; sisters who genuinely cannot afford optional Premium also have a free in-app option.</p>
+<p>Muslim Matching is built for hijabi, jilbabi and niqabi sisters who want to screen practising brothers on deen, character and deal breakers without exposing their face or phone number online. Browsing, five requests a day, all five written stages and reaching your walī step are free; sisters who genuinely cannot afford optional Premium also have a free in-app option.</p>
 <p>Because Muslim Matching is newer than large photo apps, smaller cities can still have fewer nearby brothers, so pairing it with your local masjid network or family contacts is wise. Read <a href="/for-sisters/">our sisters guide</a> and <a href="/safety/">how safety works</a>.</p>
 
 <h2>Helpful tools &amp; guides for sisters</h2>
@@ -678,7 +678,7 @@ function buildPages(IOS_LIVE) {
       faq: [
         ["Can a niqabi sister use Muslim Matching without uploading any photo?", "Yes. Nobody uploads a photo on Muslim Matching, not for verification display and not on profiles. Everyone uses a drawn, eyeless avatar."],
         ["Can a brother see my walī's phone number just by matching with me?", "No. Your walī's phone number stays hidden through browsing and all five written stages. It is shared only if both of you finish stage 5 and explicitly confirm yes."],
-        ["Is there a free option for sisters who cannot afford Premium?", "Yes. The core path from browsing through 5 requests every 12 hours, all five written stages and the walī step is free for everyone, and sisters who genuinely cannot afford optional Premium have an in-app option."],
+        ["Is there a free option for sisters who cannot afford Premium?", "Yes. The core path from browsing through 5 requests a day, all five written stages and the walī step is free for everyone, and sisters who genuinely cannot afford optional Premium have an in-app option."],
       ],
       ctaSub,
     },
@@ -723,7 +723,7 @@ function buildPages(IOS_LIVE) {
 </div>
 
 <h2>Who Muslim Matching is for, and who it is not for</h2>
-<p>Muslim Matching fits practising European Muslims who want structured written vetting and family involvement without face photos or chatting. Browsing, five requests every 12 hours, all five written stages and the walī step are free; Premium is optional.</p>
+<p>Muslim Matching fits practising European Muslims who want structured written vetting and family involvement without face photos or chatting. Browsing, five requests a day, all five written stages and the walī step are free; Premium is optional.</p>
 <p>Because Muslim Matching is newer than large international apps, smaller European towns may still have fewer local profiles, so consider searching across neighbouring EU countries or pairing it with your local masjid network. Also see our <a href="/muslim-marriage-app-uk/">UK Muslim marriage app guide</a> and <a href="/compare-muslim-marriage-apps/">9-app comparison</a>.</p>
 
 <h2>European Ramadan 2027 timetables &amp; marriage tools</h2>
@@ -782,7 +782,7 @@ function buildPages(IOS_LIVE) {
 </div>
 
 <h2>Who Muslim Matching is for, and who it is not for</h2>
-<p>Muslim Matching fits practising Muslim professionals who value discretion, honesty and structured vetting over volume browsing. Browsing, five requests every 12 hours, all five written stages on a mutual match and reaching her walī's number are free; optional Premium adds incoming-request visibility and more requests.</p>
+<p>Muslim Matching fits practising Muslim professionals who value discretion, honesty and structured vetting over volume browsing. Browsing, five requests a day, all five written stages on a mutual match and reaching her walī's number are free; optional Premium adds incoming-request visibility and more requests.</p>
 <p>Muslim Matching is not a degree-gated directory, and it has no video calls, no chat and no photos. It is not for you if you want those. See our <a href="/compare-muslim-marriage-apps/">9-app comparison</a> and <a href="/muslim-marriage-over-30/">guide for Muslims over 30</a>.</p>
 
 <h2>Time-saving tools &amp; guides for professionals</h2>
@@ -840,7 +840,7 @@ function buildPages(IOS_LIVE) {
 </div>
 
 <h2>Who Muslim Matching is for, and who it is not for</h2>
-<p>Muslim Matching fits practising brothers ready to step up, answer hard questions honestly in writing and speak directly with a sister's walī. Browsing, five requests every 12 hours, all five written stages on a mutual match and unlocking her walī's number are free; optional Premium adds incoming-request visibility and more requests.</p>
+<p>Muslim Matching fits practising brothers ready to step up, answer hard questions honestly in writing and speak directly with a sister's walī. Browsing, five requests a day, all five written stages on a mutual match and unlocking her walī's number are free; optional Premium adds incoming-request visibility and more requests.</p>
 <p>Muslim Matching has no face photos, no chat and no calls, so it is not for you if you want those. Read <a href="/for-brothers/">how Muslim Matching works for brothers</a>, <a href="/compare-muslim-marriage-apps/">our 9-app comparison</a> and <a href="/blog/how-to-find-a-muslim-wife/">how to find a practising Muslim wife</a>.</p>
 
 <h2>Tools &amp; guides for brothers preparing for nikah</h2>
@@ -853,7 +853,7 @@ function buildPages(IOS_LIVE) {
 </ul>`,
       faq: [
         ["When does a brother see what a sister looks like?", "Muslim Matching has no profile photos. After both people complete all five written stages and confirm yes, you receive her walī's phone number so both families can arrange a proper, chaperoned Islamic meeting (nazrah)."],
-        ["How many requests can a brother send for free?", "Every member can browse profiles, send 5 requests every 12 hours, complete all five written stages on any mutual match and unlock her walī's phone number for free. Optional Premium raises the limit to 25 requests every 12 hours and unlocks extra features."],
+        ["How many requests can a brother send for free?", "Every member can browse profiles, send 5 requests a day, complete all five written stages on any mutual match and unlock her walī's phone number for free. Optional Premium raises the limit to 25 requests a day and unlocks extra features."],
         ["What should I say when I contact her walī for the first time?", `Keep it brief, humble and clear: greet him with As-salamu alaykum, state your name and intentions, and ask for a 10-minute call at his convenience. Use our free <a class="text-ultra underline" href="/wali-intro-template/">walī introduction message builder</a>.`],
       ],
       ctaSub,
@@ -899,7 +899,7 @@ function buildPages(IOS_LIVE) {
 </div>
 
 <h2>Who Muslim Matching is for, and who it is not for</h2>
-<p>Muslim Matching fits single Muslim mothers and fathers who want a calm, dignified, family-involved remarriage without photo galleries or a talking stage. Browsing, five requests every 12 hours, all five written stages and the walī step are free, and sisters who genuinely cannot afford optional Premium have an in-app option.</p>
+<p>Muslim Matching fits single Muslim mothers and fathers who want a calm, dignified, family-involved remarriage without photo galleries or a talking stage. Browsing, five requests a day, all five written stages and the walī step are free, and sisters who genuinely cannot afford optional Premium have an in-app option.</p>
 <p>Because Muslim Matching is newer than large photo apps, some local areas may still have fewer nearby matches, so keeping your family and your local masjid network in the search makes sense. Also see our <a href="/divorced-muslim-marriage-app/">divorced &amp; widowed Muslim marriage guide</a> and <a href="/iddah-calculator/">iddah calculator</a>.</p>
 
 <h2>Tools &amp; guides for remarriage with children</h2>
@@ -912,7 +912,7 @@ function buildPages(IOS_LIVE) {
       faq: [
         ["Can a single mother use Muslim Matching without showing her photo?", "Yes. Nobody uploads a photo anywhere in Muslim Matching, protecting your dignity and your children's privacy."],
         ["Should I finish my iddah before starting to search for remarriage?", `Yes. Wait until your <a class="text-ultra underline" href="/iddah-calculator/">iddah</a> waiting period is completely finished before accepting marriage proposals or contracting a new nikah.`],
-        ["Is Muslim Matching free for single mothers who cannot afford Premium?", "The core path (browsing, 5 requests every 12 hours, all five written stages and reaching the walī step) is free for everyone, and sisters who genuinely cannot afford optional Premium have a free in-app option."],
+        ["Is Muslim Matching free for single mothers who cannot afford Premium?", "The core path (browsing, 5 requests a day, all five written stages and reaching the walī step) is free for everyone, and sisters who genuinely cannot afford optional Premium have a free in-app option."],
       ],
       ctaSub,
     },
@@ -930,7 +930,7 @@ function buildPages(IOS_LIVE) {
       alt1: "Picking three written marriage questions on Muslim Matching for young Muslim adults",
       img2: "03-full-profile",
       alt2: "Profile showing faith practice, studies and background without a photo on Muslim Matching",
-      introAnswer: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a free-to-start halal marriage app for practising Muslim students and young adults aged 18 and over on ${platforms}. Browsing profiles, sending five requests every 12 hours, completing all five written vetting stages and unlocking her walī's phone number are free, with zero profile photos and zero private chat. Updated ${UPDATED_HUMAN}.</p>`,
+      introAnswer: `<p class="!mt-0"><strong>Short answer:</strong> Muslim Matching is a free-to-start halal marriage app for practising Muslim students and young adults aged 18 and over on ${platforms}. Browsing profiles, sending five requests a day, completing all five written vetting stages and unlocking her walī's phone number are free, with zero profile photos and zero private chat. Updated ${UPDATED_HUMAN}.</p>`,
       sections: `
 <h2>Why young Muslims struggle with modern marriage apps</h2>
 <p>Muslim university students who want to marry young face two roadblocks: dating-style apps full of casual browsers who have no intention of calling a father, and high paywalls designed for older earners. Muslim Matching keeps the entire core path from first request to her <a href="/blog/what-is-a-wali/">walī</a> free while filtering strictly for marriage intent.</p>
@@ -949,7 +949,7 @@ function buildPages(IOS_LIVE) {
     <thead><tr><th scope="col">Area</th><th scope="col">Casual photo apps</th><th scope="col">Muslim Matching (18+)</th></tr></thead>
     <tbody>
       <tr><th scope="row">Seriousness</th><td>Mixed dating &amp; casual chatting</td><td>Written marriage vetting only, ending at her walī</td></tr>
-      <tr><th scope="row">Student budget</th><td>Key steps locked behind paid tiers</td><td>Browse, 5 requests/12h, all 5 stages &amp; walī step free</td></tr>
+      <tr><th scope="row">Student budget</th><td>Key steps locked behind paid tiers</td><td>Browse, 5 requests a day, all 5 stages &amp; walī step free</td></tr>
       <tr><th scope="row">Campus privacy</th><td>Selfies visible to classmates</td><td>Zero photos; drawn eyeless avatars only</td></tr>
       <tr><th scope="row">Study &amp; money plan</th><td>Avoided until late</td><td>Clarified clearly in written stages before families meet</td></tr>
     </tbody>
@@ -957,7 +957,7 @@ function buildPages(IOS_LIVE) {
 </div>
 
 <h2>Who Muslim Matching is for, and who it is not for</h2>
-<p>Muslim Matching fits practising Muslim students aged 18 and older who have genuine readiness (or a concrete near-term plan) for nikah and are willing to involve their families. Browsing, five requests every 12 hours, all five stages on a mutual match and unlocking her walī's number are free.</p>
+<p>Muslim Matching fits practising Muslim students aged 18 and older who have genuine readiness (or a concrete near-term plan) for nikah and are willing to involve their families. Browsing, five requests a day, all five stages on a mutual match and unlocking her walī's number are free.</p>
 <p>If you are under 18, only browsing out of curiosity, or years away from being willing to speak to a sister's walī, wait until you are genuinely ready for marriage. Check your readiness first with our <a href="/nikah-readiness-quiz/">2-minute nikah readiness quiz</a>.</p>
 
 <h2>Tools &amp; guides for young Muslims planning a simple nikah</h2>
@@ -969,7 +969,7 @@ function buildPages(IOS_LIVE) {
 </ul>`,
       faq: [
         ["What is the minimum age to use Muslim Matching?", "You must be at least 18 years old to create an account on Muslim Matching."],
-        ["Can a student afford Muslim Matching?", "Yes. Browsing, sending 5 requests every 12 hours, matching mutually, completing all five written stages and receiving her walī's phone number are free. Optional Premium is never required to get married through the app."],
+        ["Can a student afford Muslim Matching?", "Yes. Browsing, sending 5 requests a day, matching mutually, completing all five written stages and receiving her walī's phone number are free. Optional Premium is never required to get married through the app."],
         ["How do I convince my parents I am serious about marrying young?", "Show maturity through preparation: keep your search modest, pray istikhāra, clarify your financial and study plan honestly, and tell your parents from the start. A sister can show her walī our For Walīs guide."],
       ],
       ctaSub,
@@ -1015,7 +1015,7 @@ function buildPages(IOS_LIVE) {
 </div>
 
 <h2>Who Muslim Matching is for, and who it is not for</h2>
-<p>Muslim Matching fits practising Sunni brothers and sisters who want structured marriage vetting grounded in modesty, honest deen questions and real family involvement. Browsing, five requests every 12 hours, all five written stages and reaching her walī's number are free; Premium is optional.</p>
+<p>Muslim Matching fits practising Sunni brothers and sisters who want structured marriage vetting grounded in modesty, honest deen questions and real family involvement. Browsing, five requests a day, all five written stages and reaching her walī's number are free; Premium is optional.</p>
 <p>Muslim Matching is open to all practising Muslims aged 18+, and profiles display sect clearly so every member chooses their own fit. Muslim Matching has no photo directory, no chat and no calls, so it is not for you if you want those. Read <a href="/blog/shiite-muslim-vs-sunni/">Sunni and Shia overview</a> and <a href="/compare-muslim-marriage-apps/">our 9-app comparison</a>.</p>
 
 <h2>Sunnah marriage guides &amp; tools</h2>
@@ -1073,7 +1073,7 @@ function buildPages(IOS_LIVE) {
 </div>
 
 <h2>Who Muslim Matching is for, and who it is not for</h2>
-<p>Muslim Matching fits practising Arab, South Asian and international Muslim singles living in the UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain, Jordan and Egypt who want structured marriage vetting with full family involvement. Browsing, five requests every 12 hours, all five written stages and the walī step are free; Premium is optional.</p>
+<p>Muslim Matching fits practising Arab, South Asian and international Muslim singles living in the UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain, Jordan and Egypt who want structured marriage vetting with full family involvement. Browsing, five requests a day, all five written stages and the walī step are free; Premium is optional.</p>
 <p>Because Muslim Matching is newer than large global apps, some Gulf cities may still have a growing member pool, so combining it with family introductions and masjid networks is smart. See <a href="/compare-muslim-marriage-apps/">how 9 Muslim marriage apps compare</a> and <a href="/muslim-marriage-app-professionals/">our professionals guide</a>.</p>
 
 <h2>Middle East Ramadan &amp; Eid 2027 timetables &amp; tools</h2>
