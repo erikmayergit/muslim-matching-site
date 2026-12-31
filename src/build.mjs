@@ -27,7 +27,9 @@ function readBlogCards(n = 3) {
   const re = /<a class="post-card[^"]*"[^>]*data-date="([^"]*)"[^>]*href="([^"]+)">\s*<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/g;
   let m;
   while ((m = re.exec(html))) cards.push({ date: m[1], href: m[2], title: m[3].trim(), blurb: m[4].trim() });
-  return cards.sort((a, b) => b.date.localeCompare(a.date)).slice(0, n);
+  // Place pages ("Muslim population of ...") come in batches of many. They have their own group on
+  // the blog page and never take the three cards on the home page.
+  return cards.filter((c) => !/\/blog\/muslim-population-/.test(c.href)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, n);
 }
 
 const qrSvg = (

@@ -33,6 +33,10 @@ export function readPosts(root) {
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
+// Place pages ("Muslim population of ...") come in batches of many. They stay out of the news feed
+// and get their own list in llms.txt, so they never push the normal articles out.
+const isPlace = (p) => /\/blog\/muslim-population-/.test(p.url);
+
 export function writeExtras(root, pages) {
   const posts = readPosts(root);
   const main = pages
@@ -56,7 +60,11 @@ ${main.join("\n")}
 
 ## Guides
 
-${posts.map((p) => `- [${p.title}](${p.url}): ${p.desc}`).join("\n")}
+${posts.filter((p) => !isPlace(p)).map((p) => `- [${p.title}](${p.url}): ${p.desc}`).join("\n")}
+
+## Muslim population by place
+
+${posts.filter(isPlace).map((p) => `- [${p.title}](${p.url}): ${p.desc}`).join("\n")}
 `,
   );
   writeFileSync(
@@ -69,7 +77,7 @@ ${posts.map((p) => `- [${p.title}](${p.url}): ${p.desc}`).join("\n")}
 <description>Guides to nikah and Muslim marriage.</description>
 <language>en</language>
 <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />
-${posts.filter((p) => p.date).slice(0, 30).map((p) => `<item><title>${xml(p.title)}</title><link>${p.url}</link><guid>${p.url}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate><description>${xml(p.desc)}</description></item>`).join("\n")}
+${posts.filter((p) => p.date && !isPlace(p)).slice(0, 30).map((p) => `<item><title>${xml(p.title)}</title><link>${p.url}</link><guid>${p.url}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate><description>${xml(p.desc)}</description></item>`).join("\n")}
 </channel>
 </rss>
 `,
