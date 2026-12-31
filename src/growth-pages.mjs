@@ -1239,7 +1239,7 @@ const GLOSSARY_TERMS = [
     short: "A test, trial or temptation that can pull a person away from Allah.",
     category: "Before marriage",
     title: "Fitna Meaning in Islam: What It Means in Marriage & Life",
-    desc: "What does fitna mean in Islam? Learn the Arabic root meaning (trial, test, temptation), how Muslims use it today, and how to guard against it when looking for a spouse.",
+    desc: "What does fitna mean in Islam? The Arabic root meaning (trial, test, temptation), how Muslims use it today, and how to guard against it.",
     h1: "What does fitna mean in Islam?",
     lead: "Fitna (فتنة) means a test, trial or temptation. In everyday Muslim life, it often refers to situations that stir up desire, doubt or conflict and pull a person away from what pleases Allah.",
     body: `<h2>The meaning of fitna</h2>
@@ -1284,7 +1284,7 @@ const GLOSSARY_TERMS = [
     short: "A marriage proposal or family-led match, used widely in Urdu and South Asian Muslim families.",
     category: "Finding a spouse",
     title: "Rishta Meaning: How Muslim Marriage Proposals Work",
-    desc: "What does rishta mean? Learn the meaning of rishta in Urdu and Muslim marriage culture, how family proposals work, what a marriage CV includes and common mistakes to avoid.",
+    desc: "What does rishta mean? The meaning of rishta in Urdu and Muslim marriage culture, how family proposals work, and what a marriage CV includes.",
     h1: "What does rishta mean?",
     lead: "Rishta (رشتہ) is an Urdu word meaning a relationship, bond or marriage proposal. Among South Asian Muslims and in the UK, US and Canada, 'looking for a rishta' means looking for a serious marriage match with family involvement.",
     body: `<h2>Where the word comes from</h2>
@@ -1324,7 +1324,7 @@ const GLOSSARY_TERMS = [
     short: "The Islamic waiting period a woman observes after divorce or her husband's passing before remarrying.",
     category: "Divorce and remarriage",
     title: "Iddah in Islam: Meaning, Length and Rules Explained",
-    desc: "What is iddah in Islam? See the waiting period length after divorce, khula or a husband's passing (Qur'an 2:228, 2:234, 65:4), and what rules apply before remarrying.",
+    desc: "What is iddah in Islam? The waiting period length after divorce, khula or a husband's passing (Qur'an 2:228, 2:234, 65:4), and the rules before remarrying.",
     h1: "What is iddah in Islam?",
     lead: "Iddah (عدة) is the waiting period a Muslim woman observes after a divorce or after her husband passes away. During iddah, she does not contract a new marriage.",
     body: `<h2>How long is the iddah period?</h2>
@@ -1374,7 +1374,7 @@ const GLOSSARY_TERMS = [
     short: "Separation initiated by the wife in Islam, usually by returning the mahr she received.",
     category: "Divorce and remarriage",
     title: "Khula in Islam: Meaning, Process, Mahr and Iddah",
-    desc: "What is khula in Islam? Learn how wife-initiated separation works (Qur'an 2:229), how it differs from talaq and faskh, what happens to the mahr and the iddah period.",
+    desc: "What is khula in Islam? How wife-initiated separation works (Qur'an 2:229), how it differs from talaq and faskh, and what happens to the mahr and the iddah.",
     h1: "What is khula in Islam?",
     lead: "Khula (خلع) is the Islamic way for a wife to end a marriage when she cannot continue living with her husband. In khula, she requests separation and usually returns the mahr (or part of it) that he gave her.",
     body: `<h2>How khula differs from talaq and faskh</h2>

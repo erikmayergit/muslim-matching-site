@@ -746,7 +746,7 @@ function buildPages(IOS_LIVE) {
       faqHeading: "Questions from busy Muslim professionals",
       spot: "money_professionals",
       eyebrow: "Doctors · Engineers · Founders · Lawyers",
-      title: "Muslim Marriage App for Practising Professionals | Muslim Matching",
+      title: "Muslim Marriage App for Practising Professionals",
       desc: "Built for busy Muslim doctors, engineers, lawyers and professionals who refuse to waste evenings in endless chat. 5 written stages, 24h clock, then her wali.",
       h1: "A Muslim marriage app that respects a professional's time",
       lead: "When you work demanding hours as a doctor, engineer, lawyer, teacher or founder, spending three months texting someone who won't commit is exhausting. Vet deal breakers in writing on a 24-hour clock, then the brother gets her walī's number.",
