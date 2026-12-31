@@ -153,6 +153,10 @@ function buildWorldPopulationHub(helpers) {
       </table>
     </div>
 
+    <!-- world-sources:start -->
+    <p>Sources: the rows marked Pew Research Center are estimates from <a href="https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/">Religious Composition by Country</a> (Pew Research Center, numbers for 2020) and are rounded. The census rows link to our pages, which link the census tables.</p>
+    <!-- world-sources:end -->
+
     <h2>Three facts most people get wrong</h2>
     <ul>
       <li><strong>Most Muslims are not Arab and do not live in the Middle East.</strong> Roughly six in ten Muslims live in Asia-Pacific. Indonesia, Pakistan, India and Bangladesh alone hold about 830 million Muslims.</li>
@@ -182,6 +186,14 @@ function buildWorldPopulationHub(helpers) {
     <p><strong>Switzerland, 2022 survey, aged 15 and over, estimates:</strong> <a href="/blog/muslim-population-zurich/">Zurich</a>, <a href="/blog/muslim-population-geneva/">Geneva</a>, <a href="/blog/muslim-population-basel/">Basel</a>, <a href="/blog/muslim-population-lausanne/">Lausanne</a>, <a href="/blog/muslim-population-bern/">Bern</a>, <a href="/blog/muslim-population-winterthur/">Winterthur</a>.</p>
     <p><strong>Austria, 2021 survey, estimate:</strong> <a href="/blog/muslim-population-vienna/">Vienna</a>.</p>
     <p><strong>Kenya, 2019 census, by county:</strong> <a href="/blog/muslim-population-nairobi/">Nairobi</a>, <a href="/blog/muslim-population-mombasa/">Mombasa</a>.</p>
+    <p><strong>Portugal, 2021 census, aged 15 and over:</strong> <a href="/blog/muslim-population-lisbon/">Lisbon</a>.</p>
+    <p><strong>Bosnia and Herzegovina, 2013 census:</strong> <a href="/blog/muslim-population-sarajevo/">Sarajevo</a>, <a href="/blog/muslim-population-tuzla/">Tuzla</a>, <a href="/blog/muslim-population-zenica/">Zenica</a>, <a href="/blog/muslim-population-mostar/">Mostar</a>.</p>
+    <p><strong>Bulgaria, 2021 census, by district:</strong> <a href="/blog/muslim-population-sofia/">Sofia</a>, <a href="/blog/muslim-population-plovdiv/">Plovdiv</a>.</p>
+    <p><strong>Montenegro, 2023 census:</strong> <a href="/blog/muslim-population-podgorica/">Podgorica</a>.</p>
+    <p><strong>Serbia, 2022 census:</strong> <a href="/blog/muslim-population-belgrade/">Belgrade</a>, <a href="/blog/muslim-population-novi-pazar/">Novi Pazar</a>.</p>
+    <p><strong>Croatia, 2021 census:</strong> <a href="/blog/muslim-population-zagreb/">Zagreb</a>.</p>
+    <p><strong>Romania, 2021 census:</strong> <a href="/blog/muslim-population-bucharest/">Bucharest</a>, <a href="/blog/muslim-population-constanta/">Constanta</a>.</p>
+    <p><strong>Sri Lanka, 2024 census, by district:</strong> <a href="/blog/muslim-population-colombo/">Colombo</a>.</p>
     <!-- world-cities:end -->
 
     <h2>Using this data to plan your marriage search</h2>

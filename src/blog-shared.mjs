@@ -79,7 +79,7 @@ export function relatedBlock(slug, title, posts) {
   const own = posts.find((q) => q.slug === slug);
   const near = isPlace && own && own.html ? ((/data-near="([^"]*)"/.exec(own.html) || [])[1] || "").split(" ").filter(Boolean) : [];
   if (near.length) posts = posts.filter((q) => near.includes(q.slug));
-  else if (!isPlace) posts = posts.filter((q) => !/data-place="city"/.test(q.html || ""));
+  else if (!isPlace) posts = posts.filter((q) => !/data-place="/.test(q.html || ""));
   const toks = (x) => new Set(String(x).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !["islam", "muslim", "muslims", "guide", "what", "with", "your", "from", "about", "clear"].includes(w)));
   const mine = toks(slug + " " + title);
   const scored = posts
