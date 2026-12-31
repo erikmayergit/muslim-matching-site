@@ -144,7 +144,7 @@
   <url><loc>https://muslim-matching.com/ramadan-2027/auckland/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/ramadan-2027/cape-town/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/ramadan-2027/johannesburg/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
-  <url><loc>https://muslim-matching.com/muslim-population-world/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://muslim-matching.com/muslim-population-world/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://muslim-matching.com/dua-for-marriage/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://muslim-matching.com/glossary/talaq/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://muslim-matching.com/glossary/khalwah/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
@@ -304,7 +304,7 @@
   <url><loc>https://muslim-matching.com/eula</loc><priority>0.3</priority></url>
   <url><loc>https://muslim-matching.com/child-safety</loc><priority>0.3</priority></url>
   <url><loc>https://muslim-matching.com/support</loc><priority>0.3</priority></url>
-  <url><loc>https://muslim-matching.com/blog/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://muslim-matching.com/blog/</loc><lastmod>2026-12-31</lastmod><priority>0.7</priority></url>
   <url><loc>https://muslim-matching.com/blog/5-pillars-of-islam/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/are-muslim-allowed-to-date/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/arranged-marriage-in-islam/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
@@ -344,20 +344,173 @@
   <url><loc>https://muslim-matching.com/blog/muslim-marriage-cv/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-marriage-rules/</loc><lastmod>2026-06-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-nikah-dress/</loc><lastmod>2026-11-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-aberdeen/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-agra/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-ahmedabad/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-aligarh/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-atlanta/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-aurangabad/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-population-australia/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-baltimore/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-barking-and-dagenham/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-barnet/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-basel/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-belfast/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-bengaluru/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-bern/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-bhiwandi/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-bhopal/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-birmingham/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-blackburn-with-darwen/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-bolton/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-boston/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-population-bradford/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-brent/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-bristol/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-calgary/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-population-california/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-cambridge/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-camden/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-population-canada/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-cardiff/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-charlotte/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-chattogram/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-chennai/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-chicago/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-cincinnati/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-coimbatore/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-cork/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-coventry/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-croydon/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-dallas/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-delhi/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-derby/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-detroit/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-dhaka/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-dublin/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-dundee/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-ealing/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-edinburgh/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-edmonton/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-enfield/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-faisalabad/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-population-florida/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-galway/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-geneva/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-glasgow/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-gujranwala/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-hackney/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-hamilton/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-haringey/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-harrow/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-hillingdon/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-hounslow/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-houston/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-howrah/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-hyderabad/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-hyderabad-pakistan/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-population-illinois/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-indore/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-islamabad/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-islington/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-jakarta/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-jammu/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-kanpur/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-kansas-city/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-karachi/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-khulna/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-kirklees/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-kitchener-waterloo/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-kochi/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-kolkata/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-kozhikode/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-lahore/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-lambeth/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-lausanne/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-leeds/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-leicester/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-limerick/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-liverpool/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-population-london/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-london-ontario/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-los-angeles/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-lucknow/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-luton/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-malegaon/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-manchester/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-meerut/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-miami/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-population-michigan/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-middlesbrough/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-milton-keynes/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-minneapolis-st-paul/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-population-minnesota/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-mombasa/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-montreal/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-moradabad/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-multan/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-mumbai/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-mysuru/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-nagpur/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-nairobi/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-navi-mumbai/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-population-new-jersey/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-population-new-york/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-new-york-city/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-newcastle-upon-tyne/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-newham/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-nottingham/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-oldham/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-orlando/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-ottawa/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-oxford/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-peshawar/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-peterborough/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-philadelphia/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-preston/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-pune/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-quetta/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-rajshahi/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-rawalpindi/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-reading/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-redbridge/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-richmond/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-rochdale/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-san-francisco/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-sandwell/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-sheffield/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-sialkot/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-singapore/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-slough/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-southampton/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-southwark/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-srinagar/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-st-louis/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-stoke-on-trent/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-surat/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-sylhet/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-tampa/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-population-texas/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-thane/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-thiruvananthapuram/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-toronto/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-tower-hamlets/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-population-uk/</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-population-usa/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-vadodara/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-vancouver/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-varanasi/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-vienna/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-walsall/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-waltham-forest/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-wandsworth/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-washington-dc/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-westminster/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-windsor/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-winnipeg/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-winterthur/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-wolverhampton/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://muslim-matching.com/blog/muslim-population-zurich/</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslim-symbol-of-religion/</loc><lastmod>2026-11-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/muslima/</loc><lastmod>2026-08-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://muslim-matching.com/blog/nikah-ceremony/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>

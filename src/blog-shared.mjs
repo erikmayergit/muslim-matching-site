@@ -51,11 +51,12 @@ export const BLOG_INDEX = {
 
 // The blog front page list, grouped by topic. cards: [{ slug, html }] in date order.
 export function groupedPostList(cards) {
-  const order = ["Finding a spouse", "Nikah and the wedding", "Marriage in Islam", "Learning about Islam"];
+  const order = ["Finding a spouse", "Nikah and the wedding", "Marriage in Islam", "Learning about Islam", "Muslim population by place"];
   const groups = {};
   for (const c of cards) {
     const s = " " + String(c.slug).toLowerCase().replace(/-/g, " ") + " ";
-    const t = / (apps?|matchmak\w*|matchmakers|salams|muslima|single|date|dating|chat|find|meeting|serious) /.test(s) ? order[0]
+    const t = /^ muslim population /.test(s) ? order[4]
+      : / (apps?|matchmak\w*|matchmakers|salams|muslima|single|date|dating|chat|find|meeting|serious) /.test(s) ? order[0]
       : / (nikah|walima|mahr|dowry|wedding|ceremony|dua|dress|gifts) /.test(s) ? order[1]
       : / (marriage|marry|married|wife|love|mahram) /.test(s) ? order[2] : order[3];
     (groups[t] = groups[t] || []).push(c.html);
@@ -71,6 +72,14 @@ export function groupedPostList(cards) {
 // "Keep reading" box at the end of a post: the 3 closest posts + the main page for the topic.
 // posts: [{ slug, title }] (titles already HTML-escaped, as in the blog index cards).
 export function relatedBlock(slug, title, posts) {
+  // Place pages ("Muslim population of ..."): the page builder names three places of the same country on
+  // the page's card in the blog list (data-near). City pages (data-place="city") come in batches of many,
+  // so other posts never show one here just because a word matches.
+  const isPlace = /^muslim-population-/.test(String(slug));
+  const own = posts.find((q) => q.slug === slug);
+  const near = isPlace && own && own.html ? ((/data-near="([^"]*)"/.exec(own.html) || [])[1] || "").split(" ").filter(Boolean) : [];
+  if (near.length) posts = posts.filter((q) => near.includes(q.slug));
+  else if (!isPlace) posts = posts.filter((q) => !/data-place="city"/.test(q.html || ""));
   const toks = (x) => new Set(String(x).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !["islam", "muslim", "muslims", "guide", "what", "with", "your", "from", "about", "clear"].includes(w)));
   const mine = toks(slug + " " + title);
   const scored = posts
