@@ -49,13 +49,14 @@ const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 // The old head pulled Tailwind from a CDN plus four font families. The site's own CSS
 // (built with the blog in Tailwind's content list) and one font link replace them.
-function slimHead(h) {
+function slimHead(h, extra = "") {
   h = h.replace(/<link rel="preconnect" href="https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|api\.fontshare\.com)"[^>]*>\n?/g, "");
   h = h.replace(/<link href="https:\/\/api\.fontshare\.com[^>]*>\n?/g, "");
   h = h.replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2\?family=Mona\+Sans[^>]*>\n?/g, "");
   h = h.replace(/<script src="https:\/\/cdn\.tailwindcss\.com"><\/script>\n?/g, "");
   h = h.replace(/<style>\s*#post-list > \.post-card \+ \.post-card\{[^}]*\}\s*<\/style>\n?/g, "");
-  const style = `<!-- mm:style -->${BLOG_STYLE}<!-- /mm:style -->`;
+  h = h.replace(/<link rel="stylesheet" href="\/assets\/legal\.css[^>]*>\n?/g, "");
+  const style = `<!-- mm:style -->${BLOG_STYLE}${extra}<!-- /mm:style -->`;
   if (/<!-- mm:style -->/.test(h)) return h.replace(/<!-- mm:style -->[\s\S]*?<!-- \/mm:style -->/, style);
   return h.replace(/<style>\s*:root\{ --ink:[\s\S]*?<\/style>/, style);
 }
@@ -134,6 +135,63 @@ export function reskinBlog(root, cssv) {
       : h.replace("</body>", `${SCRIPT}\n</body>`);
     h = slug ? upgradePost(h, slug, cards) : upgradeIndex(h, cards);
     if (!slug) h = swap(h, "hero", /<section class="max-w-3xl mx-auto pt-12 sm:pt-16 text-center fade-up">[\s\S]*?<\/section>/, INDEX_HERO);
+    if (h !== before) {
+      writeFileSync(f, h);
+      n++;
+    }
+  }
+  return n;
+}
+
+// ── Legal and support pages (privacy, terms, eula, child-safety, support) ──
+// Hand-written pages in the old blog template. They get the same shell as the blog:
+// site menu, site footer, the site's own CSS and font. The words are never touched.
+// Safe to run again (same <!-- mm:x --> markers). After editing one of these pages,
+// run `npm run build`: Tailwind reads them (src/tailwind.config.cjs) for their classes.
+export const LEGAL_PAGES = ["privacy", "terms", "eula", "child-safety", "support"];
+
+const LEGAL_STYLE = `<style>
+  .legal{max-width:72ch;}
+  .legal h1,.legal h2,.legal h3{text-wrap:balance;}
+  .legal p,.legal li{text-wrap:pretty;overflow-wrap:break-word;}
+  .legal h2,.legal h3{scroll-margin-top:6rem;}
+  .legal a{overflow-wrap:anywhere;}
+  .legal ul{list-style:disc;}
+  .legal ol{list-style:decimal;}
+  .legal ul ul,.legal ol ul{list-style:circle;margin-top:.5em;}
+  .legal blockquote{border-left-color:#1E3FF5;}
+  .legal blockquote p{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:1.075rem;line-height:1.7;color:#1A1A2E;}
+  .legal blockquote p+p{margin-top:.6em;}
+  .legal table{width:100%;border-collapse:collapse;margin-top:1.4em;font-size:.97rem;line-height:1.6;}
+  .legal th,.legal td{text-align:left;vertical-align:top;padding:.65em .75em;border-bottom:1px solid #EAE3D3;overflow-wrap:break-word;}
+  .legal th{background:#F4EFE3;color:#1A1A2E;font-weight:600;}
+  .legal td{color:rgba(26,26,46,.68);}
+  .legal mark.open-marker{background:#FFF4CC;color:#1A1A2E;padding:.05em .3em;border-radius:4px;outline:1px dashed #C99A00;}
+  @media (max-width:639px){
+    .legal table,.legal thead,.legal tbody,.legal tr,.legal th,.legal td{display:block;width:100%;}
+    .legal thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+    .legal tr{border:1px solid #EAE3D3;border-radius:14px;padding:.35em .9em;margin-top:.9em;}
+    .legal td{border:none;padding:.4em 0;}
+    .legal td::before{content:attr(data-label);display:block;font-family:ui-monospace,Menlo,monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#1E3FF5;margin-bottom:.15em;}
+  }
+</style>`;
+
+export function reskinLegal(root, cssv) {
+  let n = 0;
+  for (const name of LEGAL_PAGES) {
+    const f = join(root, name + ".html");
+    if (!existsSync(f)) continue;
+    let h = readFileSync(f, "utf8");
+    const before = h;
+    h = slimHead(h, LEGAL_STYLE);
+    h = swap(h, "header", /<header class="px-3 sm:px-4 md:px-6 pt-3[^"]*">[\s\S]*?<\/header>/, `<!-- mm:header -->\n${header("/" + name)}\n<!-- /mm:header -->`);
+    h = swap(h, "footer", /<footer class="px-3 sm:px-4 md:px-6 pb-10[^"]*">[\s\S]*?<\/footer>/, FOOTER);
+    h = /<!-- mm:head -->/.test(h)
+      ? h.replace(/<!-- mm:head -->[\s\S]*?<!-- \/mm:head -->/, HEAD(cssv))
+      : h.replace("</head>", `${HEAD(cssv)}\n</head>`);
+    h = /<!-- mm:script -->/.test(h)
+      ? h.replace(/<!-- mm:script -->[\s\S]*?<!-- \/mm:script -->/, SCRIPT)
+      : h.replace("</body>", `${SCRIPT}\n</body>`);
     if (h !== before) {
       writeFileSync(f, h);
       n++;

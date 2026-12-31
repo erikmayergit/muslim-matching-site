@@ -682,7 +682,7 @@ ${ctaBand("faq_footer", "Check compatibility first, before her walī gets the ca
   ];
   pages.push({
     path: "/muslim-marriage-app-no-photos/",
-    title: "Muslim Marriage App Without Photos or Chat | Muslim Matching",
+    title: "Muslim Marriage App Without Photos or Open Chat",
     description: "A Muslim marriage app with no photos and no open chat. You never upload a photo, AI checks every message before delivery, then her wali’s contact unlocks.",
     schema: [APP_SCHEMA, articleSchema("A Muslim marriage app without photos or chat", "/muslim-marriage-app-no-photos/"), faqSchema(FAQ_NOPHOTO), breadcrumbSchema("App without photos or chat", "/muslim-marriage-app-no-photos/")],
     body: `${pageHero({ eyebrow: "No photos, no open chat", h1: "A Muslim marriage app without photos or open chat", lead: "Yes, it exists. On Muslim Matching you never upload a photo, and there is no open chat and no calls. Matched users check compatibility first through five AI-checked written stages, and her walī’s contact unlocks only after both say yes.", spot: "kw_nophoto_hero" })}
