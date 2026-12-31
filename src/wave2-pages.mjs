@@ -154,7 +154,12 @@ function buildWorldPopulationHub(helpers) {
     </div>
 
     <!-- world-sources:start -->
-    <p>Sources: the rows marked Pew Research Center are estimates from <a href="https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/">Religious Composition by Country</a> (Pew Research Center, numbers for 2020) and are rounded. The census rows link to our pages, which link the census tables.</p>
+    <p>Sources: the rows marked “Pew Research Center (2020)” are estimates from <a href="https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/">Religious Composition by Country</a> by Pew Research Center, and are rounded. The rows with a link on the country name lead to our page for that country, which links its own sources.</p>
+    <p>All countries we hold, by continent: <a href="/blog/muslim-population-europe/">Europe</a>, <a href="/blog/muslim-population-africa/">Africa</a>, <a href="/blog/muslim-population-asia/">Asia</a>.</p>
+    <p><strong>Europe, pages by country:</strong> <a href="/blog/muslim-population-bosnia-and-herzegovina/">Bosnia and Herzegovina</a>, <a href="/blog/muslim-population-bulgaria/">Bulgaria</a>, <a href="/blog/muslim-population-serbia/">Serbia</a>, <a href="/blog/muslim-population-montenegro/">Montenegro</a>, <a href="/blog/muslim-population-romania/">Romania</a>, <a href="/blog/muslim-population-croatia/">Croatia</a>, <a href="/blog/muslim-population-portugal/">Portugal</a>, <a href="/blog/muslim-population-poland/">Poland</a>, <a href="/blog/muslim-population-austria/">Austria</a>, <a href="/blog/muslim-population-germany/">Germany</a>, <a href="/blog/muslim-population-netherlands/">Netherlands</a>, <a href="/blog/muslim-population-norway/">Norway</a>, <a href="/blog/muslim-population-finland/">Finland</a>, <a href="/blog/muslim-population-ireland/">Ireland</a>.</p>
+    <p><strong>Africa, pages by country:</strong> <a href="/blog/muslim-population-kenya/">Kenya</a>, <a href="/blog/muslim-population-ghana/">Ghana</a>, <a href="/blog/muslim-population-burkina-faso/">Burkina Faso</a>, <a href="/blog/muslim-population-south-africa/">South Africa</a>.</p>
+    <p><strong>Asia, pages by country:</strong> <a href="/blog/muslim-population-indonesia/">Indonesia</a>, <a href="/blog/muslim-population-pakistan/">Pakistan</a>, <a href="/blog/muslim-population-india/">India</a>, <a href="/blog/muslim-population-bangladesh/">Bangladesh</a>, <a href="/blog/muslim-population-sri-lanka/">Sri Lanka</a>.</p>
+    <p><strong>Oceania, pages by country:</strong> <a href="/blog/muslim-population-new-zealand/">New Zealand</a>.</p>
     <!-- world-sources:end -->
 
     <h2>Three facts most people get wrong</h2>
