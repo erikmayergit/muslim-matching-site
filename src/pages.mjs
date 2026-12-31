@@ -1364,7 +1364,7 @@ ${ctaBand("legit_footer", "Have a look for yourself", PLATFORM_FREE)}`,
     { name: "Salams", cells: [
       `Yes. ${src("https://apps.apple.com/us/app/salams-halal-muslim-marriage/id965359176", "App Store")}`,
       `Yes, after both swipe right. ${src("https://salams-app.zendesk.com/hc/en-us/articles/33997494786459-How-to-Send-a-Message", "Salams help")}`,
-      `You can say you require a walī. We found no way for him to follow a chat. ${src("https://apps.apple.com/us/app/salams-halal-muslim-marriage/id965359176", "App Store")}`,
+      `Its store text asks “Require a Wali or Just Muslim?”. The store page and the website do not say how a walī takes part. ${src("https://apps.apple.com/us/app/salams-halal-muslim-marriage/id965359176", "App Store")}`,
       `Free for the main features. Paid plans are optional. ${src("https://apps.apple.com/us/app/salams-halal-muslim-marriage/id965359176", "App Store")}`] },
     { name: "Pure Matrimony", cells: [
       `Yes. Women's are always blurred until she accepts an exchange. Men's start blurred. ${src("https://purematrimony.zendesk.com/hc/en-gb/articles/38478246775057", "Pure Matrimony help")}`,

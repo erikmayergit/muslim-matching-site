@@ -57,8 +57,8 @@ export function rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSch
       members: `Over 6 million in its App Store text. Its website says 3.8 million. ${salUS}, ${src("https://www.salams.app/", "Salams")}`,
       photos: `Yes. Screenshots are blocked. ${salUS}`,
       chat: `Yes, after both swipe right. ${salUS}`,
-      wali: `You can say you require a walī. We found no way for him to follow a chat. ${salUS}`,
-      free: `The main features, with unlimited messages and matches. ${salUS}`,
+      wali: `Its store text asks “Require a Wali or Just Muslim?”. The store page and the website do not say how a walī takes part. ${salUS}`,
+      free: `Its store page says the main features are free. It also lists unlimited messages and matches. ${salUS}`,
       paid: `Gold and Diamond. The US App Store lists one week of Gold at $19.99 and one month at $19.99 or $34.99. ${salUS}`,
     },
     sunnah: {
@@ -158,18 +158,19 @@ export function rivalPages({ src, table, articleSchema, faqSchema, breadcrumbSch
       body: `<h2>Who owns Salams now?</h2>
 <p>The seller on the App Store is Match Group Americas, LLC (${salUS}). The sale became widely known in April 2025. ${src("https://muslimmatters.org/2025/04/09/pro-israeli-dating-company-quietly-buys-out-popular-muslim-marriage-app/", "MuslimMatters")} and ${src("https://www.newarab.com/news/muslim-app-under-fire-after-spotlighting-pro-israel-ceo", "The New Arab")} wrote about it, and some members called for a boycott. Read the reports and decide for yourself.</p>
 <h2>What Salams has</h2>
-<p>Salams gives a lot for free: unlimited messages and matches. It has photos and private chat. It also has a part for finding friends.</p>
+<p>Salams says its main features are free, and it lists unlimited messages and matches. It has photos and private chat. It also has a part for finding friends.</p>
+<p>More on Salams: ${a("/blog/salams/", "who owns it, what it costs, and why we say no")}.</p>
 <h2>What people want to change</h2>
 <ul>
   <li><strong>The owner.</strong> Muzz says it is Muslim-owned. It works in a similar way, with photos and private chat. See ${a("/muzz-vs-salams/", "Muzz and Salams side by side")}.</li>
   <li><strong>You want marriage only.</strong> Salams calls itself an app for dating, friendship and networking. Muslim Matching, ${a("/pure-matrimony-alternative/", "Pure Matrimony")} and ${a("/sunnah-match-alternative/", "Sunnah Match")} are for marriage only. Of the three, only Muslim Matching has no chat.</li>
   <li><strong>You don't want to swipe on photos.</strong> On Muslim Matching you read about the person's deen, family and background. Nobody has a photo.</li>
-  <li><strong>You want it to lead to her walī.</strong> On Salams you can write that you require a walī. On Muslim Matching the last step is that the brother gets his number.</li>
+  <li><strong>You want it to lead to her walī.</strong> Salams' store text asks “Require a Wali or Just Muslim?” and does not say how a walī takes part. On Muslim Matching the last step is that the brother gets his number.</li>
 </ul>`,
       faq: [
         ["Is Salams the same as Minder?", "Yes. Minder changed its name to Salams. Some of its plans on the App Store still have the name Minder Premium."],
         ["Who owns the Salams app?", "Match Group. Its name is on the App Store page as the seller. Match Group also runs OkCupid."],
-        ["Is Salams free?", "The main features are free, with unlimited messages and matches. Gold and Diamond are paid. The US App Store lists one week of Gold at $19.99."],
+        ["Is Salams free?", "Its store page says the main features are free, and it lists unlimited messages and matches. Gold and Diamond are paid. The US App Store lists one week of Gold at $19.99."],
         ["Is the Salams app only for Muslims?", "It's made for Muslims, but its store text also welcomes people who are \"just interested in meeting Muslims\"."],
       ],
     },
@@ -341,7 +342,7 @@ ${ctaBand(p.key + "_alt_footer", "Check compatibility first, before her walī ge
     title: "Muzz vs Salams: Size, Owner, Cost and Wali Compared",
     description: "Muzz or Salams? Both have photos and private chat. On Muzz her wali can get the chats by email once a week. Salams belongs to Match Group. Facts with sources.",
     schema: [articleSchema("Muzz vs Salams", "/muzz-vs-salams/", "2026-12-19"), faqSchema(VS), breadcrumbSchema("Muzz vs Salams", "/muzz-vs-salams/")],
-    body: `${pageHero({ eyebrow: "Muzz vs Salams", h1: "Muzz or Salams: how they differ", lead: "Muzz has the most people. Salams has free unlimited messages and a part for finding friends. Both have photos and private chat. On Muzz her walī can get the chats by email once a week, but the chat itself is between the two. If photos and private chat are what bother you, neither one will fix it.", spot: "muzz_salams_hero" })}
+    body: `${pageHero({ eyebrow: "Muzz vs Salams", h1: "Muzz or Salams: how they differ", lead: "Muzz has the most people. Salams says its main features are free and has a part for finding friends. Both have photos and private chat. On Muzz her walī can get the chats by email once a week, but the chat itself is between the two. If photos and private chat are what bother you, neither one will fix it.", spot: "muzz_salams_hero" })}
 <section class="wrap mt-10" data-reveal>
   <div class="prose-page max-w-3xl">${byline}
 <h2>Side by side</h2></div>
@@ -349,13 +350,13 @@ ${ctaBand(p.key + "_alt_footer", "Check compatibility first, before her walī ge
   <div class="prose-page max-w-3xl">
 <h2>How they differ</h2>
 <h3>The owner</h3>
-<p>Muzz says it is Muslim-owned. Salams was sold to Match Group, and some members left over that. More on the ${a("/salams-alternative/", "Salams page")}.</p>
+<p>Muzz says it is Muslim-owned. Salams was sold to Match Group, and some members left over that. More on the ${a("/salams-alternative/", "Salams page")}, and on Salams itself: ${a("/blog/salams/", "who owns it, what it costs, and why we say no")}.</p>
 <h3>The photos</h3>
 <p>On Muzz a woman can blur her photos for everyone and show them when she's ready. A man can't. Salams blocks screenshots.</p>
 <h3>The rating</h3>
 <p>On 19 December 2026 Muzz had 4.5 out of 5 from 56,189 ratings on the US App Store, and Salams 4.4 from 49,363. That's almost the same.</p>
 <h3>The walī</h3>
-<p>On Muzz you can add his email address, and he gets your chats by email once a week. Muzz calls this chaperone mode. The chat itself is between the two. On Salams you can say on your profile that you require a walī, but we found no way for him to follow a chat.</p>
+<p>On Muzz you can add his email address, and he gets your chats by email once a week. Muzz calls this chaperone mode. The chat itself is between the two. Salams' store text asks “Require a Wali or Just Muslim?”, but it does not say how a walī takes part.</p>
 <h2>And if you want neither?</h2>
 <p>We make Muslim Matching. You never upload a photo, and there is no open chat and no calls. Matched users go through five guided written stages checked by AI before delivery, and then the brother receives her walī's number so attraction and chemistry are checked in person with her family. It's new and has far fewer people than these two. See ${a("/muslim-marriage-app-no-photos/", "how it works without photos or chat")}.</p>
 <p>All apps in one table: ${a(CMP, "nine Muslim marriage apps compared")}.</p>
