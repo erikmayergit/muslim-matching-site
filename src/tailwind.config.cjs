@@ -3,7 +3,7 @@
  *  ("I like the look one garden very beautiful"): blue to rose, garden strip, yellow key words,
  *  the app's own font (Plus Jakarta Sans) and colours, cream ground like the app's pages. */
 module.exports = {
-  content: ["./src/**/*.mjs", "./blog/**/*.html"],
+  content: ["./src/**/*.mjs", "./blog/**/*.html", "./privacy.html", "./terms.html", "./eula.html", "./child-safety.html", "./support.html"],
   theme: {
     extend: {
       colors: {

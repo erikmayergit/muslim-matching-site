@@ -2,8 +2,9 @@
 // Run: npm run build   (then commit the output; GitHub Pages serves the repo as is)
 //
 // Owns: /index.html and the folders of the pages in pages.mjs, sitemap.xml, robots.txt,
-// assets/site.css. Never touches /blog (Cadence's seo-publish writes there), the legal
-// pages, 404.html (invite page) or .well-known.
+// assets/site.css. Never touches the words of /blog (Cadence's seo-publish writes there) or of
+// the legal pages: both only get the site menu, footer and CSS (src/reskin-blog.mjs).
+// Never touches 404.html (invite page) or .well-known.
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -12,7 +13,7 @@ import { createHash } from "node:crypto";
 import QRCode from "qrcode";
 import { page, SITE } from "./layout.mjs";
 import { buildPages } from "./pages.mjs";
-import { reskinBlog } from "./reskin-blog.mjs";
+import { reskinBlog, reskinLegal } from "./reskin-blog.mjs";
 import { REDIRECTS, redirectPage } from "./redirects.mjs";
 import { writeExtras } from "./extras.mjs";
 
@@ -67,6 +68,7 @@ for (const [from, to] of Object.entries(REDIRECTS)) {
 }
 
 const reskinned = reskinBlog(ROOT, cssv);
+const legalDone = reskinLegal(ROOT, cssv);
 
 // ── sitemap.xml: marketing pages + legal pages + every blog post folder ────
 const urls = pages.filter((p) => !p.noindex).map((p) => ({ loc: SITE + p.path, lastmod: changedOn[SITE + p.path], pri: p.priority || (p.path === "/" ? "1.0" : "0.8") }));
@@ -106,4 +108,4 @@ Sitemap: ${SITE}/sitemap.xml
 
 writeExtras(ROOT, pages);
 
-console.log(`Built ${pages.length} pages, updated ${reskinned} blog pages, sitemap with ${urls.length} URLs.`);
+console.log(`Built ${pages.length} pages, updated ${reskinned} blog pages and ${legalDone} legal pages, sitemap with ${urls.length} URLs.`);
